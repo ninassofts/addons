@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_stale_crm_lost_reason_cleanup_wizard_form" model="ir.ui.view">
+        <field name="name">ninassofts.stale.crm.lost.reason.cleanup.wizard.form</field>
+        <field name="model">ninassofts.stale.crm.lost.reason.cleanup.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Stale CRM Lost Reason Cleanup">
+                <group>
+                    <div colspan="2" class="o_form_label">
+                        <p>
+                            This wizard performs a <strong>dry-run scan</strong> of CRM lost reasons
+                            that have no linked leads/opportunities. Only unused reasons are listed.
+                        </p>
+                        <p>
+                            Cleanup is safe: the server rechecks linked leads before each action.
+                            If the <em>active</em> field exists, unused reasons are archived.
+                            Otherwise, they are deleted only when still unused.
+                        </p>
+                    </div>
+                </group>
+                <group>
+                    <field name="scanned" invisible="1"/>
+                    <field name="total_found" readonly="1"/>
+                    <field name="selected_count" readonly="1"/>
+                </group>
+                <group invisible="not scanned">
+                    <field name="line_ids" nolabel="1" colspan="2">
+                        <list create="0" delete="0" editable="bottom">
+                            <field name="selected" widget="boolean_toggle"/>
+                            <field name="reason_id" options="{'no_open': True}"/>
+                            <field name="reason_name" optional="hide"/>
+                            <field name="is_active"/>
+                            <field name="lead_count"/>
+                            <field name="suggested_action"/>
+                        </list>
+                    </field>
+                </group>
+                <group invisible="not export_file">
+                    <field name="export_filename" invisible="1"/>
+                    <field name="export_file" filename="export_filename" readonly="1"/>
+                </group>
+                <footer>
+                    <button name="action_scan"
+                            type="object"
+                            string="Scan / Refresh Preview"
+                            class="btn-primary"/>
+                    <button name="action_cleanup_selected"
+                            type="object"
+                            string="Clean Selected"
+                            class="btn-secondary"
+                            invisible="not scanned"
+                            confirm="This will archive or delete the selected unused lost reasons after a server-side recheck. Continue?"/>
+                    <button name="action_export_csv"
+                            type="object"
+                            string="Export CSV"
+                            class="btn-secondary"
+                            invisible="not scanned"/>
+                    <button string="Close" special="cancel" class="btn-link"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_stale_crm_lost_reason_cleanup_wizard" model="ir.actions.act_window">
+        <field name="name">Clean Unused Lost Reasons</field>
+        <field name="res_model">ninassofts.stale.crm.lost.reason.cleanup.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_stale_crm_lost_reason_cleanup_wizard_form"/>
+        <field name="target">new</field>
+        <field name="groups_id" eval="[(4, ref('base.group_system'))]"/>
+    </record>
+</odoo>

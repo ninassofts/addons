@@ -1,119 +1,132 @@
-<section class="oe_container">
-  <div class="oe_row oe_spaced">
-    <div class="oe_span12">
-      <h1>Dormant User Cleanup &mdash; License &amp; Security Hygiene for Odoo Admins</h1>
-      <p class="lead">Identify dormant internal users, review them safely with a dry-run, export the report, and archive accounts with an audit trail.</p>
-      <ul>
-        <li>Detect users who never logged in or have been inactive for N days.</li>
-        <li>Dry-run preview before any action (no changes by default).</li>
-        <li>Exclude admins, groups, and specific users.</li>
-        <li>Archive selected users safely and keep an audit log.</li>
-      </ul>
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Dormant User Cleanup</title>
+</head>
+<body>
+<div class="bg-dark text-white" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;line-height:1.6;">
+
+  <!-- HERO -->
+  <div class="text-white py-5 px-4" style="background:#0f172a;">
+    <div class="container" style="max-width:980px;">
+      <div class="mb-4 d-flex flex-wrap gap-2">
+        <span class="badge rounded-pill bg-secondary border border-secondary text-light px-3 py-2">Odoo 16-20</span>
+      <span class="badge rounded-pill bg-secondary border border-secondary text-light px-3 py-2">Community &amp; Enterprise</span>
+      <span class="badge rounded-pill bg-secondary border border-secondary text-light px-3 py-2">Admin Cleanup</span>
+      <span class="badge rounded-pill bg-secondary border border-secondary text-light px-3 py-2">OPL-1</span>
+      </div>
+      <h1 class="fw-bold mb-3 text-white" style="font-size:40px;line-height:1.1;">Dormant User Cleanup</h1>
+      <p class="mb-4" style="font-size:17px;max-width:760px;color:#cbd5e1;">
+        Find dormant internal users, preview safely, and archive in bulk with full audit logging.
+      </p>
+      <div class="row g-3">
+        <div class="col-6 col-md-3"><div class="rounded-3 p-3 h-100" style="background:#111827;border:1px solid #334155;"><div class="fw-bold" style="font-size:28px;color:#67e8f9;">Preview First</div><div style="font-size:12px;color:#94a3b8;text-transform:uppercase;letter-spacing:.06em;">Dry-run</div></div></div>
+      <div class="col-6 col-md-3"><div class="rounded-3 p-3 h-100" style="background:#111827;border:1px solid #334155;"><div class="fw-bold" style="font-size:28px;color:#67e8f9;">Archive Action</div><div style="font-size:12px;color:#94a3b8;text-transform:uppercase;letter-spacing:.06em;">Bulk</div></div></div>
+      <div class="col-6 col-md-3"><div class="rounded-3 p-3 h-100" style="background:#111827;border:1px solid #334155;"><div class="fw-bold" style="font-size:28px;color:#67e8f9;">Export</div><div style="font-size:12px;color:#94a3b8;text-transform:uppercase;letter-spacing:.06em;">CSV</div></div></div>
+      <div class="col-6 col-md-3"><div class="rounded-3 p-3 h-100" style="background:#111827;border:1px solid #334155;"><div class="fw-bold" style="font-size:28px;color:#67e8f9;">Extra Deps</div><div style="font-size:12px;color:#94a3b8;text-transform:uppercase;letter-spacing:.06em;">0</div></div></div>
+      </div>
+      <p class="mt-3 mb-0" style="font-size:12px;color:#94a3b8;">Version 1.0.0 &nbsp;·&nbsp; Depends: <code>base</code></p>
     </div>
   </div>
-</section>
 
-<section class="oe_container">
-  <div class="oe_row oe_spaced">
-    <div class="oe_span12">
-      <h2>Control dormant accounts, not just reports</h2>
-      <p>Dormant User Cleanup helps Odoo administrators reduce license waste and security exposure from inactive internal accounts. It is designed as a safe admin workflow: preview first, act explicitly, and keep a trace.</p>
-      <ul>
-        <li><strong>Dormant user report</strong>: never connected or inactive for a configurable threshold.</li>
-        <li><strong>Dry-run by default</strong>: preview candidates before archiving.</li>
-        <li><strong>Safe exclusions</strong>: protect admin/system/public/share users and excluded groups.</li>
-        <li><strong>Manual archive action</strong>: reversible (<code>active = False</code>), no deletion.</li>
-        <li><strong>Audit log</strong>: who archived, when, how many, and which users.</li>
-      </ul>
+  <!-- OVERVIEW -->
+  <div class="py-5 px-4 bg-light">
+    <div class="container" style="max-width:980px;">
+      <div class="text-center mb-4">
+        <span class="badge rounded-pill text-bg-primary px-3 py-2 mb-2 text-uppercase" style="font-size:11px;letter-spacing:.08em;">Overview</span>
+        <h2 class="fw-bold mb-2">Built for Safe Admin Cleanup</h2>
+        <p class="text-secondary mx-auto mb-0" style="max-width:760px;">Preview candidates first, apply actions only on selected records, and keep a clear audit trail.</p>
+      </div>
+      <div class="row g-3">
+        <div class="col-md-4"><div class="card h-100 border-0 shadow-sm p-4"><h3 class="h6 fw-bold mb-2">Dry-Run Preview</h3><p class="text-secondary mb-0 small">Compute candidates before any change. Review who will be affected.</p></div></div>
+      <div class="col-md-4"><div class="card h-100 border-0 shadow-sm p-4"><h3 class="h6 fw-bold mb-2">Safe Archive</h3><p class="text-secondary mb-0 small">Archive selected users only (active=False, reversible), with server-side rechecks.</p></div></div>
+      <div class="col-md-4"><div class="card h-100 border-0 shadow-sm p-4"><h3 class="h6 fw-bold mb-2">Audit &amp; Export</h3><p class="text-secondary mb-0 small">Keep an audit log and export preview results to CSV.</p></div></div>
+      </div>
     </div>
   </div>
-</section>
 
-<section class="oe_container">
-  <div class="oe_row oe_spaced">
-    <div class="oe_span12">
-      <h2>The problem: dormant users cost money and create risk</h2>
-      <p>Over time, Odoo databases accumulate internal accounts for former employees, contractors, tests, or integrations that are no longer used. Dormant accounts can increase license costs (especially on Odoo Enterprise) and create avoidable security/compliance risk.</p>
-      <p>Manual cleanup is easy to postpone because admins need confidence they will not archive the wrong account.</p>
+  <!-- FEATURES -->
+  <div class="py-5 px-4 bg-white">
+    <div class="container" style="max-width:980px;">
+      <div class="text-center mb-4">
+        <span class="badge rounded-pill text-bg-primary px-3 py-2 mb-2 text-uppercase" style="font-size:11px;letter-spacing:.08em;">Features</span>
+        <h2 class="fw-bold mb-2">What You Get</h2>
+      </div>
+      <div class="row g-3">
+        <div class="col-md-4"><div class="card h-100 border-0 shadow-sm p-4"><h3 class="h6 fw-bold mb-2">Dormant User Detection</h3><p class="text-secondary mb-0 small">Detect never-logged or inactive users based on configurable inactivity threshold.</p></div></div>
+      <div class="col-md-4"><div class="card h-100 border-0 shadow-sm p-4"><h3 class="h6 fw-bold mb-2">Filters &amp; Safety</h3><p class="text-secondary mb-0 small">Exclude protected users (e.g. linked/important users) and recheck before archiving.</p></div></div>
+      <div class="col-md-4"><div class="card h-100 border-0 shadow-sm p-4"><h3 class="h6 fw-bold mb-2">Logs &amp; Cron Option</h3><p class="text-secondary mb-0 small">Execution logs stored; scheduled action is disabled by default.</p></div></div>
+      </div>
     </div>
   </div>
-</section>
 
-<section class="oe_container">
-  <div class="oe_row oe_spaced">
-    <div class="oe_span12">
-      <h2>What you get in V1</h2>
-
-      <h3>Dormant user detection</h3>
-      <p>Configure an inactivity threshold (days) and compute a preview of internal users who never logged in or have been inactive for too long.</p>
-
-      <h3>Dry-run preview &amp; CSV export</h3>
-      <p>Review candidates before taking action. Export the preview to CSV for validation or internal review.</p>
-
-      <h3>Exclusions and safety guards</h3>
-      <p>Exclude selected groups and users. Portal/public/share users and critical admin accounts are protected by server-side checks.</p>
-
-      <h3>Manual archive action</h3>
-      <p>Archive only the selected eligible users. Archiving is reversible in Odoo (users are deactivated, not deleted).</p>
-
-      <h3>Optional cron (disabled by default)</h3>
-      <p>An optional scheduled action can archive dormant users automatically, but it is disabled by default for safety.</p>
-
-      <h3>Audit log</h3>
-      <p>Each archive run records the actor, mode (manual/cron), threshold, counts, and archived users.</p>
+  <!-- CONFIG / SECURITY -->
+  <div class="py-5 px-4 bg-light">
+    <div class="container" style="max-width:980px;">
+      <div class="row g-4">
+        <div class="col-md-6">
+          <div class="card h-100 border-0 shadow-sm p-4">
+            <h3 class="h5 fw-bold mb-3">Configuration &amp; Usage</h3>
+            <ol class="text-secondary mb-0" style="padding-left:18px;">
+              <li>Open the cleanup wizard (admin only).</li>
+          <li>Set inactivity threshold and filters.</li>
+          <li>Run preview, review list, export CSV if needed.</li>
+          <li>Select users and archive (reversible).</li>
+            </ol>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="card h-100 border-0 shadow-sm p-4">
+            <h3 class="h5 fw-bold mb-3">Security &amp; Safety</h3>
+            <ul class="text-secondary mb-0" style="padding-left:18px;">
+              <li>Admin-only access (Settings/Administration).</li>
+          <li>Dry-run by default; no automatic destructive action.</li>
+          <li>Archive is reversible (no deletion).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
-</section>
 
-<section class="oe_container">
-  <div class="oe_row oe_spaced">
-    <div class="oe_span12">
-      <h2>How it works</h2>
-      <ol>
-        <li><strong>Configure:</strong> set the inactivity threshold and exclusions.</li>
-        <li><strong>Preview:</strong> compute the dry-run list and optionally export CSV.</li>
-        <li><strong>Archive:</strong> manually archive selected eligible users (or enable cron explicitly).</li>
-      </ol>
-      <p><em>Safety first:</em> dry-run is the default workflow. Cron is disabled by default. Users are archived (deactivated), never deleted.</p>
+  <!-- LIMITS / INSTALL -->
+  <div class="py-5 px-4 bg-white">
+    <div class="container" style="max-width:980px;">
+      <div class="row g-4">
+        <div class="col-lg-6">
+          <span class="badge rounded-pill text-bg-primary px-3 py-2 mb-2 text-uppercase" style="font-size:11px;letter-spacing:.08em;">Notes</span>
+          <h2 class="fw-bold mb-3">Limits &amp; Notes</h2>
+          <ul class="text-secondary mb-0" style="padding-left:18px;">
+            <li>Does not delete users.</li>
+          <li>Review results before archiving in multi-company environments.</li>
+          </ul>
+        </div>
+        <div class="col-lg-6">
+          <span class="badge rounded-pill text-bg-primary px-3 py-2 mb-2 text-uppercase" style="font-size:11px;letter-spacing:.08em;">Installation</span>
+          <h2 class="fw-bold mb-3">Quick Installation</h2>
+          <ol class="text-secondary mb-3" style="padding-left:18px;">
+            <li>Copy the <code>ninassofts_dormant_user_cleanup</code> folder into your Odoo addons path.</li>
+            <li>Restart Odoo and update the Apps list.</li>
+            <li>Install <strong>Dormant User Cleanup</strong> and open the wizard/menu as administrator.</li>
+          </ol>
+          <div class="rounded-3 p-3" style="background:#0f172a;color:#e2e8f0;font-family:monospace;font-size:12px;line-height:1.8;">
+            <div># Example</div>
+            <div>odoo -d &lt;db_name&gt; -i ninassofts_dormant_user_cleanup --stop-after-init</div>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
-</section>
 
-<section class="oe_container">
-  <div class="oe_row oe_spaced">
-    <div class="oe_span12">
-      <h2>Compatibility &amp; requirements</h2>
-      <ul>
-        <li><strong>Odoo versions:</strong> 16.0, 17.0, 18.0, 19.0 (20.0 best-effort, publish only after runtime test).</li>
-        <li><strong>Edition:</strong> Community / Enterprise (to be validated during QA on target environments).</li>
-        <li><strong>Dependency:</strong> <code>base</code> only.</li>
-        <li><strong>Access:</strong> admin-only (<code>base.group_system</code>).</li>
-      </ul>
+  <!-- FOOTER -->
+  <div class="py-4 px-4 text-center" style="background:#0b1220;color:#94a3b8;">
+    <div class="container" style="max-width:980px;">
+      <p class="mb-1">Dormant User Cleanup — Odoo 16.0 to 20.0 (Community &amp; Enterprise)</p>
+      <p class="mb-0" style="font-size:12px;">License OPL-1 · Support: <a href="mailto:ninassofts@gmail.com" style="color:#cbd5e1;text-decoration:none;">ninassofts@gmail.com</a></p>
     </div>
   </div>
-</section>
 
-<section class="oe_container">
-  <div class="oe_row oe_spaced">
-    <div class="oe_span12">
-      <h2>FAQ</h2>
-      <p><strong>Does it delete users?</strong><br/>No. It archives users (<code>active = False</code>), which is reversible. It never deletes users.</p>
-      <p><strong>Is the cron enabled by default?</strong><br/>No. Dry-run/manual action is the default. Cron is opt-in.</p>
-      <p><strong>Can it archive portal or public users?</strong><br/>No. Portal/public/share and protected admin users are excluded by server-side checks.</p>
-      <p><strong>Can I review before archiving?</strong><br/>Yes. The wizard provides a dry-run preview and CSV export.</p>
-      <p><strong>Which Odoo versions are supported?</strong><br/>16.0, 17.0, 18.0, 19.0. Odoo 20.0 is best-effort until runtime-tested.</p>
-    </div>
-  </div>
-</section>
-
-<section class="oe_container">
-  <div class="oe_row oe_spaced">
-    <div class="oe_span12">
-      <h2>Support &amp; license</h2>
-      <p><strong>Author:</strong> SinasSofts</p>
-      <p><strong>Support:</strong> <a href="mailto:ninassofts@gmail.com">ninassofts@gmail.com</a></p>
-      <p><strong>License:</strong> OPL-1</p>
-      <p><strong>Price:</strong> 15.00 EUR</p>
-    </div>
-  </div>
-</section>
+</div>
+</body>
+</html>

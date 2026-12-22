@@ -1,0 +1,23 @@
+{
+    "name": "Stale UTM Medium Cleanup",
+    "version": "18.0.1.0.0",
+    "category": "Marketing",
+    "summary": "Preview and safely clean unused UTM mediums",
+    "description": "Dry-run preview and safe cleanup of stale utm.medium records with no linked records.",
+    "author": "SinasSofts",
+    "support": "ninassofts@gmail.com",
+    "license": "OPL-1",
+    "price": 15.0,
+    "currency": "EUR",
+    "depends": ["base", "utm"],
+    "data": [
+        "security/ir.model.access.csv",
+        "views/cleanup_log_views.xml",
+        "views/cleanup_wizard_views.xml",
+        "data/ir_cron.xml",
+    ],
+    "images": ["static/description/banner.png"],
+    "installable": True,
+    "application": False,
+    "auto_install": False,
+}

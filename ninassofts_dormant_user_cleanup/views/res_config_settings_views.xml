@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form_ninassofts_dormant_user_cleanup" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.ninassofts.dormant.user.cleanup</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="inside">
+                <app data-string="Dormant User Cleanup" string="Dormant User Cleanup" name="ninassofts_dormant_user_cleanup" groups="base.group_system">
+                    <block title="Dormant User Cleanup" name="ninassofts_dormant_user_cleanup_block">
+                        <setting id="ninassofts_dormant_threshold_days_setting"
+                                 string="Inactivity threshold (days)"
+                                 help="Internal users with no login or last login older than this number of days are considered dormant.">
+                            <field name="ninassofts_dormant_threshold_days"/>
+                        </setting>
+                        <setting id="ninassofts_dormant_exclude_groups_setting"
+                                 string="Excluded groups"
+                                 help="Users in these groups are never proposed or archived (Administration/Settings is always enforced).">
+                            <field name="ninassofts_dormant_exclude_group_ids" widget="many2many_tags" options="{'no_create': True}"/>
+                        </setting>
+                        <setting id="ninassofts_dormant_cron_enabled_setting"
+                                 string="Automatic cleanup (cron)"
+                                 help="Enable the scheduled action to archive dormant users automatically using the configured rules. Disabled by default.">
+                            <field name="ninassofts_dormant_cron_enabled"/>
+                        </setting>
+                    </block>
+                </app>
+            </xpath>
+        </field>
+    </record>
+</odoo>

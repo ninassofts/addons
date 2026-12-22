@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_stale_incoterm_cleanup_wizard_form" model="ir.ui.view">
+        <field name="name">ninassofts.stale.incoterm.cleanup.wizard.form</field>
+        <field name="model">ninassofts.stale.incoterm.cleanup.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Stale Incoterm Cleanup">
+                <header>
+                    <button name="action_scan"
+                            type="object"
+                            string="Scan (Dry Run)"
+                            class="btn-primary"/>
+                    <button name="action_clean"
+                            type="object"
+                            string="Clean Selected"
+                            class="btn-secondary"
+                            confirm="This will archive or delete selected unused Incoterms after a server-side recheck. Continue?"/>
+                    <button name="action_export_csv"
+                            type="object"
+                            string="Export CSV"
+                            class="btn-secondary"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="run_id"/>
+                            <field name="scanned"/>
+                        </group>
+                        <group>
+                            <field name="total_found"/>
+                            <field name="total_selected"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="note" nolabel="1" readonly="1"/>
+                    </group>
+                    <notebook>
+                        <page string="Preview">
+                            <field name="line_ids" nolabel="1">
+                                <tree editable="bottom" create="0" delete="0">
+                                    <field name="selected"/>
+                                    <field name="incoterm_id" optional="show"/>
+                                    <field name="incoterm_name"/>
+                                    <field name="incoterm_code"/>
+                                    <field name="is_active"/>
+                                    <field name="reference_count"/>
+                                    <field name="reference_summary"/>
+                                    <field name="cleanup_action"/>
+                                    <field name="result"/>
+                                    <field name="result_message" optional="show"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_stale_incoterm_cleanup_wizard" model="ir.actions.act_window">
+        <field name="name">Stale Incoterm Cleanup</field>
+        <field name="res_model">ninassofts.stale.incoterm.cleanup.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_stale_incoterm_cleanup_wizard_form"/>
+        <field name="target">current</field>
+        <field name="context">{}</field>
+    </record>
+</odoo>

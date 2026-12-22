@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_ninassofts_stale_utm_source_cleanup_wizard_form" model="ir.ui.view">
+        <field name="name">ninassofts.stale.utm.source.cleanup.wizard.form</field>
+        <field name="model">ninassofts.stale.utm.source.cleanup.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Stale UTM Source Cleanup">
+                <header>
+                    <button name="action_preview"
+                            string="Run Dry-Run Preview"
+                            type="object"
+                            class="btn-primary"
+                            invisible="state != 'draft'"/>
+                    <button name="action_preview"
+                            string="Refresh Preview"
+                            type="object"
+                            invisible="state == 'draft'"/>
+                    <button name="action_cleanup_selected"
+                            string="Clean Selected Safely"
+                            type="object"
+                            class="btn-primary"
+                            invisible="state == 'draft'"
+                            confirm="This will archive or delete the selected stale UTM sources after a server-side recheck. Continue?"/>
+                    <button name="action_export_csv"
+                            string="Export CSV"
+                            type="object"
+                            invisible="state == 'draft'"/>
+                    <button string="Close" special="cancel" class="btn-secondary"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,preview,done"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="scanned_at"/>
+                            <field name="total_sources"/>
+                            <field name="candidate_count"/>
+                        </group>
+                        <group>
+                            <field name="cleaned_count"/>
+                            <field name="skipped_count"/>
+                            <field name="log_id"/>
+                        </group>
+                    </group>
+                    <div class="alert alert-info" role="alert" invisible="state != 'draft'">
+                        Run a dry-run preview to find UTM sources with no linked records. No data is changed during preview.
+                    </div>
+                    <div class="alert alert-warning" role="alert" invisible="state == 'draft'">
+                        Only selected candidate lines are cleaned. Each source is rechecked server-side before archive/delete.
+                    </div>
+                    <field name="line_ids" nolabel="1">
+                        <tree create="false" delete="false" editable="bottom">
+                            <field name="selected" readonly="cleanup_state != 'candidate'"/>
+                            <field name="source_id" optional="hide"/>
+                            <field name="source_name"/>
+                            <field name="reference_count"/>
+                            <field name="reference_details"/>
+                            <field name="cleanup_state" widget="badge"
+                                   decoration-success="cleanup_state == 'cleaned'"
+                                   decoration-warning="cleanup_state == 'skipped'"
+                                   decoration-danger="cleanup_state == 'error'"
+                                   decoration-info="cleanup_state == 'candidate'"/>
+                            <field name="cleanup_note"/>
+                        </tree>
+                    </field>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_ninassofts_stale_utm_source_cleanup_wizard" model="ir.actions.act_window">
+        <field name="name">Stale UTM Source Cleanup</field>
+        <field name="res_model">ninassofts.stale.utm.source.cleanup.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_ninassofts_stale_utm_source_cleanup_wizard_form"/>
+        <field name="target">new</field>
+    </record>
+</odoo>

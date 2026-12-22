@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!--
+        Admin-only module by design.
+        Access is enforced via ir.model.access.csv (base.group_system) and menu/action groups.
+        No extra record rules are required for V1.
+    -->
+</odoo>

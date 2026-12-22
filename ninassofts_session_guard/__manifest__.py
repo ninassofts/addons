@@ -24,8 +24,9 @@ res.config.settings form (classic o_settings_container/o_setting_box layout used
 TODO (16.0 port): verify ir.http._authenticate hook signature/behavior on Odoo 16.0.
     """.strip(),
     "author": "ninassofts",
-    "website": "https://github.com/ninassofts/addons",
-    "license": "LGPL-3",
+    "license": "OPL-1",
+    "price": 19.0,
+    "currency": "EUR",
     "depends": ["base"],
     "data": [
         "security/ir.model.access.csv",

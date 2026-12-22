@@ -1,0 +1,23 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- TODO (20.0): verify menu parent base.menu_administration is still appropriate on Odoo 20.0. -->
+    <menuitem id="menu_ninassofts_dormant_user_cleanup_root"
+              name="Dormant User Cleanup"
+              parent="base.menu_administration"
+              sequence="90"
+              groups="base.group_system"/>
+
+    <menuitem id="menu_ninassofts_dormant_user_cleanup_wizard"
+              name="Cleanup Wizard"
+              parent="menu_ninassofts_dormant_user_cleanup_root"
+              action="action_ninassofts_dormant_user_cleanup_wizard"
+              sequence="10"
+              groups="base.group_system"/>
+
+    <menuitem id="menu_ninassofts_dormant_user_cleanup_logs"
+              name="Archive Logs"
+              parent="menu_ninassofts_dormant_user_cleanup_root"
+              action="action_ninassofts_dormant_user_log"
+              sequence="20"
+              groups="base.group_system"/>
+</odoo>

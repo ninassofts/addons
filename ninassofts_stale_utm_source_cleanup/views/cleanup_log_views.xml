@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_ninassofts_stale_utm_source_cleanup_log_list" model="ir.ui.view">
+        <field name="name">ninassofts.stale.utm.source.cleanup.log.list</field>
+        <field name="model">ninassofts.stale.utm.source.cleanup.log</field>
+        <field name="arch" type="xml">
+            <list string="UTM Source Cleanup Logs" create="false" edit="false" delete="false">
+                <field name="executed_at"/>
+                <field name="executed_by_id"/>
+                <field name="action_type"/>
+                <field name="total_candidates"/>
+                <field name="cleaned_count"/>
+                <field name="skipped_count"/>
+                <field name="name"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_ninassofts_stale_utm_source_cleanup_log_form" model="ir.ui.view">
+        <field name="name">ninassofts.stale.utm.source.cleanup.log.form</field>
+        <field name="model">ninassofts.stale.utm.source.cleanup.log</field>
+        <field name="arch" type="xml">
+            <form string="UTM Source Cleanup Log" create="false" edit="false" delete="false">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="action_type"/>
+                            <field name="executed_by_id"/>
+                            <field name="executed_at"/>
+                        </group>
+                        <group>
+                            <field name="total_candidates"/>
+                            <field name="cleaned_count"/>
+                            <field name="skipped_count"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="details" nolabel="1" readonly="1"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_ninassofts_stale_utm_source_cleanup_log" model="ir.actions.act_window">
+        <field name="name">Cleanup Logs</field>
+        <field name="res_model">ninassofts.stale.utm.source.cleanup.log</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_ninassofts_stale_product_cleanup_log_list" model="ir.ui.view">
+        <field name="name">ninassofts.stale.product.cleanup.log.list</field>
+        <field name="model">ninassofts.stale.product.cleanup.log</field>
+        <field name="arch" type="xml">
+            <list string="Stale Product Cleanup Logs" create="0">
+                <field name="name"/>
+                <field name="executed_at"/>
+                <field name="user_id"/>
+                <field name="threshold_days"/>
+                <field name="categ_id" optional="show"/>
+                <field name="include_never_sold" optional="show"/>
+                <field name="candidate_count"/>
+                <field name="archived_count"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_ninassofts_stale_product_cleanup_log_form" model="ir.ui.view">
+        <field name="name">ninassofts.stale.product.cleanup.log.form</field>
+        <field name="model">ninassofts.stale.product.cleanup.log</field>
+        <field name="arch" type="xml">
+            <form string="Stale Product Cleanup Log" create="0" edit="0">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="executed_at"/>
+                            <field name="user_id"/>
+                        </group>
+                        <group>
+                            <field name="threshold_days"/>
+                            <field name="categ_id"/>
+                            <field name="include_never_sold"/>
+                            <field name="exclude_if_recent_quotation"/>
+                            <field name="candidate_count"/>
+                            <field name="archived_count"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="note"/>
+                    </group>
+                    <separator string="Details"/>
+                    <field name="line_ids" nolabel="1">
+                        <list create="0" edit="0" delete="0">
+                            <field name="product_tmpl_id"/>
+                            <field name="product_name" optional="hide"/>
+                            <field name="default_code" optional="show"/>
+                            <field name="last_sale_date" optional="show"/>
+                            <field name="action_taken"/>
+                            <field name="note" optional="show"/>
+                        </list>
+                    </field>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_ninassofts_stale_product_cleanup_log" model="ir.actions.act_window">
+        <field name="name">Cleanup Logs</field>
+        <field name="res_model">ninassofts.stale.product.cleanup.log</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                No cleanup log yet.
+            </p>
+            <p>
+                Run the Stale Product Cleanup wizard to preview and archive stale products.
+            </p>
+        </field>
+    </record>
+</odoo>

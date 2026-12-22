@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_stale_reordering_rule_cleanup_wizard_form" model="ir.ui.view">
+        <field name="name">ninassofts.stale.reordering.rule.cleanup.wizard.form</field>
+        <field name="model">ninassofts.stale.reordering.rule.cleanup.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Stale Reordering Rule Cleanup">
+                <group>
+                    <group string="Scope">
+                        <field name="company_id" groups="base.group_multi_company"/>
+                        <field name="threshold_days"/>
+                        <field name="include_zero_rules_only"/>
+                    </group>
+                    <group string="Filters">
+                        <field name="warehouse_id" options="{'no_create': True}"/>
+                        <field name="location_id" options="{'no_create': True}"/>
+                        <field name="categ_id" options="{'no_create': True}"/>
+                    </group>
+                </group>
+                <group>
+                    <field name="candidate_count" readonly="1"/>
+                    <field name="log_id" readonly="1"/>
+                </group>
+                <separator string="Preview (Dry Run)"/>
+                <p class="text-muted">
+                    Run Preview to list active reordering rules older than the threshold (based on last write/create date).
+                    Only selected lines will be archived. A server-side recheck is applied before archiving.
+                </p>
+                <field name="line_ids" nolabel="1">
+                    <list editable="bottom" create="0" delete="0">
+                        <field name="selected" widget="boolean_toggle"/>
+                        <field name="orderpoint_id" readonly="1"/>
+                        <field name="product_id" readonly="1"/>
+                        <field name="warehouse_id" readonly="1" optional="show"/>
+                        <field name="location_id" readonly="1" optional="show"/>
+                        <field name="product_min_qty" readonly="1"/>
+                        <field name="product_max_qty" readonly="1"/>
+                        <field name="last_activity_date" readonly="1"/>
+                        <field name="reason" readonly="1" optional="show"/>
+                    </list>
+                </field>
+                <footer>
+                    <button name="action_preview" type="object" string="Preview" class="btn-primary"/>
+                    <button name="action_archive_selected" type="object" string="Archive Selected" class="btn-secondary"
+                            confirm="Archive the selected stale reordering rules? This sets them inactive (reversible)."/>
+                    <button name="action_export_csv" type="object" string="Export CSV" class="btn-secondary"/>
+                    <button string="Close" special="cancel" class="btn-link"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_stale_reordering_rule_cleanup_wizard" model="ir.actions.act_window">
+        <field name="name">Stale Reordering Rule Cleanup</field>
+        <field name="res_model">ninassofts.stale.reordering.rule.cleanup.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_stale_reordering_rule_cleanup_wizard_form"/>
+        <field name="target">new</field>
+        <field name="groups_id" eval="[(4, ref('base.group_system'))]"/>
+    </record>
+</odoo>

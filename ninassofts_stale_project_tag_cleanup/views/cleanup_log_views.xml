@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_ninassofts_stale_project_tag_cleanup_log_list" model="ir.ui.view">
+        <field name="name">ninassofts.stale.project.tag.cleanup.log.list</field>
+        <field name="model">ninassofts.stale.project.tag.cleanup.log</field>
+        <field name="arch" type="xml">
+            <list create="false" edit="false" delete="false">
+                <field name="cleanup_date"/>
+                <field name="tag_name"/>
+                <field name="tag_id_original"/>
+                <field name="action_taken"/>
+                <field name="user_id"/>
+                <field name="details"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_ninassofts_stale_project_tag_cleanup_log_form" model="ir.ui.view">
+        <field name="name">ninassofts.stale.project.tag.cleanup.log.form</field>
+        <field name="model">ninassofts.stale.project.tag.cleanup.log</field>
+        <field name="arch" type="xml">
+            <form create="false" edit="false" delete="false">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="cleanup_date"/>
+                            <field name="user_id"/>
+                            <field name="action_taken"/>
+                        </group>
+                        <group>
+                            <field name="tag_name"/>
+                            <field name="tag_id_original"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="details"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_ninassofts_stale_project_tag_cleanup_log" model="ir.actions.act_window">
+        <field name="name">Stale Tag Cleanup Logs</field>
+        <field name="res_model">ninassofts.stale.project.tag.cleanup.log</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

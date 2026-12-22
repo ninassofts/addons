@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <!-- TODO 20.0 (best-effort): validate ir.cron field names/semantics against Odoo 20 source/runtime. -->
+    <record id="ir_cron_ninassofts_stale_quotation_cleanup" model="ir.cron">
+        <field name="name">Stale Quotation Cleanup (Disabled by default)</field>
+        <field name="model_id" ref="model_ninassofts_stale_quotation_cleanup_log"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_cancel_stale_quotations()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+        <field name="active">False</field>
+    </record>
+</odoo>

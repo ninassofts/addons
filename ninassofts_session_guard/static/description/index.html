@@ -1,25 +1,139 @@
 <section class="oe_container">
   <div class="oe_row oe_spaced">
-    <h2>Session Guard (Odoo 20.0 &mdash; Best Effort)</h2>
-    <p>
-      Session Guard gives Odoo administrators control over user sessions:
-      global inactivity timeout, per-user override, force logout, active sessions list,
-      and an audit log.
-    </p>
-    <p>
-      <strong>Best-effort / requires runtime validation on Odoo 20.0.</strong>
-      This port keeps Strategy A (native <code>res.device</code> / <code>res.device.log</code>).
-      Odoo 20.0 introduces a new <code>ResSession</code> model in the session/device area;
-      revocation and timeout enforcement must be validated on a real Odoo 20.0 instance before production use.
-    </p>
-    <ul>
-      <li>Global inactivity timeout with kill-switch</li>
-      <li>Per-user timeout override</li>
-      <li>Force logout of active sessions/devices</li>
-      <li>Active sessions list (native Odoo devices)</li>
-      <li>Audit log (timeout / admin actions)</li>
-    </ul>
-    <p><strong>Note:</strong> Session termination is effective at the next authenticated request.</p>
-    <p><em>Do not publish on Apps Store until runtime validation on Odoo 20.0 is completed (per PRD Option A).</em></p>
+    <div class="oe_span12">
+      <h1>Session Control &amp; Audit for Odoo Admins</h1>
+      <p class="lead">Give Odoo administrators clear control over user sessions: reduce unattended access, act fast when an account is at risk, and keep an audit trail.</p>
+      <ul>
+        <li>Global inactivity timeout with kill-switch.</li>
+        <li>Per-user session timeout override.</li>
+        <li>Force logout of a user's active sessions.</li>
+        <li>Active sessions list and admin audit log.</li>
+      </ul>
+      <!-- Screenshot: 01-settings-global-timeout-killswitch.png -->
+    </div>
+  </div>
+</section>
+
+<section class="oe_container">
+  <div class="oe_row oe_spaced">
+    <div class="oe_span12">
+      <h2>Control user sessions, not just a timer</h2>
+      <p>Session Guard is built for administrators who need more than a single global timeout setting. It combines inactivity rules, per-user control, an admin action to force logout, session visibility, and an audit trail.</p>
+      <ul>
+        <li><strong>Global inactivity timeout</strong> (minutes) in Settings.</li>
+        <li><strong>Per-user override</strong> for specific accounts.</li>
+        <li><strong>Force logout</strong> action for administrators.</li>
+        <li><strong>Active sessions list</strong> (user, last activity, IP, browser/platform, status).</li>
+        <li><strong>Audit log</strong> (who, when, why, <code>idle_timeout</code>, <code>admin_force</code>, <code>admin_revoke</code>, IP, non-sensitive session reference).</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="oe_container">
+  <div class="oe_row oe_spaced">
+    <div class="oe_span12">
+      <h2>The problem: unattended sessions, no visibility</h2>
+      <p>In shared workstations, mobile usage, or employee offboarding, Odoo sessions can stay open longer than intended. Native timeout configuration can be limited for day-to-day administration, and admins often lack a simple way to see active sessions, force logout a user, and keep a trace of the action.</p>
+      <p>Session Guard targets SMEs (5&ndash;100 users) and Odoo integrators who need practical session control for admins.</p>
+    </div>
+  </div>
+</section>
+
+<section class="oe_container">
+  <div class="oe_row oe_spaced">
+    <div class="oe_span12">
+      <h2>What you get in V1</h2>
+
+      <h3>Global inactivity timeout</h3>
+      <p>Set a global inactivity timeout (minutes) in Odoo Settings. Enable or disable the control with a kill-switch. When the timeout is reached, the session is closed on the user's next request.</p>
+      <!-- Screenshot: 01-settings-global-timeout-killswitch.png -->
+
+      <h3>Per-user override</h3>
+      <p>Define a specific inactivity timeout for a user. Leave it empty to use the global rule.</p>
+      <!-- Screenshot: 02-user-per-user-session-timeout-override.png -->
+
+      <h3>Force logout by admin</h3>
+      <p>Administrators can force logout a user's active sessions from the user form. A confirmation is required before revocation.</p>
+      <!-- Screenshot: 04-force-logout-admin-action.png -->
+
+      <h3>Active sessions list</h3>
+      <p>Review active sessions/devices with key information: user, last activity, IP address, browser/platform, and status.</p>
+      <!-- Screenshot: 03-active-sessions-list-admin.png -->
+
+      <h3>Audit trail</h3>
+      <p>Track session control events in an admin-only log: who, when, why (<code>idle_timeout</code>, <code>admin_force</code>, <code>admin_revoke</code>), IP address, and a non-sensitive session reference (hashed/truncated).</p>
+      <!-- Screenshot: 05-session-audit-log.png -->
+
+      <h3>Safety controls</h3>
+      <p>Includes a global kill-switch, configurable throttle for activity checks, and bounded scheduled jobs (cron) for expiration and log retention.</p>
+    </div>
+  </div>
+</section>
+
+<section class="oe_container">
+  <div class="oe_row oe_spaced">
+    <div class="oe_span12">
+      <h2>How it works</h2>
+      <ol>
+        <li><strong>Rule:</strong> the admin sets a global timeout and optional per-user overrides.</li>
+        <li><strong>Check:</strong> on authenticated requests, Session Guard checks inactivity against the effective rule.</li>
+        <li><strong>Action:</strong> expired or revoked sessions are closed on the next request, and the event is logged.</li>
+      </ol>
+      <p><em>Important:</em> session revocation takes effect on the next request. This module does not claim real-time websocket termination.</p>
+    </div>
+  </div>
+</section>
+
+<section class="oe_container">
+  <div class="oe_row oe_spaced">
+    <div class="oe_span12">
+      <h2>Built for Odoo admins and integrators</h2>
+      <ul>
+        <li><strong>Shared workstation:</strong> close inactive sessions automatically after a defined delay.</li>
+        <li><strong>Offboarding / incident:</strong> force logout a user when access must be removed quickly.</li>
+        <li><strong>Administration:</strong> see active sessions and keep an audit trail for internal control.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="oe_container">
+  <div class="oe_row oe_spaced">
+    <div class="oe_span12">
+      <h2>Compatibility &amp; requirements</h2>
+      <ul>
+        <li><strong>Odoo versions:</strong> 16.0, 17.0, 18.0, 19.0 (this package branch: 20.0 best-effort; not published as supported until tested).</li>
+        <li><strong>Edition:</strong> Community / Enterprise (to be validated during QA on target environments).</li>
+        <li><strong>Dependency:</strong> <code>base</code> only. No external Python dependency declared.</li>
+        <li><strong>Access:</strong> configuration and admin actions are restricted to administrators (<code>base.group_system</code>).</li>
+      </ul>
+      <p><strong>Note:</strong> Odoo 20.0 is best-effort only and must be runtime-tested before any publication/support claim.</p>
+    </div>
+  </div>
+</section>
+
+<section class="oe_container">
+  <div class="oe_row oe_spaced">
+    <div class="oe_span12">
+      <h2>FAQ</h2>
+      <p><strong>Does it log out users in real time?</strong><br/>No. The revocation/timeout takes effect on the next HTTP request.</p>
+      <p><strong>Can I set a different timeout per user?</strong><br/>Yes. A per-user override is available; empty means use the global timeout.</p>
+      <p><strong>Can an admin force logout a user?</strong><br/>Yes. An admin can revoke the user's active sessions (V1: all sessions of the user).</p>
+      <p><strong>Is there an audit trail?</strong><br/>Yes. The module logs events with actor, target user, reason, timestamp, IP and a non-sensitive session reference.</p>
+      <p><strong>Does it require Redis or extra dependencies?</strong><br/>No extra module dependency (<code>base</code> only). The design is DB-first/store-agnostic; Redis is not certified.</p>
+      <p><strong>Which Odoo versions are supported?</strong><br/>This branch targets 20.0 as best-effort. Official supported versions are 16.0&ndash;19.0 until 20.0 is runtime-tested.</p>
+    </div>
+  </div>
+</section>
+
+<section class="oe_container">
+  <div class="oe_row oe_spaced">
+    <div class="oe_span12">
+      <h2>Support &amp; license</h2>
+      <p><strong>Author:</strong> ninassofts</p>
+      <p><strong>Support:</strong> contact via GitHub repository issues/profile (support channel to be finalized before publication).</p>
+      <p><strong>License:</strong> LGPL-3 (to be confirmed before Apps Store publication).</p>
+    </div>
   </div>
 </section>

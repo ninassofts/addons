@@ -29,6 +29,7 @@ TODO (16.0 port): verify ir.http._authenticate hook signature/behavior on Odoo 1
     "price": 19.0,
     "currency": "EUR",
     "depends": ["base"],
+    "images": ["static/description/banner.png"],
     "data": [
         "security/ir.model.access.csv",
         "data/ir_cron.xml",

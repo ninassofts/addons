@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_stale_analytic_account_cleanup_wizard_form" model="ir.ui.view">
+        <field name="name">ninassofts.stale.analytic.account.cleanup.wizard.form</field>
+        <field name="model">ninassofts.stale.analytic.account.cleanup.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Stale Analytic Account Cleanup">
+                <group>
+                    <group>
+                        <field name="threshold_days"/>
+                        <field name="include_never_used"/>
+                    </group>
+                    <group>
+                        <field name="company_id" options="{'no_create': True}"/>
+                        <field name="has_plan_field" invisible="1"/>
+                        <field name="plan_id" options="{'no_create': True}" invisible="not has_plan_field"/>
+                        <field name="candidate_count" readonly="1"/>
+                    </group>
+                </group>
+                <separator string="Preview (Dry Run)"/>
+                <p class="text-muted">
+                    Run the preview to list active analytic accounts with no analytic line at or after the cutoff date.
+                    Selected accounts will be archived (active=False) only after a server-side recheck.
+                </p>
+                <field name="line_ids" nolabel="1">
+                    <tree create="false" delete="false" editable="bottom">
+                        <field name="selected" widget="boolean_toggle"/>
+                        <field name="account_id" options="{'no_open': False}"/>
+                        <field name="company_id" optional="show"/>
+                        <field name="plan_id" optional="show"/>
+                        <field name="last_activity_date"/>
+                        <field name="reason"/>
+                    </tree>
+                </field>
+                <footer>
+                    <button name="action_preview" type="object" string="Preview" class="btn-primary"/>
+                    <button name="action_export_csv" type="object" string="Export CSV" class="btn-secondary"/>
+                    <button name="action_archive_selected" type="object" string="Archive Selected" class="btn-danger"
+                            confirm="Archive the selected analytic accounts? Only accounts that still pass the server-side recheck will be archived."/>
+                    <button string="Close" special="cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_stale_analytic_account_cleanup_wizard" model="ir.actions.act_window">
+        <field name="name">Stale Analytic Account Cleanup</field>
+        <field name="res_model">ninassofts.stale.analytic.account.cleanup.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_stale_analytic_account_cleanup_wizard_form"/>
+        <field name="target">new</field>
+    </record>
+</odoo>

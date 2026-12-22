@@ -1,0 +1,25 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem
+        id="menu_ninassofts_dormant_customer_cleanup_root"
+        name="Dormant Customer Cleanup"
+        parent="sale.menu_sale_config"
+        sequence="90"
+        groups="base.group_system"/>
+
+    <menuitem
+        id="menu_ninassofts_dormant_customer_cleanup_wizard"
+        name="Run Cleanup"
+        parent="menu_ninassofts_dormant_customer_cleanup_root"
+        action="action_ninassofts_dormant_customer_cleanup_wizard"
+        sequence="10"
+        groups="base.group_system"/>
+
+    <menuitem
+        id="menu_ninassofts_dormant_customer_cleanup_log"
+        name="Cleanup Logs"
+        parent="menu_ninassofts_dormant_customer_cleanup_root"
+        action="action_ninassofts_dormant_customer_cleanup_log"
+        sequence="20"
+        groups="base.group_system"/>
+</odoo>

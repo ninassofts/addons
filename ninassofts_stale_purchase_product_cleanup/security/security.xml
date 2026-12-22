@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Admin-only access is enforced via ACLs and menu/action groups (base.group_system). -->
+</odoo>

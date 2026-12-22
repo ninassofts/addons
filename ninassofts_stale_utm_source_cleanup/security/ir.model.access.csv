@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_ninassofts_stale_utm_source_cleanup_log_system,ninassofts.stale.utm.source.cleanup.log.system,model_ninassofts_stale_utm_source_cleanup_log,base.group_system,1,0,1,0
+access_ninassofts_stale_utm_source_cleanup_wizard_system,ninassofts.stale.utm.source.cleanup.wizard.system,model_ninassofts_stale_utm_source_cleanup_wizard,base.group_system,1,1,1,1
+access_ninassofts_stale_utm_source_cleanup_line_system,ninassofts.stale.utm.source.cleanup.line.system,model_ninassofts_stale_utm_source_cleanup_line,base.group_system,1,1,1,1

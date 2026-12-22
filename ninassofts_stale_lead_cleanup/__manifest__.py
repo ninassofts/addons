@@ -1,4 +1,4 @@
-﻿{
+{
     "name": "Stale Lead Cleanup",
     "version": "17.0.1.0.0",
     "category": "Sales/CRM",

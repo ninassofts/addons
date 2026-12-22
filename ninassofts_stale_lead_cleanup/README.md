@@ -1,4 +1,4 @@
-﻿# Stale Lead Cleanup (ninassofts_stale_lead_cleanup)
+# Stale Lead Cleanup (ninassofts_stale_lead_cleanup)
 
 Dry-run wizard for Odoo 17 CRM to preview and archive stale leads/opportunities safely.
 

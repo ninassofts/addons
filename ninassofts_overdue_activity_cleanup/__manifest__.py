@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 {
     "name": "Overdue Activity Cleanup",
     "version": "17.0.1.0.0",

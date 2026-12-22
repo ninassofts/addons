@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 {
     "name": "Stale Purchase Product Cleanup",
     "summary": "Preview and archive purchasable products with no recent confirmed purchases",

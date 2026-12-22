@@ -1,0 +1,56 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_ninassofts_stale_task_cleanup_wizard_form" model="ir.ui.view">
+        <field name="name">ninassofts.stale.task.cleanup.wizard.form</field>
+        <field name="model">ninassofts.stale.task.cleanup.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Stale Task Cleanup">
+                <group>
+                    <group>
+                        <field name="threshold_days"/>
+                        <field name="date_basis"/>
+                        <field name="include_folded"/>
+                    </group>
+                    <group>
+                        <field name="project_id"/>
+                        <field name="user_ids" widget="many2many_tags"/>
+                        <field name="stage_id"/>
+                    </group>
+                </group>
+                <group>
+                    <field name="note" readonly="1" nolabel="1" invisible="not note"/>
+                </group>
+                <group col="4">
+                    <field name="preview_count" readonly="1"/>
+                    <field name="selected_count" readonly="1"/>
+                </group>
+                <field name="line_ids" nolabel="1">
+                    <tree string="Preview" editable="bottom" create="false" delete="false">
+                        <field name="selected"/>
+                        <field name="task_id" readonly="1"/>
+                        <field name="project_id" readonly="1"/>
+                        <field name="stage_id" readonly="1"/>
+                        <field name="assignee_names" readonly="1"/>
+                        <field name="basis_date" readonly="1"/>
+                        <field name="create_date_task" readonly="1"/>
+                    </tree>
+                </field>
+                <footer>
+                    <button name="action_preview" type="object" string="Preview (Dry Run)" class="btn-primary"/>
+                    <button name="action_archive_selected" type="object" string="Archive Selected" class="btn-secondary"
+                            confirm="Archive the selected tasks that still match the stale criteria? (You can restore them later.)"/>
+                    <button name="action_export_csv" type="object" string="Export CSV" class="btn-secondary"/>
+                    <button string="Close" special="cancel" class="btn-link"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_ninassofts_stale_task_cleanup_wizard" model="ir.actions.act_window">
+        <field name="name">Stale Task Cleanup</field>
+        <field name="res_model">ninassofts.stale.task.cleanup.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="view_id" ref="view_ninassofts_stale_task_cleanup_wizard_form"/>
+    </record>
+</odoo>

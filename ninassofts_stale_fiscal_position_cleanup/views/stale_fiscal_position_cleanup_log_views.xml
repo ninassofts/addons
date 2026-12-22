@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_stale_fiscal_position_cleanup_log_list" model="ir.ui.view">
+        <field name="name">ninassofts.stale.fiscal.position.cleanup.log.list</field>
+        <field name="model">ninassofts.stale.fiscal.position.cleanup.log</field>
+        <field name="arch" type="xml">
+            <tree string="Stale Fiscal Position Cleanup Logs" create="false" edit="false" delete="false">
+                <field name="executed_at"/>
+                <field name="action_type"/>
+                <field name="user_id"/>
+                <field name="company_id" optional="show"/>
+                <field name="threshold_days"/>
+                <field name="include_never_used" optional="show"/>
+                <field name="positions_found"/>
+                <field name="positions_archived"/>
+                <field name="name" optional="hide"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_stale_fiscal_position_cleanup_log_form" model="ir.ui.view">
+        <field name="name">ninassofts.stale.fiscal.position.cleanup.log.form</field>
+        <field name="model">ninassofts.stale.fiscal.position.cleanup.log</field>
+        <field name="arch" type="xml">
+            <form string="Stale Fiscal Position Cleanup Log" create="false" edit="false" delete="false">
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="display_name" readonly="1"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="action_type"/>
+                            <field name="executed_at"/>
+                            <field name="user_id"/>
+                        </group>
+                        <group>
+                            <field name="threshold_days"/>
+                            <field name="company_id"/>
+                            <field name="include_shared_positions"/>
+                            <field name="include_never_used"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group>
+                            <field name="positions_found"/>
+                            <field name="positions_archived"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Details" name="details">
+                            <field name="detail" readonly="1" nolabel="1" widget="text"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_stale_fiscal_position_cleanup_log" model="ir.actions.act_window">
+        <field name="name">Stale Fiscal Position Cleanup Logs</field>
+        <field name="res_model">ninassofts.stale.fiscal.position.cleanup.log</field>
+        <field name="view_mode">tree,form</field>
+        <field name="groups_id" eval="[(4, ref('base.group_system'))]"/>
+    </record>
+</odoo>

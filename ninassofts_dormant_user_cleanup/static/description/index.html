@@ -1,0 +1,119 @@
+<section class="oe_container">
+  <div class="oe_row oe_spaced">
+    <div class="oe_span12">
+      <h1>Dormant User Cleanup &mdash; License &amp; Security Hygiene for Odoo Admins</h1>
+      <p class="lead">Identify dormant internal users, review them safely with a dry-run, export the report, and archive accounts with an audit trail.</p>
+      <ul>
+        <li>Detect users who never logged in or have been inactive for N days.</li>
+        <li>Dry-run preview before any action (no changes by default).</li>
+        <li>Exclude admins, groups, and specific users.</li>
+        <li>Archive selected users safely and keep an audit log.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="oe_container">
+  <div class="oe_row oe_spaced">
+    <div class="oe_span12">
+      <h2>Control dormant accounts, not just reports</h2>
+      <p>Dormant User Cleanup helps Odoo administrators reduce license waste and security exposure from inactive internal accounts. It is designed as a safe admin workflow: preview first, act explicitly, and keep a trace.</p>
+      <ul>
+        <li><strong>Dormant user report</strong>: never connected or inactive for a configurable threshold.</li>
+        <li><strong>Dry-run by default</strong>: preview candidates before archiving.</li>
+        <li><strong>Safe exclusions</strong>: protect admin/system/public/share users and excluded groups.</li>
+        <li><strong>Manual archive action</strong>: reversible (<code>active = False</code>), no deletion.</li>
+        <li><strong>Audit log</strong>: who archived, when, how many, and which users.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="oe_container">
+  <div class="oe_row oe_spaced">
+    <div class="oe_span12">
+      <h2>The problem: dormant users cost money and create risk</h2>
+      <p>Over time, Odoo databases accumulate internal accounts for former employees, contractors, tests, or integrations that are no longer used. Dormant accounts can increase license costs (especially on Odoo Enterprise) and create avoidable security/compliance risk.</p>
+      <p>Manual cleanup is easy to postpone because admins need confidence they will not archive the wrong account.</p>
+    </div>
+  </div>
+</section>
+
+<section class="oe_container">
+  <div class="oe_row oe_spaced">
+    <div class="oe_span12">
+      <h2>What you get in V1</h2>
+
+      <h3>Dormant user detection</h3>
+      <p>Configure an inactivity threshold (days) and compute a preview of internal users who never logged in or have been inactive for too long.</p>
+
+      <h3>Dry-run preview &amp; CSV export</h3>
+      <p>Review candidates before taking action. Export the preview to CSV for validation or internal review.</p>
+
+      <h3>Exclusions and safety guards</h3>
+      <p>Exclude selected groups and users. Portal/public/share users and critical admin accounts are protected by server-side checks.</p>
+
+      <h3>Manual archive action</h3>
+      <p>Archive only the selected eligible users. Archiving is reversible in Odoo (users are deactivated, not deleted).</p>
+
+      <h3>Optional cron (disabled by default)</h3>
+      <p>An optional scheduled action can archive dormant users automatically, but it is disabled by default for safety.</p>
+
+      <h3>Audit log</h3>
+      <p>Each archive run records the actor, mode (manual/cron), threshold, counts, and archived users.</p>
+    </div>
+  </div>
+</section>
+
+<section class="oe_container">
+  <div class="oe_row oe_spaced">
+    <div class="oe_span12">
+      <h2>How it works</h2>
+      <ol>
+        <li><strong>Configure:</strong> set the inactivity threshold and exclusions.</li>
+        <li><strong>Preview:</strong> compute the dry-run list and optionally export CSV.</li>
+        <li><strong>Archive:</strong> manually archive selected eligible users (or enable cron explicitly).</li>
+      </ol>
+      <p><em>Safety first:</em> dry-run is the default workflow. Cron is disabled by default. Users are archived (deactivated), never deleted.</p>
+    </div>
+  </div>
+</section>
+
+<section class="oe_container">
+  <div class="oe_row oe_spaced">
+    <div class="oe_span12">
+      <h2>Compatibility &amp; requirements</h2>
+      <ul>
+        <li><strong>Odoo versions:</strong> 16.0, 17.0, 18.0, 19.0 (20.0 best-effort, publish only after runtime test).</li>
+        <li><strong>Edition:</strong> Community / Enterprise (to be validated during QA on target environments).</li>
+        <li><strong>Dependency:</strong> <code>base</code> only.</li>
+        <li><strong>Access:</strong> admin-only (<code>base.group_system</code>).</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="oe_container">
+  <div class="oe_row oe_spaced">
+    <div class="oe_span12">
+      <h2>FAQ</h2>
+      <p><strong>Does it delete users?</strong><br/>No. It archives users (<code>active = False</code>), which is reversible. It never deletes users.</p>
+      <p><strong>Is the cron enabled by default?</strong><br/>No. Dry-run/manual action is the default. Cron is opt-in.</p>
+      <p><strong>Can it archive portal or public users?</strong><br/>No. Portal/public/share and protected admin users are excluded by server-side checks.</p>
+      <p><strong>Can I review before archiving?</strong><br/>Yes. The wizard provides a dry-run preview and CSV export.</p>
+      <p><strong>Which Odoo versions are supported?</strong><br/>16.0, 17.0, 18.0, 19.0. Odoo 20.0 is best-effort until runtime-tested.</p>
+    </div>
+  </div>
+</section>
+
+<section class="oe_container">
+  <div class="oe_row oe_spaced">
+    <div class="oe_span12">
+      <h2>Support &amp; license</h2>
+      <p><strong>Author:</strong> ninassofts</p>
+      <p><strong>Support:</strong> <a href="mailto:ninassofts@gmail.com">ninassofts@gmail.com</a></p>
+      <p><strong>License:</strong> OPL-1</p>
+      <p><strong>Price:</strong> 15.00 EUR</p>
+    </div>
+  </div>
+</section>

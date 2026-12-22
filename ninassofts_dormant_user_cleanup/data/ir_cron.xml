@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="ir_cron_ninassofts_dormant_user_cleanup" model="ir.cron">
+        <field name="name">Dormant User Cleanup: Archive inactive internal users (Ninassofts)</field>
+        <field name="model_id" ref="model_ninassofts_dormant_user_cleanup_wizard"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_archive_dormant_users()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">weeks</field>
+        <field name="active">False</field>
+    </record>
+</odoo>

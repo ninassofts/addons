@@ -27,8 +27,9 @@ TODO (20.0): confirm interaction with ResSession (new class detected in res_devi
 and whether revocation must also target ResSession records.
     """.strip(),
     "author": "ninassofts",
-    "website": "https://github.com/ninassofts/addons",
-    "license": "LGPL-3",
+    "license": "OPL-1",
+    "price": 19.0,
+    "currency": "EUR",
     "depends": ["base"],
     "data": [
         "security/ir.model.access.csv",

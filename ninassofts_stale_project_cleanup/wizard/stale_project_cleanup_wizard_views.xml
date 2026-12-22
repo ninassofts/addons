@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_ninassofts_stale_project_cleanup_wizard_form" model="ir.ui.view">
+        <field name="name">ninassofts.stale.project.cleanup.wizard.form</field>
+        <field name="model">ninassofts.stale.project.cleanup.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Stale Project Cleanup">
+                <sheet>
+                    <div class="alert alert-warning" role="alert">
+                        <strong>Dry-run preview first.</strong>
+                        This tool archives stale projects by setting <code>active = False</code>.
+                        Projects with open tasks (active tasks in non-folded stages) are excluded by default.
+                        The archive action performs a server-side recheck before writing.
+                    </div>
+                    <group>
+                        <group string="Staleness">
+                            <field name="threshold_days"/>
+                            <field name="date_basis"/>
+                            <field name="exclude_with_open_tasks"/>
+                        </group>
+                        <group string="Filters">
+                            <field name="manager_id" options="{'no_create': True}"/>
+                            <field name="partner_id" options="{'no_create': True}"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group>
+                            <field name="preview_count" readonly="1"/>
+                            <field name="selected_count" readonly="1"/>
+                        </group>
+                        <group>
+                            <field name="note" readonly="1"/>
+                        </group>
+                    </group>
+
+                    <separator string="Preview (Dry Run)"/>
+                    <field name="line_ids" nolabel="1">
+                        <tree editable="bottom" create="0" delete="0">
+                            <field name="selected" widget="boolean_toggle"/>
+                            <field name="project_id" readonly="1" options="{'no_open': False}"/>
+                            <field name="manager_id" readonly="1"/>
+                            <field name="partner_id" readonly="1"/>
+                            <field name="open_task_count" readonly="1"/>
+                            <field name="basis_date" readonly="1"/>
+                            <field name="create_date_project" readonly="1"/>
+                        </tree>
+                    </field>
+                </sheet>
+                <footer>
+                    <button name="action_preview" type="object" string="Preview" class="btn-primary"/>
+                    <button name="action_archive_selected" type="object" string="Archive Selected" class="btn-danger"
+                            confirm="Archive selected projects? This sets active=False (reversible). Only projects still matching the stale criteria will be archived."/>
+                    <button name="action_export_csv" type="object" string="Export CSV" class="btn-secondary"/>
+                    <button string="Close" special="cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_ninassofts_stale_project_cleanup_wizard" model="ir.actions.act_window">
+        <field name="name">Stale Project Cleanup</field>
+        <field name="res_model">ninassofts.stale.project.cleanup.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_ninassofts_stale_project_cleanup_wizard_form"/>
+        <field name="target">new</field>
+        <field name="context">{}</field>
+    </record>
+</odoo>

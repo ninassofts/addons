@@ -7,7 +7,7 @@
         "Dry-run wizard to identify dormant customers and archive them safely with audit logging. "
         "Ported to Odoo 20.0 (best-effort, runtime validation pending)."
     ),
-    "author": "ninassofts",
+    "author": "SinasSofts",
     "support": "ninassofts@gmail.com",
     "license": "OPL-1",
     "price": 15.0,

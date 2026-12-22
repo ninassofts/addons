@@ -26,7 +26,7 @@ Strategy A (Odoo 20.0, best-effort): reuses native res.device / res.device.log.
 TODO (20.0): confirm interaction with ResSession (new class detected in res_device.py)
 and whether revocation must also target ResSession records.
     """,
-    "author": "ninassofts",
+    "author": "SinasSofts",
     "support": "ninassofts@gmail.com",
     "license": "OPL-1",
     "price": 19.0,

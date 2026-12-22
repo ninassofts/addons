@@ -12,7 +12,7 @@ them safely with a dry-run wizard, CSV export, and audit log.
 Ported to Odoo 20.0 (best-effort). Validate ORM/view/cron APIs against the
 target 20.0 source before production use.
 """,
-    "author": "ninassofts",
+    "author": "SinasSofts",
     "support": "ninassofts@gmail.com",
     "license": "OPL-1",
     "price": 15.0,

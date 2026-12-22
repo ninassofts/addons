@@ -11,7 +11,7 @@
         "(action_feedback/action_done), cron fields, access-control helpers, and view "
         "behavior on Odoo 20 before publishing."
     ),
-    "author": "ninassofts",
+    "author": "SinasSofts",
     "support": "ninassofts@gmail.com",
     "license": "OPL-1",
     "price": 12.0,

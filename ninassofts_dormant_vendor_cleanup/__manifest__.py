@@ -3,7 +3,7 @@
     "summary": "Preview and archive dormant vendors with no recent confirmed purchase orders",
     "version": "20.0.1.0.0",
     "category": "Inventory/Purchase",
-    "author": "ninassofts",
+    "author": "SinasSofts",
     "support": "ninassofts@gmail.com",
     "license": "OPL-1",
     "price": 15.0,

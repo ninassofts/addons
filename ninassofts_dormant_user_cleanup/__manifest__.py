@@ -17,7 +17,7 @@ strategy is defensive, but this build MUST be validated at runtime on a real Odo
 20.0 instance (res.users login field/schema, views, cron, settings app) before
 publishing on the Odoo Apps Store.
 """,
-    "author": "ninassofts",
+    "author": "SinasSofts",
     "support": "ninassofts@gmail.com",
     "license": "OPL-1",
     "price": 15.0,

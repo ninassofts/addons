@@ -4,7 +4,7 @@
     "category": "Sales",
     "summary": "Preview and bulk-cancel old draft/sent quotations safely",
     "description": "Find stale draft/sent quotations, preview them, export CSV, and cancel them in bulk with logging. (20.0 best-effort port; validate on Odoo 20 runtime.)",
-    "author": "ninassofts",
+    "author": "SinasSofts",
     "support": "ninassofts@gmail.com",
     "license": "OPL-1",
     "price": 15.0,

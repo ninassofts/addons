@@ -4,7 +4,7 @@
     "category": "Sales/CRM",
     "summary": "Preview and archive stale CRM leads safely with a dry-run wizard",
     "description": "Dry-run wizard to preview stale CRM leads/opportunities and archive them in bulk. Includes filters, CSV export, audit log, and optional cron (disabled by default). Best-effort port to Odoo 20.0: validate on a real Odoo 20 runtime before publishing.",
-    "author": "ninassofts",
+    "author": "SinasSofts",
     "support": "ninassofts@gmail.com",
     "license": "OPL-1",
     "price": 15.0,

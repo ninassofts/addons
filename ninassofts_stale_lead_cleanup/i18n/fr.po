@@ -1,0 +1,109 @@
+# Translation of Odoo Module.
+# This file contains the translation of the following modules:
+# 	* ninassofts_stale_lead_cleanup
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-22 00:00+0000\n"
+"PO-Revision-Date: 2026-12-22 00:00+0000\n"
+"Last-Translator: ninassofts\n"
+"Language-Team: \n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#. module: ninassofts_stale_lead_cleanup
+msgid "Stale Lead Cleanup"
+msgstr "Nettoyage des pistes obsolètes"
+
+#. module: ninassofts_stale_lead_cleanup
+msgid "Cleanup Wizard"
+msgstr "Assistant de nettoyage"
+
+#. module: ninassofts_stale_lead_cleanup
+msgid "Cleanup Logs"
+msgstr "Journaux de nettoyage"
+
+#. module: ninassofts_stale_lead_cleanup
+msgid "Preview"
+msgstr "Aperçu"
+
+#. module: ninassofts_stale_lead_cleanup
+msgid "Archive Selected"
+msgstr "Archiver la sélection"
+
+#. module: ninassofts_stale_lead_cleanup
+msgid "Export CSV"
+msgstr "Exporter CSV"
+
+#. module: ninassofts_stale_lead_cleanup
+msgid "Preview (Dry Run)"
+msgstr "Aperçu (simulation)"
+
+#. module: ninassofts_stale_lead_cleanup
+msgid "Older Than (Days)"
+msgstr "Plus ancien que (jours)"
+
+#. module: ninassofts_stale_lead_cleanup
+msgid "Date Basis"
+msgstr "Date de référence"
+
+#. module: ninassofts_stale_lead_cleanup
+msgid "Last Stage Update"
+msgstr "Dernière mise à jour d'étape"
+
+#. module: ninassofts_stale_lead_cleanup
+msgid "Create Date"
+msgstr "Date de création"
+
+#. module: ninassofts_stale_lead_cleanup
+msgid "Last Write Date"
+msgstr "Dernière date de modification"
+
+#. module: ninassofts_stale_lead_cleanup
+msgid "Sales Team"
+msgstr "Équipe commerciale"
+
+#. module: ninassofts_stale_lead_cleanup
+msgid "Salesperson"
+msgstr "Vendeur"
+
+#. module: ninassofts_stale_lead_cleanup
+msgid "Stage"
+msgstr "Étape"
+
+#. module: ninassofts_stale_lead_cleanup
+msgid "Leads & Opportunities"
+msgstr "Pistes et opportunités"
+
+#. module: ninassofts_stale_lead_cleanup
+msgid "Leads"
+msgstr "Pistes"
+
+#. module: ninassofts_stale_lead_cleanup
+msgid "Opportunities"
+msgstr "Opportunités"
+
+#. module: ninassofts_stale_lead_cleanup
+msgid "Won leads are never touched; eligibility is rechecked at execution time."
+msgstr "Les pistes gagnées ne sont jamais modifiées ; l'éligibilité est revérifiée côté serveur."
+
+#. module: ninassofts_stale_lead_cleanup
+msgid "Please run Preview first."
+msgstr "Veuillez d'abord lancer l'aperçu."
+
+#. module: ninassofts_stale_lead_cleanup
+msgid "No leads selected for archiving."
+msgstr "Aucune piste sélectionnée pour l'archivage."
+
+#. module: ninassofts_stale_lead_cleanup
+msgid "The threshold must be at least 1 day."
+msgstr "Le seuil doit être d'au moins 1 jour."
+
+#. module: ninassofts_stale_lead_cleanup
+msgid "There is no preview data to export. Run Preview first."
+msgstr "Aucune donnée d'aperçu à exporter. Lancez d'abord l'aperçu."

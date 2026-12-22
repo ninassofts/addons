@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_session_guard_log_list" model="ir.ui.view">
+        <field name="name">ninassofts.session.guard.log.list</field>
+        <field name="model">ninassofts.session.guard.log</field>
+        <field name="arch" type="xml">
+            <list string="Session Guard Logs" create="false" edit="false" delete="false" default_order="occurred_at desc">
+                <field name="occurred_at"/>
+                <field name="user_id"/>
+                <field name="actor_kind"/>
+                <field name="actor_user_id"/>
+                <field name="reason"/>
+                <field name="ip_address" optional="show"/>
+                <field name="session_ref" optional="hide"/>
+                <field name="result"/>
+                <field name="details" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_session_guard_log_form" model="ir.ui.view">
+        <field name="name">ninassofts.session.guard.log.form</field>
+        <field name="model">ninassofts.session.guard.log</field>
+        <field name="arch" type="xml">
+            <form string="Session Guard Log" create="false" edit="false" delete="false">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="occurred_at" readonly="1"/>
+                            <field name="user_id" readonly="1"/>
+                            <field name="actor_kind" readonly="1"/>
+                            <field name="actor_user_id" readonly="1"/>
+                            <field name="reason" readonly="1"/>
+                            <field name="result" readonly="1"/>
+                        </group>
+                        <group>
+                            <field name="ip_address" readonly="1"/>
+                            <field name="user_agent" readonly="1"/>
+                            <field name="session_ref" readonly="1"/>
+                            <field name="company_id" readonly="1" groups="base.group_multi_company"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="details" readonly="1"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_session_guard_log_search" model="ir.ui.view">
+        <field name="name">ninassofts.session.guard.log.search</field>
+        <field name="model">ninassofts.session.guard.log</field>
+        <field name="arch" type="xml">
+            <search string="Session Guard Logs">
+                <field name="user_id"/>
+                <field name="actor_user_id"/>
+                <field name="reason"/>
+                <field name="actor_kind"/>
+                <field name="ip_address"/>
+                <field name="session_ref"/>
+                <filter name="idle_timeout" string="Idle Timeout" domain="[('reason', '=', 'idle_timeout')]"/>
+                <filter name="admin_force" string="Admin Force" domain="[('reason', '=', 'admin_force')]"/>
+                <filter name="admin_revoke" string="Admin Revoke" domain="[('reason', '=', 'admin_revoke')]"/>
+                <separator/>
+                <filter name="failed" string="Failed" domain="[('result', '=', 'failed')]"/>
+                <group expand="0" string="Group By">
+                    <filter name="group_by_user" string="Target User" context="{'group_by': 'user_id'}"/>
+                    <filter name="group_by_reason" string="Reason" context="{'group_by': 'reason'}"/>
+                    <filter name="group_by_actor_kind" string="Actor Type" context="{'group_by': 'actor_kind'}"/>
+                    <filter name="group_by_date" string="Date" context="{'group_by': 'occurred_at:day'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_session_guard_logs" model="ir.actions.act_window">
+        <field name="name">Session Guard Logs</field>
+        <field name="res_model">ninassofts.session.guard.log</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_session_guard_log_search"/>
+        <field name="context">{}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                No session guard events yet.
+            </p>
+            <p>
+                Audit events are created when sessions expire due to inactivity or when an administrator revokes sessions.
+            </p>
+        </field>
+    </record>
+</odoo>

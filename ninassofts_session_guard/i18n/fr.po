@@ -1,0 +1,61 @@
+# Translation of Odoo Module.
+# This file contains the translation of the following modules:
+# 	* ninassofts_session_guard
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo 18.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-22 00:00+0000\n"
+"PO-Revision-Date: 2026-12-22 00:00+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#. module: ninassofts_session_guard
+msgid "Session Guard"
+msgstr "Session Guard"
+
+#. module: ninassofts_session_guard
+msgid "Active Sessions"
+msgstr "Sessions actives"
+
+#. module: ninassofts_session_guard
+msgid "Session Logs"
+msgstr "Journal des sessions"
+
+#. module: ninassofts_session_guard
+msgid "Disconnect This User"
+msgstr "Déconnecter cet utilisateur"
+
+#. module: ninassofts_session_guard
+msgid "Enable Session Guard"
+msgstr "Activer Session Guard"
+
+#. module: ninassofts_session_guard
+msgid "Global Inactivity Timeout (minutes)"
+msgstr "Délai d'inactivité global (minutes)"
+
+#. module: ninassofts_session_guard
+msgid "Session Inactivity Timeout (minutes)"
+msgstr "Délai d'inactivité de session (minutes)"
+
+#. module: ninassofts_session_guard
+msgid "Effective Session Timeout (minutes)"
+msgstr "Délai de session effectif (minutes)"
+
+#. module: ninassofts_session_guard
+msgid "Session Guard Logs"
+msgstr "Journaux Session Guard"
+
+#. module: ninassofts_session_guard
+msgid "Idle Timeout"
+msgstr "Expiration par inactivité"
+
+#. module: ninassofts_session_guard
+msgid "Admin Force Logout"
+msgstr "Déconnexion forcée (admin)"

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!--
+        Security model:
+        - This module is admin-only (base.group_system).
+        - Access rights are enforced in ir.model.access.csv.
+        - No record rules are required because only system administrators can use the feature.
+    -->
+</odoo>

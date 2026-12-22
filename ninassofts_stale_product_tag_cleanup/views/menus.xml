@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_stale_product_tag_cleanup_root"
+              name="Product Tag Cleanup"
+              parent="base.menu_custom"
+              sequence="90"
+              groups="base.group_system"/>
+
+    <menuitem id="menu_stale_product_tag_cleanup_wizard"
+              name="Clean Unused Product Tags"
+              parent="menu_stale_product_tag_cleanup_root"
+              action="action_stale_product_tag_cleanup_wizard"
+              sequence="10"
+              groups="base.group_system"/>
+
+    <menuitem id="menu_stale_product_tag_cleanup_log"
+              name="Cleanup Logs"
+              parent="menu_stale_product_tag_cleanup_root"
+              action="action_stale_product_tag_cleanup_log"
+              sequence="20"
+              groups="base.group_system"/>
+</odoo>

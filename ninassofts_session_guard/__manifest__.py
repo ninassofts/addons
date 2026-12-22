@@ -32,6 +32,7 @@ and whether revocation must also target ResSession records.
     "price": 19.0,
     "currency": "EUR",
     "depends": ["base"],
+    "images": ["static/description/banner.png"],
     "data": [
         "security/ir.model.access.csv",
         "data/ir_cron.xml",

@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_stale_lead_cleanup_wizard_form" model="ir.ui.view">
+        <field name="name">ninassofts.stale.lead.cleanup.wizard.form</field>
+        <field name="model">ninassofts.stale.lead.cleanup.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Stale Lead Cleanup">
+                <group>
+                    <group string="Staleness Rule">
+                        <field name="threshold_days"/>
+                        <field name="date_basis"/>
+                        <field name="lead_type"/>
+                    </group>
+                    <group string="Filters">
+                        <field name="team_id" options="{'no_create': True}"/>
+                        <field name="user_id" options="{'no_create': True}"/>
+                        <field name="stage_id" options="{'no_create': True}"/>
+                    </group>
+                </group>
+
+                <field name="preview_done" invisible="1"/>
+                <field name="warning_message" invisible="1"/>
+
+                <div class="alert alert-warning" role="alert" attrs="{'invisible': [('warning_message', '=', False)]}">
+                    <field name="warning_message" nolabel="1" readonly="1"/>
+                </div>
+
+                <group>
+                    <group>
+                        <field name="total_found" readonly="1"/>
+                    </group>
+                    <group>
+                        <field name="total_selected" readonly="1"/>
+                    </group>
+                </group>
+
+                <separator string="Preview (Dry Run)"/>
+                <field name="line_ids" nolabel="1" readonly="0">
+                    <tree create="false" delete="false" editable="bottom">
+                        <field name="selected" widget="boolean_toggle"/>
+                        <field name="lead_name"/>
+                        <field name="lead_type"/>
+                        <field name="partner_id" optional="show"/>
+                        <field name="team_id" optional="show"/>
+                        <field name="user_id" optional="show"/>
+                        <field name="stage_id" optional="show"/>
+                        <field name="create_date_lead" optional="show"/>
+                        <field name="date_last_stage_update" optional="show"/>
+                        <field name="age_days"/>
+                        <field name="company_id" optional="hide" groups="base.group_multi_company"/>
+                    </tree>
+                </field>
+
+                <footer>
+                    <button name="action_preview" type="object" string="Preview" class="btn-primary"/>
+                    <button name="action_archive_selected" type="object" string="Archive Selected"
+                            class="btn-secondary" attrs="{'invisible': [('preview_done', '=', False)]}"
+                            confirm="Archive the selected stale leads? This sets active=False (reversible). Won leads and non-eligible leads are skipped server-side."/>
+                    <button name="action_export_csv" type="object" string="Export CSV"
+                            class="btn-secondary" attrs="{'invisible': [('preview_done', '=', False)]}"/>
+                    <button string="Close" special="cancel" class="btn-link"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_stale_lead_cleanup_wizard" model="ir.actions.act_window">
+        <field name="name">Stale Lead Cleanup</field>
+        <field name="res_model">ninassofts.stale.lead.cleanup.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_stale_lead_cleanup_wizard_form"/>
+        <field name="target">new</field>
+        <field name="context">{}</field>
+    </record>
+</odoo>

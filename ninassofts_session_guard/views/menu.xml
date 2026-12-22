@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_session_guard_root"
+              name="Session Guard"
+              parent="base.menu_administration"
+              sequence="90"
+              groups="base.group_system"/>
+
+    <menuitem id="menu_session_guard_sessions"
+              name="Active Sessions"
+              parent="menu_session_guard_root"
+              action="action_session_guard_devices"
+              sequence="10"
+              groups="base.group_system"/>
+
+    <menuitem id="menu_session_guard_logs"
+              name="Session Logs"
+              parent="menu_session_guard_root"
+              action="action_session_guard_logs"
+              sequence="20"
+              groups="base.group_system"/>
+</odoo>

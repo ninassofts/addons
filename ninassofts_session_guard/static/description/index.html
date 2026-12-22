@@ -1,0 +1,25 @@
+<section class="oe_container">
+  <div class="oe_row oe_spaced">
+    <h2>Session Guard (Odoo 20.0 &mdash; Best Effort)</h2>
+    <p>
+      Session Guard gives Odoo administrators control over user sessions:
+      global inactivity timeout, per-user override, force logout, active sessions list,
+      and an audit log.
+    </p>
+    <p>
+      <strong>Best-effort / requires runtime validation on Odoo 20.0.</strong>
+      This port keeps Strategy A (native <code>res.device</code> / <code>res.device.log</code>).
+      Odoo 20.0 introduces a new <code>ResSession</code> model in the session/device area;
+      revocation and timeout enforcement must be validated on a real Odoo 20.0 instance before production use.
+    </p>
+    <ul>
+      <li>Global inactivity timeout with kill-switch</li>
+      <li>Per-user timeout override</li>
+      <li>Force logout of active sessions/devices</li>
+      <li>Active sessions list (native Odoo devices)</li>
+      <li>Audit log (timeout / admin actions)</li>
+    </ul>
+    <p><strong>Note:</strong> Session termination is effective at the next authenticated request.</p>
+    <p><em>Do not publish on Apps Store until runtime validation on Odoo 20.0 is completed (per PRD Option A).</em></p>
+  </div>
+</section>

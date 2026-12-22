@@ -1,0 +1,13 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="ir_cron_ninassofts_stale_project_cleanup" model="ir.cron">
+        <field name="name">NinasSofts: Archive Stale Projects (Disabled by Default)</field>
+        <field name="model_id" ref="model_ninassofts_stale_project_cleanup_log"/>
+        <field name="state">code</field>
+        <field name="code">model.cron_archive_stale_projects(threshold_days=180, date_basis='write_date', exclude_with_open_tasks=True)</field>
+        <field name="user_id" ref="base.user_root"/>
+        <field name="interval_number">1</field>
+        <field name="interval_type">weeks</field>
+        <field name="active">False</field>
+    </record>
+</odoo>

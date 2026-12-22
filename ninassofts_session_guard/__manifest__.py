@@ -20,6 +20,7 @@ Strategy B (Odoo 17.0): no native res.device/res.device.log; uses a dedicated
 session tracking model (hashed session reference, never raw SID).
     """.strip(),
     "author": "ninassofts",
+    "support": "ninassofts@gmail.com",
     "license": "OPL-1",
     "price": 19.0,
     "currency": "EUR",

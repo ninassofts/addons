@@ -25,6 +25,7 @@ session tracking model (hashed session reference, never raw SID).
     "price": 19.0,
     "currency": "EUR",
     "depends": ["base"],
+    "images": ["static/description/banner.png"],
     "data": [
         "security/ir.model.access.csv",
         "data/ir_cron.xml",

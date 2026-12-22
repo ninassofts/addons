@@ -1,6 +1,3 @@
-# -*- coding: utf-8 -*-
-# Ported to Odoo 20.0 (best-effort). TODO 20.0: verify ORM/view/cron APIs against
-# Odoo 20 source before production use.
 {
     "name": "NinasSofts Stale Project Cleanup",
     "summary": "Preview and archive stale projects safely (dry-run, filters, CSV export, log).",

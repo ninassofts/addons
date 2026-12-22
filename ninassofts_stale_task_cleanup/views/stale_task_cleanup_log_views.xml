@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <odoo>
     <!-- TODO 20.0: validate view/ribbon behavior and field availability on Odoo 20 runtime. -->
     <record id="view_stale_task_cleanup_log_list" model="ir.ui.view">

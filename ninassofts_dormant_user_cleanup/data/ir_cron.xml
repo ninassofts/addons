@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <odoo noupdate="1">
     <!-- TODO (20.0): verify ir.cron fields (model_id/state/code/interval_*) on a real Odoo 20.0 instance. -->
     <record id="ir_cron_ninassofts_dormant_user_cleanup" model="ir.cron">

@@ -1,4 +1,4 @@
-﻿# -*- coding: utf-8 -*-
+# -*- coding: utf-8 -*-
 # TODO 20.0 (best-effort): validate project.task fields (date_last_stage_update, active, user_ids,
 # stage_id.fold) and translation API (_ vs self.env._) against Odoo 20 source/runtime.
 from datetime import timedelta

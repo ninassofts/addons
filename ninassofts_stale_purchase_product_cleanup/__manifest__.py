@@ -1,4 +1,3 @@
-﻿# -*- coding: utf-8 -*-
 {
     # TODO 20.0: best-effort port from 18.0; validate on a real Odoo 20 runtime
     # (ORM signatures, action groups behavior, purchase/product APIs, cron, mail-less flows).

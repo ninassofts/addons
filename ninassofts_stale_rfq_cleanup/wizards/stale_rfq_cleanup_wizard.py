@@ -1,4 +1,4 @@
-﻿# -*- coding: utf-8 -*-
+# -*- coding: utf-8 -*-
 # TODO 20.0 (best-effort): validate purchase.order fields/states and notification action on Odoo 20.
 import base64
 import csv

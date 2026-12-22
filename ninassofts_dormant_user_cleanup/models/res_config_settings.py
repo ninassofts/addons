@@ -1,4 +1,4 @@
-﻿from odoo import _, api, fields, models
+from odoo import _, api, fields, models
 from odoo.exceptions import ValidationError
 
 PARAM_THRESHOLD = "ninassofts_dormant_user_cleanup.threshold_days"

@@ -1,4 +1,4 @@
-﻿# -*- coding: utf-8 -*-
+# -*- coding: utf-8 -*-
 # TODO 20.0 (best-effort): validate ORM/API against Odoo 20 source (translation _, cron, purchase.order fields).
 import logging
 

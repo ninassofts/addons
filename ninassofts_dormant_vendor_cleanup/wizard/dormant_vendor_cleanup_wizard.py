@@ -1,4 +1,4 @@
-﻿import base64
+import base64
 import csv
 import io
 from datetime import timedelta

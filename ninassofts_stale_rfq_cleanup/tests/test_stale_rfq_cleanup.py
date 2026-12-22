@@ -1,4 +1,4 @@
-﻿# -*- coding: utf-8 -*-
+# -*- coding: utf-8 -*-
 # TODO 20.0 (best-effort): verify res.users group field name (groups_id vs group_ids),
 # purchase.order.line uom field name (product_uom vs product_uom_id), and purchase states on Odoo 20.
 from datetime import timedelta

@@ -1,4 +1,4 @@
-﻿# TODO (20.0): validate this test on a real Odoo 20.0 instance.
+# TODO (20.0): validate this test on a real Odoo 20.0 instance.
 # - Confirm res.users.login_date exists and is writable via SQL for test setup.
 # - Confirm invalidate_recordset / TransactionCase behavior is unchanged.
 # - Confirm base.group_portal / base.group_system refs are unchanged.

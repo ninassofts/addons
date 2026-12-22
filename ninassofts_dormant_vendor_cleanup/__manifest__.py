@@ -1,4 +1,4 @@
-﻿{
+{
     "name": "Dormant Vendor Cleanup",
     "summary": "Preview and archive dormant vendors with no recent confirmed purchase orders",
     "version": "20.0.1.0.0",

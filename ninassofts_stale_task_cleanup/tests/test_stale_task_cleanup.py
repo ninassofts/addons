@@ -1,4 +1,4 @@
-﻿# -*- coding: utf-8 -*-
+# -*- coding: utf-8 -*-
 # TODO 20.0 (best-effort): verify project.task fields (date_last_stage_update, user_ids),
 # res.users group field name (groups_id vs group_ids), and stage model behavior on Odoo 20.
 from datetime import timedelta

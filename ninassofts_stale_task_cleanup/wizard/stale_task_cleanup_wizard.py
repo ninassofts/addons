@@ -1,4 +1,4 @@
-﻿# -*- coding: utf-8 -*-
+# -*- coding: utf-8 -*-
 # TODO 20.0 (best-effort): validate project.task fields / wizard behavior on Odoo 20 runtime.
 import base64
 import csv

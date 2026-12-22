@@ -1,8 +1,3 @@
-﻿# -*- coding: utf-8 -*-
-# TODO 20.0: Best-effort port from 18.0. Validate against Odoo 20 source/runtime before publishing.
-# - Verify purchase.order field names (user_id, date_order, state, product_uom on lines).
-# - Verify ir.cron schema and display_notification action params on Odoo 20.
-# - Verify res.users group field names in tests (groups_id vs group_ids).
 {
     "name": "Stale RFQ Cleanup",
     "summary": "Preview and cancel stale purchase RFQs in bulk (dry-run first)",

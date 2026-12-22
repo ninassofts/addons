@@ -1,4 +1,4 @@
-﻿# -*- coding: utf-8 -*-
+# -*- coding: utf-8 -*-
 from odoo import _, api, fields, models
 
 # TODO 20.0 (best-effort port from 18.0):

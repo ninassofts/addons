@@ -1,0 +1,23 @@
+{
+    "name": "Stale Product Tag Cleanup",
+    "summary": "Preview and safely clean unused product tags",
+    "version": "17.0.1.0.0",
+    "category": "Inventory",
+    "author": "SinasSofts",
+    "support": "ninassofts@gmail.com",
+    "license": "OPL-1",
+    "price": 15.0,
+    "currency": "EUR",
+    "depends": ["base", "product"],
+    "data": [
+        "security/security.xml",
+        "security/ir.model.access.csv",
+        "views/stale_product_tag_cleanup_log_views.xml",
+        "views/stale_product_tag_cleanup_wizard_views.xml",
+        "views/menus.xml",
+        "data/ir_cron.xml",
+    ],
+    "images": ["static/description/banner.png"],
+    "installable": True,
+    "application": False,
+}

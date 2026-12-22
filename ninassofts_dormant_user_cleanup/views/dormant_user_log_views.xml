@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_ninassofts_dormant_user_log_list" model="ir.ui.view">
+        <field name="name">ninassofts.dormant.user.log.list</field>
+        <field name="model">ninassofts.dormant.user.log</field>
+        <field name="arch" type="xml">
+            <list string="Dormant User Archive Logs" create="false" edit="false" delete="false">
+                <field name="executed_at"/>
+                <field name="executed_by_id"/>
+                <field name="mode"/>
+                <field name="threshold_days"/>
+                <field name="candidate_count"/>
+                <field name="archived_count"/>
+                <field name="skipped_count"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_ninassofts_dormant_user_log_form" model="ir.ui.view">
+        <field name="name">ninassofts.dormant.user.log.form</field>
+        <field name="model">ninassofts.dormant.user.log</field>
+        <field name="arch" type="xml">
+            <form string="Dormant User Archive Log" create="false" edit="false" delete="false">
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" readonly="1"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="executed_at"/>
+                            <field name="executed_by_id"/>
+                            <field name="mode"/>
+                            <field name="threshold_days"/>
+                        </group>
+                        <group>
+                            <field name="candidate_count"/>
+                            <field name="archived_count"/>
+                            <field name="skipped_count"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                    </group>
+                    <group string="Archived Users">
+                        <field name="archived_user_ids" nolabel="1" readonly="1" widget="many2many_tags"/>
+                    </group>
+                    <group string="Archived Logins Snapshot">
+                        <field name="archived_logins" nolabel="1" readonly="1"/>
+                    </group>
+                    <group string="Notes">
+                        <field name="notes" nolabel="1" readonly="1"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_ninassofts_dormant_user_log" model="ir.actions.act_window">
+        <field name="name">Dormant User Archive Logs</field>
+        <field name="res_model">ninassofts.dormant.user.log</field>
+        <field name="view_mode">list,form</field>
+        <field name="view_id" ref="view_ninassofts_dormant_user_log_list"/>
+        <field name="context">{}</field>
+    </record>
+</odoo>

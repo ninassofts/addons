@@ -1,1 +1,1 @@
-﻿from . import cleanup_log
+from . import cleanup_log

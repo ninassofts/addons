@@ -1,4 +1,4 @@
-﻿{
+{
     "name": "NinasSofts Dormant Customer Cleanup",
     "version": "16.0.1.0.0",
     "category": "Sales",

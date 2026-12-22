@@ -22,7 +22,7 @@ session tracking model (hashed session reference, never raw SID).
 TODO (16.0 port): verify settings view XPath/structure against Odoo 16.0
 res.config.settings form (classic o_settings_container/o_setting_box layout used).
 TODO (16.0 port): verify ir.http._authenticate hook signature/behavior on Odoo 16.0.
-    """.strip(),
+    """,
     "author": "ninassofts",
     "support": "ninassofts@gmail.com",
     "license": "OPL-1",

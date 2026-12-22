@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_stale_partner_tag_cleanup_log_list" model="ir.ui.view">
+        <field name="name">ninassofts.stale.partner.tag.cleanup.log.list</field>
+        <field name="model">ninassofts.stale.partner.tag.cleanup.log</field>
+        <field name="arch" type="xml">
+            <tree create="0" edit="0" delete="0">
+                <field name="run_at"/>
+                <field name="user_id"/>
+                <field name="tag_name"/>
+                <field name="tag_id_original"/>
+                <field name="action_taken"/>
+                <field name="note"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_stale_partner_tag_cleanup_log_form" model="ir.ui.view">
+        <field name="name">ninassofts.stale.partner.tag.cleanup.log.form</field>
+        <field name="model">ninassofts.stale.partner.tag.cleanup.log</field>
+        <field name="arch" type="xml">
+            <form create="0" edit="0" delete="0">
+                <sheet>
+                    <group>
+                        <field name="run_at"/>
+                        <field name="user_id"/>
+                        <field name="tag_name"/>
+                        <field name="tag_id_original"/>
+                        <field name="action_taken"/>
+                        <field name="note"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_stale_partner_tag_cleanup_log" model="ir.actions.act_window">
+        <field name="name">Partner Tag Cleanup Logs</field>
+        <field name="res_model">ninassofts.stale.partner.tag.cleanup.log</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+</odoo>

@@ -1,0 +1,87 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_stale_stock_route_cleanup_wizard_form" model="ir.ui.view">
+        <field name="name">ninassofts.stale.stock.route.cleanup.wizard.form</field>
+        <field name="model">ninassofts.stale.stock.route.cleanup.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Stale Stock Route Cleanup">
+                <header>
+                    <button name="action_preview"
+                            type="object"
+                            string="Preview (Dry Run)"
+                            class="btn-primary"/>
+                    <button name="action_archive_selected"
+                            type="object"
+                            string="Archive Selected"
+                            class="btn-secondary"
+                            confirm="Archive selected stale routes? This sets active=False after a server-side recheck. You can restore routes manually later."/>
+                    <button name="action_export_csv"
+                            type="object"
+                            string="Export CSV"
+                            class="btn-secondary"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,preview"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>Stale Stock Route Cleanup</h1>
+                        <p class="text-muted">
+                            Dry-run preview of active stock routes with no recent write/create activity.
+                            Archive is reversible (active=False) and rechecked server-side.
+                        </p>
+                    </div>
+                    <group>
+                        <group string="Scope">
+                            <field name="threshold_days"/>
+                            <field name="company_id" options="{'no_create': True}"/>
+                            <field name="include_shared_routes"/>
+                        </group>
+                        <group string="Safety Filters">
+                            <field name="exclude_with_rules"/>
+                            <field name="exclude_with_products"/>
+                            <field name="preview_count" readonly="1"/>
+                        </group>
+                    </group>
+
+                    <notebook>
+                        <page string="Preview Lines" name="preview_lines">
+                            <field name="line_ids" nolabel="1">
+                                <tree create="false" delete="false" editable="bottom">
+                                    <field name="selected" widget="boolean_toggle"/>
+                                    <field name="route_id" readonly="1" options="{'no_open': False}"/>
+                                    <field name="company_id" readonly="1" optional="show"/>
+                                    <field name="route_write_date" readonly="1"/>
+                                    <field name="route_create_date" readonly="1" optional="show"/>
+                                    <field name="rule_count" readonly="1" optional="show"/>
+                                    <field name="product_count" readonly="1" optional="show"/>
+                                    <field name="reason" readonly="1" optional="show"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <page string="How It Works" name="help">
+                            <group>
+                                <div colspan="2" class="text-muted">
+                                    <p><strong>Heuristic (conservative):</strong> a route is considered stale when its last write date is older than the threshold (fallback to create date if write date is empty).</p>
+                                    <p><strong>Safety:</strong> routes used by rules/products/categories/packagings/warehouses can be excluded. The archive action rechecks each route on the server before writing.</p>
+                                    <p><strong>Reversible:</strong> archiving sets <code>active=False</code> only. No route or rule is deleted.</p>
+                                    <p><strong>Admin only:</strong> this tool is restricted to system administrators.</p>
+                                </div>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+                <footer>
+                    <button string="Close" special="cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_stale_stock_route_cleanup_wizard" model="ir.actions.act_window">
+        <field name="name">Stale Stock Route Cleanup</field>
+        <field name="res_model">ninassofts.stale.stock.route.cleanup.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_stale_stock_route_cleanup_wizard_form"/>
+        <field name="target">new</field>
+        <field name="groups_id" eval="[(4, ref('base.group_system'))]"/>
+    </record>
+</odoo>

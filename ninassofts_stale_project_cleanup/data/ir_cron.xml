@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <odoo noupdate="1">
     <record id="ir_cron_ninassofts_stale_project_cleanup" model="ir.cron">
         <field name="name">NinasSofts: Archive Stale Projects (Disabled by Default)</field>

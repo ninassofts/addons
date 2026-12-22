@@ -1,4 +1,3 @@
-﻿# -*- coding: utf-8 -*-
 {
     "name": "NinasSofts Stale Project Cleanup",
     "summary": "Preview and archive stale projects safely (dry-run, filters, CSV export, log).",

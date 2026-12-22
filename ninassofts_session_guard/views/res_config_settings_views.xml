@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!--
+        Odoo 16.0 port: uses classic settings layout (app_settings_block / o_settings_container / o_setting_box).
+        TODO verify 16.0: confirm //div[hasclass('settings')] anchor exists on target 16.0 source and that
+        data-key/data-string behavior matches expected Settings app section navigation.
+    -->
+    <record id="res_config_settings_view_form_inherit_session_guard" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.ninassofts.session.guard</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[hasclass('settings')]" position="inside">
+                <div class="app_settings_block"
+                     data-string="Session Guard"
+                     string="Session Guard"
+                     data-key="ninassofts_session_guard"
+                     groups="base.group_system">
+                    <h2>Session Control</h2>
+                    <div class="row mt16 o_settings_container" name="session_guard_settings">
+                        <div class="col-12 col-lg-6 o_setting_box" id="session_guard_enabled_setting">
+                            <div class="o_setting_left_pane">
+                                <field name="session_guard_enabled"/>
+                            </div>
+                            <div class="o_setting_right_pane">
+                                <label for="session_guard_enabled"/>
+                                <div class="text-muted">
+                                    Kill-switch. When disabled, no automatic inactivity timeout is enforced.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-12 col-lg-6 o_setting_box" id="session_guard_timeout_setting">
+                            <div class="o_setting_left_pane"/>
+                            <div class="o_setting_right_pane">
+                                <label for="session_guard_timeout_minutes"/>
+                                <div class="text-muted">
+                                    0 disables automatic timeout. Users without a personal override use this value. Effective at next authenticated request.
+                                </div>
+                                <div class="content-group">
+                                    <div class="mt16">
+                                        <field name="session_guard_timeout_minutes" class="oe_inline"/>
+                                        <span class="ms-2">minutes</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-12 col-lg-6 o_setting_box" id="session_guard_throttle_setting">
+                            <div class="o_setting_left_pane"/>
+                            <div class="o_setting_right_pane">
+                                <label for="session_guard_last_seen_throttle_minutes"/>
+                                <div class="text-muted">
+                                    Performance guard. Minimum interval for activity freshness handling.
+                                </div>
+                                <div class="content-group">
+                                    <div class="mt16">
+                                        <field name="session_guard_last_seen_throttle_minutes" class="oe_inline"/>
+                                        <span class="ms-2">minutes</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-12 col-lg-6 o_setting_box" id="session_guard_retention_setting">
+                            <div class="o_setting_left_pane"/>
+                            <div class="o_setting_right_pane">
+                                <label for="session_guard_log_retention_days"/>
+                                <div class="text-muted">
+                                    Audit logs older than this are purged by cron. 0 keeps logs indefinitely.
+                                </div>
+                                <div class="content-group">
+                                    <div class="mt16">
+                                        <field name="session_guard_log_retention_days" class="oe_inline"/>
+                                        <span class="ms-2">days</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </xpath>
+        </field>
+    </record>
+</odoo>

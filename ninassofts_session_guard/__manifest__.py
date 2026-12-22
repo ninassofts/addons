@@ -24,6 +24,7 @@ Strategy A (Odoo 18.0): reuses native res.device / res.device.log.
     "price": 19.0,
     "currency": "EUR",
     "depends": ["base"],
+    "images": ["static/description/banner.png"],
     "data": [
         "security/ir.model.access.csv",
         "data/ir_cron.xml",

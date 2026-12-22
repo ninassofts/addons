@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_session_guard_session_tree" model="ir.ui.view">
+        <field name="name">ninassofts.session.guard.session.tree</field>
+        <field name="model">ninassofts.session.guard.session</field>
+        <field name="arch" type="xml">
+            <tree string="Active Sessions" create="false" edit="false" delete="false" default_order="last_activity desc">
+                <field name="user_id"/>
+                <field name="last_activity"/>
+                <field name="ip_address"/>
+                <field name="user_agent" optional="show"/>
+                <field name="revoked" optional="show"/>
+                <field name="revoked_at" optional="hide"/>
+                <field name="revoke_reason" optional="hide"/>
+                <field name="is_current" optional="show"/>
+                <button name="action_session_guard_revoke"
+                        type="object"
+                        string="Revoke"
+                        class="btn-link"
+                        groups="base.group_system"
+                        confirm="Revoke this session? The user will be disconnected at the next request."/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_session_guard_session_form" model="ir.ui.view">
+        <field name="name">ninassofts.session.guard.session.form</field>
+        <field name="model">ninassofts.session.guard.session</field>
+        <field name="arch" type="xml">
+            <form string="Session" create="false" edit="false" delete="false">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="user_id" readonly="1"/>
+                            <field name="session_ref" readonly="1"/>
+                            <field name="last_activity" readonly="1"/>
+                            <field name="is_current" readonly="1"/>
+                        </group>
+                        <group>
+                            <field name="ip_address" readonly="1"/>
+                            <field name="user_agent" readonly="1"/>
+                            <field name="revoked" readonly="1"/>
+                            <field name="revoked_at" readonly="1"/>
+                            <field name="revoke_reason" readonly="1"/>
+                            <field name="actor_user_id" readonly="1"/>
+                            <field name="company_id" readonly="1" groups="base.group_multi_company"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_session_guard_session_search" model="ir.ui.view">
+        <field name="name">ninassofts.session.guard.session.search</field>
+        <field name="model">ninassofts.session.guard.session</field>
+        <field name="arch" type="xml">
+            <search string="Sessions">
+                <field name="user_id"/>
+                <field name="ip_address"/>
+                <field name="session_ref"/>
+                <field name="revoke_reason"/>
+                <filter name="active" string="Active" domain="[('revoked', '=', False)]"/>
+                <filter name="revoked" string="Revoked" domain="[('revoked', '=', True)]"/>
+                <separator/>
+                <filter name="my_sessions" string="My Sessions" domain="[('user_id', '=', uid)]"/>
+                <group expand="0" string="Group By">
+                    <filter name="group_by_user" string="User" context="{'group_by': 'user_id'}"/>
+                    <filter name="group_by_revoked" string="Revoked" context="{'group_by': 'revoked'}"/>
+                    <filter name="group_by_reason" string="Revoke Reason" context="{'group_by': 'revoke_reason'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_session_guard_sessions" model="ir.actions.act_window">
+        <field name="name">Active Sessions</field>
+        <field name="res_model">ninassofts.session.guard.session</field>
+        <field name="view_mode">tree,form</field>
+        <field name="search_view_id" ref="view_session_guard_session_search"/>
+        <field name="view_id" ref="view_session_guard_session_tree"/>
+        <field name="context">{"search_default_active": 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                No tracked sessions found.
+            </p>
+            <p>
+                This list shows sessions tracked by Session Guard (Strategy B, DB-first).
+                Sessions are marked revoked at the next request when an inactivity timeout is exceeded
+                or when an administrator forces logout.
+            </p>
+        </field>
+    </record>
+</odoo>

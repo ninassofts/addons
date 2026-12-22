@@ -1,0 +1,117 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* ninassofts_session_guard
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 17.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-22 00:00+0000\n"
+"PO-Revision-Date: 2026-12-22 00:00+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#. module: ninassofts_session_guard
+msgid "Session Guard"
+msgstr "Session Guard"
+
+#. module: ninassofts_session_guard
+msgid "Active Sessions"
+msgstr "Sessions actives"
+
+#. module: ninassofts_session_guard
+msgid "Session Logs"
+msgstr "Journaux de session"
+
+#. module: ninassofts_session_guard
+msgid "Session Guard Logs"
+msgstr "Journaux Session Guard"
+
+#. module: ninassofts_session_guard
+msgid "Session Guard Log"
+msgstr "Journal Session Guard"
+
+#. module: ninassofts_session_guard
+msgid "Enable Session Guard"
+msgstr "Activer Session Guard"
+
+#. module: ninassofts_session_guard
+msgid "Global Inactivity Timeout (minutes)"
+msgstr "Délai d'inactivité global (minutes)"
+
+#. module: ninassofts_session_guard
+msgid "Last Seen Throttle (minutes)"
+msgstr "Limitation de mise à jour d'activité (minutes)"
+
+#. module: ninassofts_session_guard
+msgid "Log Retention (days)"
+msgstr "Rétention des journaux (jours)"
+
+#. module: ninassofts_session_guard
+msgid "Disconnect This User"
+msgstr "Déconnecter cet utilisateur"
+
+#. module: ninassofts_session_guard
+msgid "Inactivity Timeout"
+msgstr "Délai d'inactivité"
+
+#. module: ninassofts_session_guard
+msgid "Session Inactivity Timeout (minutes)"
+msgstr "Délai d'inactivité de session (minutes)"
+
+#. module: ninassofts_session_guard
+msgid "Effective Session Timeout (minutes)"
+msgstr "Délai de session effectif (minutes)"
+
+#. module: ninassofts_session_guard
+msgid "Idle Timeout"
+msgstr "Expiration par inactivité"
+
+#. module: ninassofts_session_guard
+msgid "Admin Force Logout"
+msgstr "Déconnexion forcée (admin)"
+
+#. module: ninassofts_session_guard
+msgid "Admin Revoke"
+msgstr "Révocation admin"
+
+#. module: ninassofts_session_guard
+msgid "Session Reference"
+msgstr "Référence de session"
+
+#. module: ninassofts_session_guard
+msgid "Revoke"
+msgstr "Révoquer"
+
+#. module: ninassofts_session_guard
+msgid "Revoked"
+msgstr "Révoquée"
+
+#. module: ninassofts_session_guard
+msgid "Active"
+msgstr "Active"
+
+#. module: ninassofts_session_guard
+msgid "Session expired due to inactivity."
+msgstr "Session expirée pour cause d'inactivité."
+
+#. module: ninassofts_session_guard
+msgid "Only administrators can force logout users."
+msgstr "Seuls les administrateurs peuvent forcer la déconnexion des utilisateurs."
+
+#. module: ninassofts_session_guard
+msgid "Only administrators can revoke sessions."
+msgstr "Seuls les administrateurs peuvent révoquer des sessions."
+
+#. module: ninassofts_session_guard
+msgid "Active sessions were revoked for the selected user(s). Effect applies at next request."
+msgstr "Les sessions actives des utilisateurs sélectionnés ont été révoquées. L'effet s'applique à la prochaine requête."
+
+#. module: ninassofts_session_guard
+msgid "Selected session(s) were revoked. Effect applies at next request."
+msgstr "Les sessions sélectionnées ont été révoquées. L'effet s'applique à la prochaine requête."

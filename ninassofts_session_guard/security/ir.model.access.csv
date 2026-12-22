@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_ninassofts_session_guard_log_admin,ninassofts.session.guard.log admin,model_ninassofts_session_guard_log,base.group_system,1,0,0,0
+access_ninassofts_session_guard_session_admin,ninassofts.session.guard.session admin,model_ninassofts_session_guard_session,base.group_system,1,0,0,0

@@ -1,0 +1,18 @@
+<section class="oe_container">
+  <div class="oe_row oe_spaced">
+    <h2>Session Guard</h2>
+    <p class="oe_mt16">
+      Admin session control for Odoo 17.0 (Strategy B, DB-first session tracking).
+    </p>
+    <ul>
+      <li>Global inactivity timeout with kill-switch.</li>
+      <li>Per-user timeout override.</li>
+      <li>Force logout of active sessions from the user form.</li>
+      <li>Tracked active sessions list and audit log.</li>
+      <li>No raw SID stored (hashed session reference only).</li>
+    </ul>
+    <p class="text-muted">
+      Note: session revocation is enforced at the next authenticated request.
+    </p>
+  </div>
+</section>

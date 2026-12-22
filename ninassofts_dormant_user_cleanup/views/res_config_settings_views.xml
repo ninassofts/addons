@@ -1,0 +1,65 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form_ninassofts_dormant_user_cleanup" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.ninassofts.dormant.user.cleanup</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[hasclass('settings')]" position="inside">
+                <div class="app_settings_block"
+                     data-string="Dormant User Cleanup"
+                     string="Dormant User Cleanup"
+                     data-key="ninassofts_dormant_user_cleanup"
+                     groups="base.group_system">
+                    <h2>Dormant User Cleanup</h2>
+                    <div class="row mt16 o_settings_container" name="ninassofts_dormant_user_cleanup_block">
+                        <div class="col-12 col-lg-6 o_setting_box" id="ninassofts_dormant_threshold_days_setting">
+                            <div class="o_setting_left_pane"/>
+                            <div class="o_setting_right_pane">
+                                <label for="ninassofts_dormant_threshold_days" string="Inactivity threshold (days)"/>
+                                <div class="text-muted">
+                                    Internal users with no login or last login older than this number of days are considered dormant.
+                                </div>
+                                <div class="content-group">
+                                    <div class="mt16">
+                                        <field name="ninassofts_dormant_threshold_days" class="oe_inline"/>
+                                        <span class="ms-1">day(s)</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-12 col-lg-6 o_setting_box" id="ninassofts_dormant_exclude_groups_setting">
+                            <div class="o_setting_left_pane"/>
+                            <div class="o_setting_right_pane">
+                                <label for="ninassofts_dormant_exclude_group_ids" string="Excluded groups"/>
+                                <div class="text-muted">
+                                    Users in these groups are never proposed or archived (Administration/Settings is always enforced).
+                                </div>
+                                <div class="content-group">
+                                    <div class="mt16">
+                                        <field name="ninassofts_dormant_exclude_group_ids"
+                                               widget="many2many_tags"
+                                               options="{'no_create': True}"/>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-12 col-lg-6 o_setting_box" id="ninassofts_dormant_cron_enabled_setting">
+                            <div class="o_setting_left_pane">
+                                <field name="ninassofts_dormant_cron_enabled"/>
+                            </div>
+                            <div class="o_setting_right_pane">
+                                <label for="ninassofts_dormant_cron_enabled" string="Automatic cleanup (cron)"/>
+                                <div class="text-muted">
+                                    Enable the scheduled action to archive dormant users automatically using the configured rules. Disabled by default.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </xpath>
+        </field>
+    </record>
+</odoo>

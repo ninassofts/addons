@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_ninassofts_stale_utm_campaign_cleanup_wizard_form" model="ir.ui.view">
+        <field name="name">ninassofts.stale.utm.campaign.cleanup.wizard.form</field>
+        <field name="model">ninassofts.stale.utm.campaign.cleanup.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Stale UTM Campaign Cleanup">
+                <group>
+                    <div colspan="2" class="o_form_label">
+                        <p>
+                            Dry-run scan for <strong>utm.campaign</strong> records with no linked records.
+                            The scan performs a defensive registry check on stored Many2one fields referencing
+                            <code>utm.campaign</code>. Cleanup is server-side rechecked before each action.
+                        </p>
+                        <p>
+                            Safe action: archive the campaign when an <code>active</code> field exists;
+                            otherwise delete only if it is still unused.
+                        </p>
+                    </div>
+                </group>
+                <group>
+                    <group>
+                        <field name="scanned_count" readonly="1"/>
+                        <field name="stale_count" readonly="1"/>
+                    </group>
+                    <group>
+                        <field name="scan_done" invisible="1"/>
+                        <field name="csv_filename" invisible="1"/>
+                        <field name="csv_file" filename="csv_filename" readonly="1" invisible="not csv_file"/>
+                    </group>
+                </group>
+                <field name="line_ids" nolabel="1" readonly="0">
+                    <list create="0" delete="0" editable="bottom">
+                        <field name="selected" readonly="status in ('cleaned', 'error')"/>
+                        <field name="campaign_id_res_id" string="ID" readonly="1"/>
+                        <field name="campaign_name" readonly="1"/>
+                        <field name="campaign_active" readonly="1"/>
+                        <field name="ref_count" readonly="1"/>
+                        <field name="ref_details" readonly="1" optional="show"/>
+                        <field name="is_stale" readonly="1"/>
+                        <field name="status" readonly="1"/>
+                        <field name="action_result" readonly="1" optional="show"/>
+                        <field name="campaign_id" column_invisible="1"/>
+                        <field name="has_active_field" column_invisible="1"/>
+                    </list>
+                </field>
+                <footer>
+                    <button name="action_scan" type="object" string="Scan / Refresh Preview" class="btn-primary"/>
+                    <button name="action_cleanup" type="object" string="Clean Selected (Safe)" class="btn-secondary"
+                            invisible="not scan_done"/>
+                    <button name="action_export_csv" type="object" string="Export CSV" class="btn-secondary"
+                            invisible="not scan_done"/>
+                    <button string="Close" special="cancel" class="btn-link"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_ninassofts_stale_utm_campaign_cleanup_wizard" model="ir.actions.act_window">
+        <field name="name">Stale UTM Campaign Cleanup</field>
+        <field name="res_model">ninassofts.stale.utm.campaign.cleanup.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_ninassofts_stale_utm_campaign_cleanup_wizard_form"/>
+        <field name="target">new</field>
+        <field name="context">{}</field>
+    </record>
+</odoo>

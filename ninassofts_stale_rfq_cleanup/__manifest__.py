@@ -3,7 +3,7 @@
     "summary": "Preview and cancel stale purchase RFQs in bulk (dry-run first)",
     "version": "19.0.1.0.0",
     "category": "Inventory/Purchase",
-    "author": "ninassofts",
+    "author": "SinasSofts",
     "support": "ninassofts@gmail.com",
     "license": "OPL-1",
     "price": 15.0,

@@ -18,7 +18,7 @@ Features (V1):
 
 Strategy A (Odoo 19.0): reuses native res.device / res.device.log.
     """,
-    "author": "ninassofts",
+    "author": "SinasSofts",
     "support": "ninassofts@gmail.com",
     "license": "OPL-1",
     "price": 19.0,

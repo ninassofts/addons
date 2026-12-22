@@ -3,7 +3,7 @@
     "summary": "Preview and archive purchasable products with no recent confirmed purchases",
     "version": "19.0.1.0.0",
     "category": "Inventory/Purchase",
-    "author": "ninassofts",
+    "author": "SinasSofts",
     "support": "ninassofts@gmail.com",
     "license": "OPL-1",
     "price": 15.0,

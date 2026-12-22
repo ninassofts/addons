@@ -1,0 +1,23 @@
+{
+    "name": "Stale Payment Term Cleanup",
+    "summary": "Preview and archive stale payment terms with a safe dry-run wizard",
+    "version": "19.0.1.0.0",
+    "category": "Accounting",
+    "author": "SinasSofts",
+    "support": "ninassofts@gmail.com",
+    "license": "OPL-1",
+    "price": 15.0,
+    "currency": "EUR",
+    "depends": ["base", "account"],
+    "data": [
+        "security/security.xml",
+        "security/ir.model.access.csv",
+        "views/stale_payment_term_cleanup_log_views.xml",
+        "wizard/stale_payment_term_cleanup_wizard_views.xml",
+        "views/menus.xml",
+        "data/ir_cron.xml",
+    ],
+    "images": ["static/description/banner.png"],
+    "installable": True,
+    "application": False,
+}

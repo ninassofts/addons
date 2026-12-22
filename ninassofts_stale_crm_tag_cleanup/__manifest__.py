@@ -1,0 +1,22 @@
+{
+    "name": "Stale CRM Tag Cleanup",
+    "summary": "Preview and safely clean unused CRM tags",
+    "version": "20.0.1.0.0",
+    "category": "CRM",
+    "author": "SinasSofts",
+    "support": "ninassofts@gmail.com",
+    "license": "OPL-1",
+    "price": 15.0,
+    "currency": "EUR",
+    "depends": ["base", "crm"],
+    "data": [
+        "security/security.xml",
+        "security/ir.model.access.csv",
+        "views/stale_crm_tag_cleanup_views.xml",
+        "views/menus.xml",
+        "data/ir_cron.xml",
+    ],
+    "images": ["static/description/banner.png"],
+    "installable": True,
+    "application": False,
+}

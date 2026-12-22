@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem
+        id="menu_stale_analytic_account_cleanup_root"
+        name="Stale Analytic Cleanup"
+        parent="analytic.menu_analytic_accounting"
+        sequence="90"
+        groups="base.group_system"/>
+
+    <menuitem
+        id="menu_stale_analytic_account_cleanup_wizard"
+        name="Cleanup Wizard"
+        parent="menu_stale_analytic_account_cleanup_root"
+        action="action_stale_analytic_account_cleanup_wizard"
+        sequence="10"
+        groups="base.group_system"/>
+
+    <menuitem
+        id="menu_stale_analytic_account_cleanup_log"
+        name="Cleanup Logs"
+        parent="menu_stale_analytic_account_cleanup_root"
+        action="action_stale_analytic_account_cleanup_log"
+        sequence="20"
+        groups="base.group_system"/>
+</odoo>

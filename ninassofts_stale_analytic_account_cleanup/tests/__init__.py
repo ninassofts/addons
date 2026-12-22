@@ -1,0 +1,1 @@
+from . import test_stale_analytic_account_cleanup

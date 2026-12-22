@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_stale_rfq_cleanup_wizard_form" model="ir.ui.view">
+        <field name="name">ninassofts.stale.rfq.cleanup.wizard.form</field>
+        <field name="model">ninassofts.stale.rfq.cleanup.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Stale RFQ Cleanup">
+                <group>
+                    <group>
+                        <field name="threshold_days"/>
+                        <field name="date_basis"/>
+                    </group>
+                    <group>
+                        <field name="buyer_id" options="{'no_create': True}"/>
+                        <field name="partner_id" options="{'no_create': True}" context="{'search_default_supplier': 1}"/>
+                    </group>
+                </group>
+                <group>
+                    <group>
+                        <field name="candidate_count" readonly="1"/>
+                        <field name="selected_count" readonly="1"/>
+                    </group>
+                    <group>
+                        <p class="text-muted" colspan="2">
+                            Dry-run preview only: no RFQ is cancelled until you click
+                            <strong>Cancel Selected RFQs</strong>. Only RFQs in states
+                            Draft, RFQ Sent, or To Approve are targeted.
+                        </p>
+                    </group>
+                </group>
+
+                <separator string="Preview"/>
+                <field name="line_ids" nolabel="1">
+                    <tree editable="bottom" create="0" delete="0">
+                        <field name="selected" widget="boolean_toggle"/>
+                        <field name="order_id" readonly="1" force_save="1"/>
+                        <field name="partner_id" readonly="1" optional="show"/>
+                        <field name="buyer_id" readonly="1" optional="show"/>
+                        <field name="date_value" readonly="1"/>
+                        <field name="age_days" readonly="1"/>
+                        <field name="state" readonly="1"/>
+                        <field name="amount_total" readonly="1" optional="show"/>
+                        <field name="currency_id" column_invisible="1"/>
+                    </tree>
+                </field>
+
+                <footer>
+                    <button name="action_compute_preview" type="object" string="Compute Preview" class="btn-primary"/>
+                    <button name="action_export_csv" type="object" string="Export CSV" class="btn-secondary"/>
+                    <button name="action_cancel_selected" type="object" string="Cancel Selected RFQs" class="btn-danger"
+                            confirm="This will cancel the selected stale RFQs after a server-side safety recheck. Confirmed/locked purchase orders are never touched. Continue?"/>
+                    <button name="action_reset" type="object" string="Reset" class="btn-secondary"/>
+                    <button string="Close" special="cancel" class="btn-link"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_stale_rfq_cleanup_wizard" model="ir.actions.act_window">
+        <field name="name">Stale RFQ Cleanup</field>
+        <field name="res_model">ninassofts.stale.rfq.cleanup.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_stale_rfq_cleanup_wizard_form"/>
+        <field name="target">new</field>
+        <field name="context">{}</field>
+    </record>
+</odoo>

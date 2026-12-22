@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_stale_rfq_cleanup_log_admin,stale.rfq.cleanup.log.admin,model_ninassofts_stale_rfq_cleanup_log,base.group_system,1,0,1,0
+access_stale_rfq_cleanup_log_line_admin,stale.rfq.cleanup.log.line.admin,model_ninassofts_stale_rfq_cleanup_log_line,base.group_system,1,0,1,0
+access_stale_rfq_cleanup_wizard_admin,stale.rfq.cleanup.wizard.admin,model_ninassofts_stale_rfq_cleanup_wizard,base.group_system,1,1,1,1
+access_stale_rfq_cleanup_wizard_line_admin,stale.rfq.cleanup.wizard.line.admin,model_ninassofts_stale_rfq_cleanup_wizard_line,base.group_system,1,1,1,1

@@ -19,8 +19,9 @@ Features (V1):
 Strategy A (Odoo 18.0): reuses native res.device / res.device.log.
     """.strip(),
     "author": "ninassofts",
-    "website": "https://github.com/ninassofts/addons",
-    "license": "LGPL-3",
+    "license": "OPL-1",
+    "price": 19.0,
+    "currency": "EUR",
     "depends": ["base"],
     "data": [
         "security/ir.model.access.csv",

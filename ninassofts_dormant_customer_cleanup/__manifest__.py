@@ -4,7 +4,7 @@
     "category": "Sales",
     "summary": "Preview and archive dormant customers with no recent confirmed sales.",
     "description": "Dry-run wizard to identify dormant customers and archive them safely with audit logging.",
-    "author": "ninassofts",
+    "author": "SinasSofts",
     "support": "ninassofts@gmail.com",
     "license": "OPL-1",
     "price": 15.0,

@@ -3,7 +3,7 @@
     "summary": "Preview and archive stale project tasks safely (dry-run, filters, CSV export, log).",
     "version": "17.0.1.0.0",
     "category": "Project",
-    "author": "ninassofts",
+    "author": "SinasSofts",
     "support": "ninassofts@gmail.com",
     "license": "OPL-1",
     "price": 15.0,

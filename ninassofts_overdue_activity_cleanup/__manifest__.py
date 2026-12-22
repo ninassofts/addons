@@ -4,7 +4,7 @@
     "category": "Productivity/Administration",
     "summary": "Preview and bulk-clean overdue activities safely",
     "description": "Admin wizard to preview, export, mark done, or cancel overdue mail activities with dry-run and audit log.",
-    "author": "ninassofts",
+    "author": "SinasSofts",
     "support": "ninassofts@gmail.com",
     "license": "OPL-1",
     "price": 12.0,

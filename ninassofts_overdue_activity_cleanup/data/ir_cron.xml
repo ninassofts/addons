@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <!-- Best-effort 20.0 port: verify ir.cron field names/semantics on Odoo 20 (model_id/state/code/interval_*). -->
+    <record id="ir_cron_overdue_activity_cleanup" model="ir.cron">
+        <field name="name">Overdue Activity Cleanup (Dry-run)</field>
+        <field name="model_id" ref="model_ninassofts_overdue_activity_cleanup_log"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_overdue_activity_cleanup()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">weeks</field>
+        <field name="active">False</field>
+        <field name="user_id" ref="base.user_root"/>
+    </record>
+</odoo>

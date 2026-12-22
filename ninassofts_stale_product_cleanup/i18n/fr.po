@@ -1,0 +1,85 @@
+# Translation of Odoo Module.
+# This file contains the translation of the following modules:
+# 	* ninassofts_stale_product_cleanup
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-22 00:00+0000\n"
+"PO-Revision-Date: 2026-12-22 00:00+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#. module: ninassofts_stale_product_cleanup
+msgid "Stale Product Cleanup"
+msgstr "Nettoyage des produits obsolètes"
+
+#. module: ninassofts_stale_product_cleanup
+msgid "Run Cleanup"
+msgstr "Lancer le nettoyage"
+
+#. module: ninassofts_stale_product_cleanup
+msgid "Cleanup Logs"
+msgstr "Journaux de nettoyage"
+
+#. module: ninassofts_stale_product_cleanup
+msgid "Preview"
+msgstr "Aperçu"
+
+#. module: ninassofts_stale_product_cleanup
+msgid "Archive Selected"
+msgstr "Archiver la sélection"
+
+#. module: ninassofts_stale_product_cleanup
+msgid "Export CSV"
+msgstr "Exporter CSV"
+
+#. module: ninassofts_stale_product_cleanup
+msgid "No Sales Since (Days)"
+msgstr "Aucune vente depuis (jours)"
+
+#. module: ninassofts_stale_product_cleanup
+msgid "Include Never Sold Products"
+msgstr "Inclure les produits jamais vendus"
+
+#. module: ninassofts_stale_product_cleanup
+msgid "Exclude Products With Recent Quotation"
+msgstr "Exclure les produits avec devis récent"
+
+#. module: ninassofts_stale_product_cleanup
+msgid "Candidate Products (dry-run)"
+msgstr "Produits candidats (simulation)"
+
+#. module: ninassofts_stale_product_cleanup
+msgid "Stale Product Cleanup Log"
+msgstr "Journal de nettoyage des produits obsolètes"
+
+#. module: ninassofts_stale_product_cleanup
+msgid "Archived by stale product cleanup wizard."
+msgstr "Archivé par l'assistant de nettoyage des produits obsolètes."
+
+#. module: ninassofts_stale_product_cleanup
+msgid "Please select at least one product to archive."
+msgstr "Veuillez sélectionner au moins un produit à archiver."
+
+#. module: ninassofts_stale_product_cleanup
+msgid "There is no preview line to export. Run Preview first."
+msgstr "Aucune ligne d'aperçu à exporter. Lancez d'abord l'aperçu."
+
+#. module: ninassofts_stale_product_cleanup
+msgid "The threshold must be zero or a positive number of days."
+msgstr "Le seuil doit être un nombre de jours positif ou nul."
+
+#. module: ninassofts_stale_product_cleanup
+msgid "Never sold (no confirmed sale order line)"
+msgstr "Jamais vendu (aucune ligne de commande confirmée)"
+
+#. module: ninassofts_stale_product_cleanup
+msgid "Cron dry-run only: no product was archived automatically."
+msgstr "Cron en simulation uniquement : aucun produit n'a été archivé automatiquement."

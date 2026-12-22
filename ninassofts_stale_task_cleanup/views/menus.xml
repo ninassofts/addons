@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_ninassofts_stale_task_cleanup_root"
+              name="Stale Task Cleanup"
+              parent="project.menu_project_config"
+              groups="base.group_system"
+              sequence="90"/>
+
+    <menuitem id="menu_ninassofts_stale_task_cleanup_wizard"
+              name="Clean Stale Tasks"
+              parent="menu_ninassofts_stale_task_cleanup_root"
+              action="action_ninassofts_stale_task_cleanup_wizard"
+              groups="base.group_system"
+              sequence="10"/>
+
+    <menuitem id="menu_ninassofts_stale_task_cleanup_log"
+              name="Cleanup Logs"
+              parent="menu_ninassofts_stale_task_cleanup_root"
+              action="action_ninassofts_stale_task_cleanup_log"
+              groups="base.group_system"
+              sequence="20"/>
+</odoo>

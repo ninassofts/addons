@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_users_form_inherit_session_guard" model="ir.ui.view">
+        <field name="name">res.users.form.inherit.ninassofts.session.guard</field>
+        <field name="model">res.users</field>
+        <field name="inherit_id" ref="base.view_users_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button name="action_session_guard_force_logout"
+                        type="object"
+                        string="Disconnect This User"
+                        class="btn-secondary"
+                        groups="base.group_system"
+                        confirm="This will revoke all active sessions/devices for this user. The user will be disconnected at the next request. Continue?"/>
+            </xpath>
+            <xpath expr="//notebook" position="inside">
+                <page string="Session Guard" name="session_guard" groups="base.group_system">
+                    <group>
+                        <group string="Inactivity Timeout">
+                            <field name="session_guard_timeout_minutes" placeholder="Use global timeout"/>
+                            <field name="session_guard_timeout_effective_minutes" readonly="1"/>
+                        </group>
+                    </group>
+                    <p class="text-muted">
+                        Empty or 0 means the global Session Guard timeout applies.
+                        A positive value overrides the global timeout for this user.
+                        Timeout enforcement happens at the next authenticated request.
+                    </p>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Also expose on simplified user preferences form if needed (safe no-op target not required). -->
+</odoo>

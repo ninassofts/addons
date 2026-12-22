@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_overdue_activity_cleanup_log_tree" model="ir.ui.view">
+        <field name="name">ninassofts.overdue.activity.cleanup.log.tree</field>
+        <field name="model">ninassofts.overdue.activity.cleanup.log</field>
+        <field name="arch" type="xml">
+            <tree string="Overdue Activity Cleanup Logs" create="0" edit="0" delete="0">
+                <field name="create_date"/>
+                <field name="user_id"/>
+                <field name="mode"/>
+                <field name="action_type"/>
+                <field name="threshold_days"/>
+                <field name="candidate_count"/>
+                <field name="processed_count"/>
+                <field name="domain_summary" optional="show"/>
+                <field name="notes" optional="hide"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_overdue_activity_cleanup_log_form" model="ir.ui.view">
+        <field name="name">ninassofts.overdue.activity.cleanup.log.form</field>
+        <field name="model">ninassofts.overdue.activity.cleanup.log</field>
+        <field name="arch" type="xml">
+            <form string="Overdue Activity Cleanup Log" create="0" edit="0" delete="0">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="create_date"/>
+                            <field name="user_id"/>
+                            <field name="mode"/>
+                            <field name="action_type"/>
+                        </group>
+                        <group>
+                            <field name="threshold_days"/>
+                            <field name="candidate_count"/>
+                            <field name="processed_count"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="domain_summary"/>
+                        <field name="notes"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_overdue_activity_cleanup_log" model="ir.actions.act_window">
+        <field name="name">Cleanup Logs</field>
+        <field name="res_model">ninassofts.overdue.activity.cleanup.log</field>
+        <field name="view_mode">tree,form</field>
+        <field name="view_id" ref="view_overdue_activity_cleanup_log_tree"/>
+        <field name="context">{}</field>
+    </record>
+</odoo>

@@ -1,0 +1,25 @@
+# -*- coding: utf-8 -*-
+{
+    "name": "Overdue Activity Cleanup",
+    "version": "16.0.1.0.0",
+    "category": "Productivity/Administration",
+    "summary": "Preview and bulk-clean overdue activities safely",
+    "description": "Admin wizard to preview, export, mark done, or cancel overdue mail activities with dry-run and audit log.",
+    "author": "ninassofts",
+    "support": "ninassofts@gmail.com",
+    "license": "OPL-1",
+    "price": 12.0,
+    "currency": "EUR",
+    "depends": ["base", "mail"],
+    "data": [
+        "security/ir.model.access.csv",
+        "views/cleanup_wizard_views.xml",
+        "views/cleanup_log_views.xml",
+        "views/menus.xml",
+        "data/ir_cron.xml",
+    ],
+    "images": ["static/description/banner.png"],
+    "installable": True,
+    "application": False,
+    "auto_install": False,
+}

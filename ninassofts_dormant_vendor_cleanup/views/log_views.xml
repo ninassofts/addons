@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_dormant_vendor_cleanup_log_tree" model="ir.ui.view">
+        <field name="name">ninassofts.dormant.vendor.cleanup.log.tree</field>
+        <field name="model">ninassofts.dormant.vendor.cleanup.log</field>
+        <field name="arch" type="xml">
+            <tree string="Dormant Vendor Cleanup Logs" create="0" edit="0" delete="0">
+                <field name="archived_date"/>
+                <field name="partner_name"/>
+                <field name="partner_id" optional="show"/>
+                <field name="commercial_partner_id" optional="hide"/>
+                <field name="country_id" optional="show"/>
+                <field name="last_confirmed_po_date" optional="show"/>
+                <field name="threshold_days" optional="show"/>
+                <field name="archived_by_id" optional="show"/>
+                <field name="company_id" optional="hide" groups="base.group_multi_company"/>
+                <field name="note" optional="hide"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_dormant_vendor_cleanup_log_form" model="ir.ui.view">
+        <field name="name">ninassofts.dormant.vendor.cleanup.log.form</field>
+        <field name="model">ninassofts.dormant.vendor.cleanup.log</field>
+        <field name="arch" type="xml">
+            <form string="Dormant Vendor Cleanup Log" create="0" edit="0" delete="0">
+                <sheet>
+                    <group>
+                        <group string="Vendor">
+                            <field name="partner_name"/>
+                            <field name="partner_id"/>
+                            <field name="commercial_partner_id"/>
+                            <field name="country_id"/>
+                        </group>
+                        <group string="Archive Details">
+                            <field name="last_confirmed_po_date"/>
+                            <field name="threshold_days"/>
+                            <field name="archived_date"/>
+                            <field name="archived_by_id"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="note"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_dormant_vendor_cleanup_log_search" model="ir.ui.view">
+        <field name="name">ninassofts.dormant.vendor.cleanup.log.search</field>
+        <field name="model">ninassofts.dormant.vendor.cleanup.log</field>
+        <field name="arch" type="xml">
+            <search string="Dormant Vendor Cleanup Logs">
+                <field name="partner_name"/>
+                <field name="partner_id"/>
+                <field name="country_id"/>
+                <field name="archived_by_id"/>
+                <separator/>
+                <filter name="archived_today" string="Archived Today"
+                        domain="[('archived_date', '&gt;=', context_today().strftime('%Y-%m-%d'))]"/>
+                <group expand="0" string="Group By">
+                    <filter name="group_country" string="Country" context="{'group_by': 'country_id'}"/>
+                    <filter name="group_archived_by" string="Archived By" context="{'group_by': 'archived_by_id'}"/>
+                    <filter name="group_archived_date" string="Archived Date" context="{'group_by': 'archived_date:month'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_dormant_vendor_cleanup_log" model="ir.actions.act_window">
+        <field name="name">Cleanup Logs</field>
+        <field name="res_model">ninassofts.dormant.vendor.cleanup.log</field>
+        <field name="view_mode">tree,form</field>
+        <field name="search_view_id" ref="view_dormant_vendor_cleanup_log_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                No dormant vendor archive log yet.
+            </p>
+            <p>
+                When you archive vendors with the Dormant Vendor Cleanup wizard, an audit log entry is created here.
+            </p>
+        </field>
+    </record>
+</odoo>

@@ -17,7 +17,7 @@ Features (V1):
 - Audit log for timeout/admin revocation events.
 
 Strategy A (Odoo 18.0): reuses native res.device / res.device.log.
-    """.strip(),
+    """,
     "author": "ninassofts",
     "support": "ninassofts@gmail.com",
     "license": "OPL-1",

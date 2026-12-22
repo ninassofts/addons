@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 {
     "name": "Stale RFQ Cleanup",
     "summary": "Preview and cancel stale purchase RFQs in bulk (dry-run first)",

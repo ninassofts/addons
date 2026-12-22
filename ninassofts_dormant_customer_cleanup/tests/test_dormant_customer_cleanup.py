@@ -1,4 +1,4 @@
-﻿from datetime import timedelta
+from datetime import timedelta
 
 from odoo import fields
 from odoo.exceptions import UserError

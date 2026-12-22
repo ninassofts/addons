@@ -1,0 +1,82 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- TODO 20.0: validate view/ribbon behavior and field availability on Odoo 20 runtime. -->
+    <record id="view_stale_task_cleanup_log_list" model="ir.ui.view">
+        <field name="name">ninassofts.stale.task.cleanup.log.list</field>
+        <field name="model">ninassofts.stale.task.cleanup.log</field>
+        <field name="arch" type="xml">
+            <list string="Stale Task Cleanup Logs" create="0" edit="0" delete="0">
+                <field name="name"/>
+                <field name="executed_at"/>
+                <field name="user_id"/>
+                <field name="mode"/>
+                <field name="threshold_days"/>
+                <field name="date_basis"/>
+                <field name="project_id" optional="show"/>
+                <field name="stage_id" optional="show"/>
+                <field name="include_folded" optional="show"/>
+                <field name="task_count"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_stale_task_cleanup_log_form" model="ir.ui.view">
+        <field name="name">ninassofts.stale.task.cleanup.log.form</field>
+        <field name="model">ninassofts.stale.task.cleanup.log</field>
+        <field name="arch" type="xml">
+            <form string="Stale Task Cleanup Log" create="0" edit="0" delete="0">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="executed_at"/>
+                            <field name="user_id"/>
+                            <field name="mode"/>
+                        </group>
+                        <group>
+                            <field name="threshold_days"/>
+                            <field name="date_basis"/>
+                            <field name="project_id"/>
+                            <field name="stage_id"/>
+                            <field name="include_folded"/>
+                            <field name="task_count"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="note"/>
+                    </group>
+                    <notebook>
+                        <page string="Tasks">
+                            <field name="task_ids" nolabel="1" readonly="1">
+                                <list create="0" edit="0" delete="0">
+                                    <field name="display_name" string="Task"/>
+                                    <field name="project_id"/>
+                                    <field name="stage_id"/>
+                                    <field name="user_ids" widget="many2many_tags" optional="show"/>
+                                    <field name="date_last_stage_update" optional="show"/>
+                                    <field name="create_date" optional="show"/>
+                                    <field name="write_date" optional="hide"/>
+                                    <field name="active" optional="show"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_stale_task_cleanup_log" model="ir.actions.act_window">
+        <field name="name">Stale Task Cleanup Logs</field>
+        <field name="res_model">ninassofts.stale.task.cleanup.log</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                No cleanup log yet.
+            </p>
+            <p>
+                Logs are created when you run a dry-run preview, archive stale tasks, or when the scheduled action runs.
+            </p>
+        </field>
+    </record>
+</odoo>

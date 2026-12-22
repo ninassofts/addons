@@ -9,7 +9,7 @@ Stale Product Cleanup
 Preview active, saleable products with no recent confirmed sales, then archive
 them safely with a dry-run wizard, CSV export, and audit log.
 """,
-    "author": "ninassofts",
+    "author": "SinasSofts",
     "support": "ninassofts@gmail.com",
     "license": "OPL-1",
     "price": 15.0,

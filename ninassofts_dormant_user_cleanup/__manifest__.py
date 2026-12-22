@@ -12,7 +12,7 @@ safely. Includes optional cron (disabled by default) and an audit log.
 
 Security: admin-only (Settings/Administration), server-side protections, no deletion.
 """,
-    "author": "ninassofts",
+    "author": "SinasSofts",
     "support": "ninassofts@gmail.com",
     "license": "OPL-1",
     "price": 15.0,

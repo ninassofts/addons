@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_stale_rfq_cleanup_log_tree" model="ir.ui.view">
+        <field name="name">ninassofts.stale.rfq.cleanup.log.tree</field>
+        <field name="model">ninassofts.stale.rfq.cleanup.log</field>
+        <field name="arch" type="xml">
+            <tree string="Stale RFQ Cleanup Logs" create="0" edit="0" delete="0">
+                <field name="name"/>
+                <field name="run_date"/>
+                <field name="executed_by_id"/>
+                <field name="mode"/>
+                <field name="threshold_days"/>
+                <field name="date_basis"/>
+                <field name="buyer_id" optional="show"/>
+                <field name="partner_id" optional="show"/>
+                <field name="total_candidates"/>
+                <field name="cancelled_count"/>
+                <field name="skipped_count"/>
+                <field name="error_count"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_stale_rfq_cleanup_log_form" model="ir.ui.view">
+        <field name="name">ninassofts.stale.rfq.cleanup.log.form</field>
+        <field name="model">ninassofts.stale.rfq.cleanup.log</field>
+        <field name="arch" type="xml">
+            <form string="Stale RFQ Cleanup Log" create="0" edit="0" delete="0">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="run_date"/>
+                            <field name="executed_by_id"/>
+                            <field name="mode"/>
+                        </group>
+                        <group>
+                            <field name="threshold_days"/>
+                            <field name="date_basis"/>
+                            <field name="buyer_id"/>
+                            <field name="partner_id"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group>
+                            <field name="total_candidates"/>
+                            <field name="cancelled_count"/>
+                        </group>
+                        <group>
+                            <field name="skipped_count"/>
+                            <field name="error_count"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Details">
+                            <field name="line_ids" nolabel="1">
+                                <tree create="0" edit="0" delete="0">
+                                    <field name="order_id"/>
+                                    <field name="order_name"/>
+                                    <field name="partner_id" optional="show"/>
+                                    <field name="buyer_id" optional="show"/>
+                                    <field name="date_value"/>
+                                    <field name="state_before"/>
+                                    <field name="action"/>
+                                    <field name="message"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_stale_rfq_cleanup_log" model="ir.actions.act_window">
+        <field name="name">Stale RFQ Cleanup Logs</field>
+        <field name="res_model">ninassofts.stale.rfq.cleanup.log</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                No cleanup log yet.
+            </p>
+            <p>
+                Logs are created when the Stale RFQ Cleanup wizard cancels RFQs or when the scheduled action runs.
+            </p>
+        </field>
+    </record>
+</odoo>

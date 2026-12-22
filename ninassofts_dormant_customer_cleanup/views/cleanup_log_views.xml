@@ -1,0 +1,68 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_ninassofts_dormant_customer_cleanup_log_list" model="ir.ui.view">
+        <field name="name">ninassofts.dormant.customer.cleanup.log.list</field>
+        <field name="model">ninassofts.dormant.customer.cleanup.log</field>
+        <field name="arch" type="xml">
+            <list create="false" edit="false" delete="false">
+                <field name="name"/>
+                <field name="executed_at"/>
+                <field name="executed_by_id"/>
+                <field name="threshold_days"/>
+                <field name="cutoff_date"/>
+                <field name="salesperson_id" optional="show"/>
+                <field name="country_id" optional="show"/>
+                <field name="preview_count"/>
+                <field name="archived_count"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_ninassofts_dormant_customer_cleanup_log_form" model="ir.ui.view">
+        <field name="name">ninassofts.dormant.customer.cleanup.log.form</field>
+        <field name="model">ninassofts.dormant.customer.cleanup.log</field>
+        <field name="arch" type="xml">
+            <form create="false" edit="false" delete="false">
+                <sheet>
+                    <group>
+                        <group string="Execution">
+                            <field name="name"/>
+                            <field name="executed_at"/>
+                            <field name="executed_by_id"/>
+                            <field name="threshold_days"/>
+                            <field name="cutoff_date"/>
+                        </group>
+                        <group string="Filters and Result">
+                            <field name="salesperson_id"/>
+                            <field name="country_id"/>
+                            <field name="exclude_user_partners"/>
+                            <field name="exclude_open_quotations"/>
+                            <field name="preview_count"/>
+                            <field name="archived_count"/>
+                        </group>
+                    </group>
+                    <group string="Notes">
+                        <field name="note" nolabel="1" colspan="2"/>
+                    </group>
+                    <separator string="Archived Partners"/>
+                    <field name="partner_ids" nolabel="1">
+                        <list create="false" edit="false" delete="false">
+                            <field name="name"/>
+                            <field name="email" optional="show"/>
+                            <field name="phone" optional="hide"/>
+                            <field name="country_id" optional="show"/>
+                            <field name="user_id" optional="show"/>
+                            <field name="active" optional="show"/>
+                        </list>
+                    </field>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_ninassofts_dormant_customer_cleanup_log" model="ir.actions.act_window">
+        <field name="name">Dormant Cleanup Logs</field>
+        <field name="res_model">ninassofts.dormant.customer.cleanup.log</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

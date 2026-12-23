@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_stale_partner_industry_cleanup_wizard_form" model="ir.ui.view">
+        <field name="name">ninassofts.stale.partner.industry.cleanup.wizard.form</field>
+        <field name="model">ninassofts.stale.partner.industry.cleanup.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Stale Partner Industry Cleanup">
+                <group>
+                    <p colspan="2" class="text-muted">
+                        Scan for partner industries with no linked records, review the dry-run preview,
+                        then archive or delete safely. Only unused industries are listed.
+                    </p>
+                </group>
+                <group>
+                    <field name="scanned" readonly="1"/>
+                    <field name="total_candidates" readonly="1"/>
+                </group>
+                <field name="line_ids" nolabel="1">
+                    <tree editable="bottom" create="false" delete="false">
+                        <field name="selected" widget="boolean_toggle"/>
+                        <field name="industry_id"/>
+                        <field name="industry_name"/>
+                        <field name="linked_count"/>
+                        <field name="recommended_action"/>
+                    </tree>
+                </field>
+                <footer>
+                    <button name="action_scan"
+                            string="Scan / Preview"
+                            type="object"
+                            class="btn-primary"/>
+                    <button name="action_cleanup_selected"
+                            string="Clean Selected"
+                            type="object"
+                            class="btn-secondary"/>
+                    <button name="action_export_csv"
+                            string="Export CSV"
+                            type="object"
+                            class="btn-secondary"/>
+                    <button string="Close" special="cancel" class="btn-link"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_stale_partner_industry_cleanup_wizard" model="ir.actions.act_window">
+        <field name="name">Stale Partner Industry Cleanup</field>
+        <field name="res_model">ninassofts.stale.partner.industry.cleanup.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_stale_partner_industry_cleanup_wizard_form"/>
+        <field name="target">new</field>
+    </record>
+</odoo>

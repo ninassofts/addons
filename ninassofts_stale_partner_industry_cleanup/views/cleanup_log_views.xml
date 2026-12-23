@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_stale_partner_industry_cleanup_log_list" model="ir.ui.view">
+        <field name="name">ninassofts.stale.partner.industry.cleanup.log.list</field>
+        <field name="model">ninassofts.stale.partner.industry.cleanup.log</field>
+        <field name="arch" type="xml">
+            <tree create="false" edit="false" delete="false">
+                <field name="cleanup_date"/>
+                <field name="industry_name"/>
+                <field name="industry_original_id"/>
+                <field name="action"/>
+                <field name="linked_count"/>
+                <field name="user_id"/>
+                <field name="details" optional="show"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_stale_partner_industry_cleanup_log_form" model="ir.ui.view">
+        <field name="name">ninassofts.stale.partner.industry.cleanup.log.form</field>
+        <field name="model">ninassofts.stale.partner.industry.cleanup.log</field>
+        <field name="arch" type="xml">
+            <form create="false" edit="false" delete="false">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="cleanup_date"/>
+                            <field name="user_id"/>
+                            <field name="action"/>
+                        </group>
+                        <group>
+                            <field name="industry_name"/>
+                            <field name="industry_original_id"/>
+                            <field name="linked_count"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="details"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_stale_partner_industry_cleanup_log" model="ir.actions.act_window">
+        <field name="name">Industry Cleanup Log</field>
+        <field name="res_model">ninassofts.stale.partner.industry.cleanup.log</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+</odoo>

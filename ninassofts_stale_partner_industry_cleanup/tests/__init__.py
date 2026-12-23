@@ -1,0 +1,1 @@
+from . import test_stale_partner_industry_cleanup

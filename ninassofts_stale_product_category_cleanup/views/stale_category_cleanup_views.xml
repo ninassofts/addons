@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Log views -->
+    <record id="view_stale_category_cleanup_log_list" model="ir.ui.view">
+        <field name="name">ninassofts.stale.category.cleanup.log.list</field>
+        <field name="model">ninassofts.stale.category.cleanup.log</field>
+        <field name="arch" type="xml">
+            <tree create="false" edit="false" delete="false">
+                <field name="create_date" string="Date"/>
+                <field name="category_id_snapshot"/>
+                <field name="category_display_name"/>
+                <field name="category_complete_name"/>
+                <field name="action_taken"/>
+                <field name="reference_count"/>
+                <field name="user_id"/>
+                <field name="reason"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_stale_category_cleanup_log_form" model="ir.ui.view">
+        <field name="name">ninassofts.stale.category.cleanup.log.form</field>
+        <field name="model">ninassofts.stale.category.cleanup.log</field>
+        <field name="arch" type="xml">
+            <form create="false" edit="false" delete="false">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="create_date" string="Date"/>
+                            <field name="user_id"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="action_taken"/>
+                        </group>
+                        <group>
+                            <field name="category_id_snapshot"/>
+                            <field name="category_display_name"/>
+                            <field name="category_complete_name"/>
+                            <field name="reference_count"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="reason"/>
+                        <field name="reference_details"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_stale_category_cleanup_log" model="ir.actions.act_window">
+        <field name="name">Cleanup Logs</field>
+        <field name="res_model">ninassofts.stale.category.cleanup.log</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                No cleanup log yet.
+            </p>
+            <p>
+                Logs are created when stale product categories are archived, deleted, skipped, or when an error occurs.
+            </p>
+        </field>
+    </record>
+
+    <!-- Wizard views -->
+    <record id="view_stale_category_cleanup_wizard_form" model="ir.ui.view">
+        <field name="name">ninassofts.stale.category.cleanup.wizard.form</field>
+        <field name="model">ninassofts.stale.category.cleanup.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Stale Product Category Cleanup">
+                <field name="scanned" invisible="1"/>
+                <field name="export_file" invisible="1"/>
+                <field name="export_filename" invisible="1"/>
+                <div class="alert alert-info" role="alert" invisible="scanned">
+                    <p>
+                        Run a dry-run scan to preview product categories that have no linked products and no child categories.
+                        The scan is defensive and checks all stored registry references to <code>product.category</code>.
+                    </p>
+                    <p>
+                        Cleanup is safe: selected categories are rechecked server-side before archive/delete.
+                        If the category has an <code>active</code> field, it is archived. Otherwise it is deleted only when still unused.
+                    </p>
+                </div>
+                <group invisible="not scanned">
+                    <group>
+                        <field name="total_candidates" readonly="1"/>
+                        <field name="stale_count" readonly="1"/>
+                    </group>
+                    <group>
+                        <field name="selected_count" readonly="1"/>
+                    </group>
+                </group>
+                <separator string="Preview" invisible="not scanned"/>
+                <field name="line_ids" nolabel="1" invisible="not scanned">
+                    <tree create="false" delete="false" editable="bottom">
+                        <field name="selected"/>
+                        <field name="category_id" optional="show"/>
+                        <field name="category_display_name"/>
+                        <field name="category_complete_name" optional="show"/>
+                        <field name="is_stale"/>
+                        <field name="has_children"/>
+                        <field name="reference_count"/>
+                        <field name="recommended_action"/>
+                        <field name="status"/>
+                        <field name="reference_details" optional="hide"/>
+                    </tree>
+                </field>
+                <footer>
+                    <button name="action_scan" type="object" string="Scan / Refresh Preview" class="btn-primary"/>
+                    <button name="action_cleanup_selected" type="object" string="Clean Selected" class="btn-secondary" invisible="not scanned"/>
+                    <button name="action_export_csv" type="object" string="Export CSV" class="btn-secondary" invisible="not scanned"/>
+                    <button string="Close" special="cancel" class="btn-link"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_stale_category_cleanup_wizard" model="ir.actions.act_window">
+        <field name="name">Stale Product Category Cleanup</field>
+        <field name="res_model">ninassofts.stale.category.cleanup.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_stale_category_cleanup_wizard_form"/>
+        <field name="target">new</field>
+    </record>
+</odoo>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_stale_product_attribute_cleanup_root"
+              name="Stale Attribute Cleanup"
+              parent="base.menu_administration"
+              groups="base.group_system"
+              sequence="90"/>
+
+    <menuitem id="menu_stale_product_attribute_cleanup_wizard"
+              name="Clean Stale Attributes"
+              parent="menu_stale_product_attribute_cleanup_root"
+              action="action_stale_product_attribute_cleanup_wizard"
+              groups="base.group_system"
+              sequence="10"/>
+
+    <menuitem id="menu_stale_product_attribute_cleanup_log"
+              name="Cleanup Logs"
+              parent="menu_stale_product_attribute_cleanup_root"
+              action="action_stale_product_attribute_cleanup_log"
+              groups="base.group_system"
+              sequence="20"/>
+</odoo>

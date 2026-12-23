@@ -1,0 +1,17 @@
+{
+    "name": "Unique Vendor Bill Reference",
+    "version": "19.0.1.0.0",
+    "category": "Accounting",
+    "summary": "Prevent duplicate vendor bill references for the same vendor",
+    "author": "SinasSofts",
+    "support": "ninassofts@gmail.com",
+    "license": "OPL-1",
+    "price": 15.0,
+    "currency": "EUR",
+    "depends": ["base", "account"],
+    "data": [],
+    "images": ["static/description/banner.png"],
+    "installable": True,
+    "application": False,
+    "auto_install": False,
+}

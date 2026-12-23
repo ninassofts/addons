@@ -1,0 +1,17 @@
+{
+    "name": "Unique Departure Reason Name",
+    "summary": "Prevent duplicate HR departure reason names (case-insensitive, trimmed)",
+    "version": "17.0.1.0.0",
+    "category": "Human Resources",
+    "author": "SinasSofts",
+    "support": "ninassofts@gmail.com",
+    "license": "OPL-1",
+    "price": 15.0,
+    "currency": "EUR",
+    "depends": ["base", "hr"],
+    "data": [],
+    "images": ["static/description/banner.png"],
+    "installable": True,
+    "application": False,
+    "auto_install": False,
+}

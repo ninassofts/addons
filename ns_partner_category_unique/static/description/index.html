@@ -1,0 +1,52 @@
+<section class="oe_container">
+  <div class="oe_row oe_spaced">
+    <h2>Unique Contact Tag Name</h2>
+    <p>
+      Prevent accidental duplicate contact tags in Odoo. This module blocks creating or renaming
+      a contact tag when another tag already exists with the same name, using a
+      <strong>case-insensitive</strong> and <strong>trimmed</strong> comparison.
+    </p>
+  </div>
+
+  <div class="oe_row oe_spaced">
+    <h3>Key Features</h3>
+    <ul>
+      <li>Blocks duplicate contact tag names on create and rename.</li>
+      <li>Comparison is case-insensitive (e.g. <em>VIP</em> and <em>vip</em> are treated as the same).</li>
+      <li>Ignores leading/trailing spaces (e.g. <em>"  VIP  "</em> matches <em>"VIP"</em>).</li>
+      <li>Checks archived tags too, to avoid hidden duplicates.</li>
+      <li>Clear, user-friendly error message when a duplicate is detected.</li>
+      <li>Safe for databases that already contain duplicates: no SQL unique constraint at install.</li>
+    </ul>
+  </div>
+
+  <div class="oe_row oe_spaced">
+    <h3>How It Works</h3>
+    <ol>
+      <li>Go to <em>Contacts &gt; Configuration &gt; Contact Tags</em>.</li>
+      <li>Create a new tag or rename an existing one.</li>
+      <li>If the name already exists (same name after trimming and case normalization), Odoo shows a friendly error and the change is blocked.</li>
+    </ol>
+  </div>
+
+  <div class="oe_row oe_spaced">
+    <h3>Compatibility</h3>
+    <ul>
+      <li>Odoo 18.0 (Community &amp; Enterprise)</li>
+      <li>Depends only on <code>base</code></li>
+    </ul>
+  </div>
+
+  <div class="oe_row oe_spaced">
+    <h3>Notes (V1)</h3>
+    <ul>
+      <li>Uniqueness is global across all contact tags (not scoped by parent tag).</li>
+      <li>Existing duplicate tags are not modified automatically; the constraint applies to new changes.</li>
+    </ul>
+  </div>
+
+  <div class="oe_row oe_spaced">
+    <h3>Support</h3>
+    <p>Author: SinasSofts<br/>Email: <a href="mailto:ninassofts@gmail.com">ninassofts@gmail.com</a><br/>License: OPL-1</p>
+  </div>
+</section>

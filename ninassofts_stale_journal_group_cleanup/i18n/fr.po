@@ -1,0 +1,129 @@
+# Translation of Odoo Module.
+# This file contains the translation of the following modules:
+# 	* ninassofts_stale_journal_group_cleanup
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo 18.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-23 00:00+0000\n"
+"PO-Revision-Date: 2026-12-23 00:00+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#. module: ninassofts_stale_journal_group_cleanup
+msgid "Stale Journal Group Cleanup"
+msgstr "Nettoyage des groupes de journaux obsolètes"
+
+#. module: ninassofts_stale_journal_group_cleanup
+msgid "Clean Stale Journal Groups"
+msgstr "Nettoyer les groupes de journaux obsolètes"
+
+#. module: ninassofts_stale_journal_group_cleanup
+msgid "Cleanup Logs"
+msgstr "Journaux de nettoyage"
+
+#. module: ninassofts_stale_journal_group_cleanup
+msgid "Scan / Dry Run"
+msgstr "Analyser / Simulation"
+
+#. module: ninassofts_stale_journal_group_cleanup
+msgid "Clean Selected (Safe)"
+msgstr "Nettoyer la sélection (sécurisé)"
+
+#. module: ninassofts_stale_journal_group_cleanup
+msgid "Export CSV"
+msgstr "Exporter CSV"
+
+#. module: ninassofts_stale_journal_group_cleanup
+msgid "Show Non-Stale Groups"
+msgstr "Afficher les groupes non obsolètes"
+
+#. module: ninassofts_stale_journal_group_cleanup
+msgid "Journal Groups"
+msgstr "Groupes de journaux"
+
+#. module: ninassofts_stale_journal_group_cleanup
+msgid "Stale Groups"
+msgstr "Groupes obsolètes"
+
+#. module: ninassofts_stale_journal_group_cleanup
+msgid "Total Groups"
+msgstr "Total des groupes"
+
+#. module: ninassofts_stale_journal_group_cleanup
+msgid "Journal Group"
+msgstr "Groupe de journaux"
+
+#. module: ninassofts_stale_journal_group_cleanup
+msgid "References"
+msgstr "Références"
+
+#. module: ninassofts_stale_journal_group_cleanup
+msgid "Reference Details"
+msgstr "Détails des références"
+
+#. module: ninassofts_stale_journal_group_cleanup
+msgid "Recommended Action"
+msgstr "Action recommandée"
+
+#. module: ninassofts_stale_journal_group_cleanup
+msgid "Archive"
+msgstr "Archiver"
+
+#. module: ninassofts_stale_journal_group_cleanup
+msgid "Delete"
+msgstr "Supprimer"
+
+#. module: ninassofts_stale_journal_group_cleanup
+msgid "Keep"
+msgstr "Conserver"
+
+#. module: ninassofts_stale_journal_group_cleanup
+msgid "Archived"
+msgstr "Archivé"
+
+#. module: ninassofts_stale_journal_group_cleanup
+msgid "Deleted"
+msgstr "Supprimé"
+
+#. module: ninassofts_stale_journal_group_cleanup
+msgid "Skipped"
+msgstr "Ignoré"
+
+#. module: ninassofts_stale_journal_group_cleanup
+msgid "Error"
+msgstr "Erreur"
+
+#. module: ninassofts_stale_journal_group_cleanup
+msgid "Dry Run"
+msgstr "Simulation"
+
+#. module: ninassofts_stale_journal_group_cleanup
+msgid "No linked records found."
+msgstr "Aucun enregistrement lié trouvé."
+
+#. module: ninassofts_stale_journal_group_cleanup
+msgid "Skipped: linked journals/records still exist."
+msgstr "Ignoré : des journaux/enregistrements liés existent encore."
+
+#. module: ninassofts_stale_journal_group_cleanup
+msgid "Dry run: group is stale and eligible for cleanup."
+msgstr "Simulation : le groupe est obsolète et éligible au nettoyage."
+
+#. module: ninassofts_stale_journal_group_cleanup
+msgid "Skipped during recheck: linked records were detected."
+msgstr "Ignoré lors du recontrôle : des enregistrements liés ont été détectés."
+
+#. module: ninassofts_stale_journal_group_cleanup
+msgid "Archived stale journal group."
+msgstr "Groupe de journaux obsolète archivé."
+
+#. module: ninassofts_stale_journal_group_cleanup
+msgid "Deleted stale journal group (no active field available)."
+msgstr "Groupe de journaux obsolète supprimé (aucun champ active disponible)."

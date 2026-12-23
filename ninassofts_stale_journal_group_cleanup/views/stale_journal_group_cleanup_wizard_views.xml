@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_stale_journal_group_cleanup_wizard_form" model="ir.ui.view">
+        <field name="name">ninassofts.stale.journal.group.cleanup.wizard.form</field>
+        <field name="model">ninassofts.stale.journal.group.cleanup.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Stale Journal Group Cleanup">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="include_non_stale"/>
+                        </group>
+                        <group>
+                            <field name="total_count" readonly="1"/>
+                            <field name="stale_count" readonly="1"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="summary" readonly="1" nolabel="1" colspan="2"
+                               placeholder="Run a dry-run scan to preview stale journal groups."/>
+                    </group>
+                    <separator string="Preview"/>
+                    <field name="line_ids" nolabel="1">
+                        <list editable="bottom" create="false" delete="false">
+                            <field name="selected"/>
+                            <field name="group_id" readonly="1"/>
+                            <field name="group_name" readonly="1"/>
+                            <field name="company_id" readonly="1"/>
+                            <field name="references_count" readonly="1"/>
+                            <field name="references_detail" readonly="1" optional="show"/>
+                            <field name="is_stale" readonly="1"/>
+                            <field name="active_value" readonly="1" optional="hide"/>
+                            <field name="has_active_field" readonly="1" optional="hide"/>
+                            <field name="recommended_action" readonly="1"/>
+                        </list>
+                    </field>
+                </sheet>
+                <footer>
+                    <button name="action_scan" type="object" string="Scan / Dry Run"
+                            class="btn-primary"/>
+                    <button name="action_cleanup_selected" type="object"
+                            string="Clean Selected (Safe)"
+                            class="btn-secondary"
+                            confirm="This will archive or delete only the selected stale journal groups after a server-side recheck. Continue?"/>
+                    <button name="action_export_csv" type="object" string="Export CSV"
+                            class="btn-secondary"/>
+                    <button string="Close" special="cancel" class="btn-link"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_stale_journal_group_cleanup_wizard" model="ir.actions.act_window">
+        <field name="name">Stale Journal Group Cleanup</field>
+        <field name="res_model">ninassofts.stale.journal.group.cleanup.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_stale_journal_group_cleanup_wizard_form"/>
+        <field name="target">new</field>
+    </record>
+</odoo>

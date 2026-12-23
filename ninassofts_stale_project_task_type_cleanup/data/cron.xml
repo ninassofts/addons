@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="ir_cron_stale_project_task_type_cleanup_scan" model="ir.cron">
+        <field name="name">Stale Project Task Stage Cleanup: Dry-Run Scan</field>
+        <field name="model_id" ref="model_ninassofts_stale_project_task_type_cleanup_wizard"/>
+        <field name="state">code</field>
+        <field name="code">model.cron_scan_stale_task_types()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">weeks</field>
+        <field name="active">False</field>
+    </record>
+</odoo>

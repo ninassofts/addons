@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_ninassofts_stale_bank_cleanup_root"
+              name="Stale Bank Cleanup"
+              parent="base.menu_administration"
+              sequence="90"
+              groups="base.group_system"/>
+
+    <menuitem id="menu_ninassofts_stale_bank_cleanup_wizard"
+              name="Scan &amp; Clean Banks"
+              parent="menu_ninassofts_stale_bank_cleanup_root"
+              action="action_ninassofts_stale_bank_cleanup_wizard"
+              sequence="10"
+              groups="base.group_system"/>
+
+    <menuitem id="menu_ninassofts_stale_bank_cleanup_logs"
+              name="Cleanup Logs"
+              parent="menu_ninassofts_stale_bank_cleanup_root"
+              action="action_ninassofts_stale_bank_cleanup_log"
+              sequence="20"
+              groups="base.group_system"/>
+</odoo>

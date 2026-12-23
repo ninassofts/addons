@@ -1,0 +1,18 @@
+{
+    "name": "Unique CRM Stage Name",
+    "version": "16.0.1.0.0",
+    "category": "CRM",
+    "summary": "Prevent duplicate CRM stage names within the same sales team",
+    "description": "Blocks creation or renaming of CRM stages when another stage in the same sales team already uses the same name (case-insensitive, trimmed).",
+    "author": "SinasSofts",
+    "support": "ninassofts@gmail.com",
+    "license": "OPL-1",
+    "price": 15.0,
+    "currency": "EUR",
+    "depends": ["base", "crm"],
+    "data": [],
+    "images": ["static/description/banner.png"],
+    "installable": True,
+    "application": False,
+    "auto_install": False,
+}

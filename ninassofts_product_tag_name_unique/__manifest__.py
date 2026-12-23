@@ -1,13 +1,9 @@
 {
     "name": "Unique Product Tag Name",
     "version": "20.0.1.0.0",
-    "category": "Inventory/Inventory",
-    "summary": "Prevent duplicate product tag names with a clear validation message",
-    "description": """Prevents duplicate product tag names.
-
-This module blocks creating or updating a product tag when its name
-is already used by another tag. Comparison is trimmed and case-insensitive.
-No SQL unique constraint is added at install to avoid breaking existing databases.""",
+    "category": "Sales",
+    "summary": "Prevent duplicate product tag names",
+    "description": "Blocks duplicate product tag names with a clear error message. The check is case-insensitive, trims spaces, ignores empty names. No SQL unique constraint at install (safe on existing databases).",
     "author": "SinasSofts",
     "support": "ninassofts@gmail.com",
     "license": "OPL-1",

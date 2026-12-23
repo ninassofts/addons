@@ -1,0 +1,17 @@
+{
+    "name": "Unique Activity Type Name",
+    "version": "16.0.1.0.0",
+    "category": "Productivity",
+    "summary": "Prevent duplicate activity type names (case-insensitive)",
+    "author": "SinasSofts",
+    "support": "ninassofts@gmail.com",
+    "license": "OPL-1",
+    "price": 15.0,
+    "currency": "EUR",
+    "depends": ["base", "mail"],
+    "data": [],
+    "images": ["static/description/banner.png"],
+    "installable": True,
+    "application": False,
+    "auto_install": False,
+}

@@ -1,0 +1,1 @@
+from . import stale_partner_industry_cleanup_wizard

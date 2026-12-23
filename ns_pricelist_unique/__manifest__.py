@@ -1,0 +1,17 @@
+{
+    "name": "Unique Pricelist Name",
+    "version": "18.0.1.0.0",
+    "category": "Sales",
+    "summary": "Prevent duplicate pricelist names per company",
+    "author": "SinasSofts",
+    "support": "ninassofts@gmail.com",
+    "license": "OPL-1",
+    "price": 15.0,
+    "currency": "EUR",
+    "depends": ["base", "product"],
+    "data": [],
+    "images": ["static/description/banner.png"],
+    "installable": True,
+    "application": False,
+    "auto_install": False,
+}

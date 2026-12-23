@@ -1,0 +1,16 @@
+{
+    "name": "Unique Customer Reference on Sales Orders",
+    "version": "16.0.1.0.0",
+    "category": "Sales",
+    "summary": "Prevent duplicate customer references on sales orders for the same customer.",
+    "description": "Blocks saving a sales order when its customer reference is already used by another non-cancelled order for the same commercial customer.",
+    "author": "SinasSofts",
+    "support": "ninassofts@gmail.com",
+    "license": "OPL-1",
+    "price": 15.0,
+    "currency": "EUR",
+    "depends": ["base", "sale"],
+    "images": ["static/description/banner.png"],
+    "installable": True,
+    "application": False,
+}

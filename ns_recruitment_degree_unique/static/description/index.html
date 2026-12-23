@@ -1,0 +1,54 @@
+<section class="oe_container">
+  <div class="oe_row oe_spaced">
+    <div class="oe_span12">
+      <h2 class="oe_slogan">Unique Recruitment Degree Name</h2>
+      <h3 class="oe_slogan">Keep your recruitment degree list clean and duplicate-free</h3>
+      <p>
+        This module prevents duplicate entries in <strong>Recruitment &gt; Configuration &gt; Degrees</strong>
+        (<code>hr.recruitment.degree</code>) by enforcing a Python uniqueness check on the degree name.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="oe_container oe_dark">
+  <div class="oe_row oe_spaced">
+    <div class="oe_span12">
+      <h2>Key Features</h2>
+      <ul>
+        <li>Blocks duplicate degree names with a clear, friendly error message.</li>
+        <li>Comparison is <strong>case-insensitive</strong> (e.g. "Bachelor" vs "bachelor").</li>
+        <li>Ignores leading/trailing spaces (trimmed comparison).</li>
+        <li>Defensive check across archived records (<code>active_test=False</code>).</li>
+        <li>No SQL unique constraint added at install, to avoid upgrade/install failures on databases that already contain duplicates.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="oe_container">
+  <div class="oe_row oe_spaced">
+    <div class="oe_span12">
+      <h2>How It Works</h2>
+      <ol>
+        <li>Install the module (depends on <code>base</code> and <code>hr_recruitment</code>).</li>
+        <li>Create or rename a recruitment degree.</li>
+        <li>If another degree already exists with the same name (ignoring case and surrounding spaces), the user gets a friendly validation error.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="oe_container oe_dark">
+  <div class="oe_row oe_spaced">
+    <div class="oe_span12">
+      <h2>Compatibility &amp; Support</h2>
+      <ul>
+        <li>Odoo 18.0</li>
+        <li>License: OPL-1</li>
+        <li>Author: SinasSofts</li>
+        <li>Support: <a href="mailto:ninassofts@gmail.com">ninassofts@gmail.com</a></li>
+      </ul>
+    </div>
+  </div>
+</section>

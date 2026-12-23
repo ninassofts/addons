@@ -1,0 +1,56 @@
+<section class="oe_container">
+    <div class="oe_row oe_spaced">
+        <div class="oe_span12">
+            <h2 class="oe_slogan">Block Zero Price on Purchases</h2>
+            <h3 class="oe_slogan">Prevent purchase order confirmation when a product line has a zero or negative unit price</h3>
+            <p>
+                This module adds a simple control to the Purchase flow: when enabled, Odoo blocks the
+                confirmation of a purchase order if any product line has a unit price equal to or below zero.
+                The error message clearly lists the offending lines so buyers can fix them quickly.
+            </p>
+        </div>
+    </div>
+</section>
+
+<section class="oe_container oe_dark">
+    <div class="oe_row oe_spaced">
+        <div class="oe_span12">
+            <h2>Key Features</h2>
+            <ul>
+                <li>Company-dependent activation from <strong>Purchase Settings</strong>.</li>
+                <li>Blocks confirmation when a product line has <strong>price &lt;= 0</strong>.</li>
+                <li>Displays a clear error message listing the impacted lines.</li>
+                <li>Ignores <strong>section</strong> and <strong>note</strong> lines automatically.</li>
+                <li>Leaves the standard purchase flow unchanged when the control is disabled.</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<section class="oe_container">
+    <div class="oe_row oe_spaced">
+        <div class="oe_span12">
+            <h2>Configuration</h2>
+            <ol>
+                <li>Go to <strong>Purchase &gt; Configuration &gt; Settings</strong>.</li>
+                <li>Enable <strong>Block Zero-Price Lines</strong>.</li>
+                <li>Confirm a purchase order: if a product line has a zero or negative unit price, confirmation is blocked with an explicit message.</li>
+            </ol>
+        </div>
+    </div>
+</section>
+
+<section class="oe_container oe_dark">
+    <div class="oe_row oe_spaced">
+        <div class="oe_span12">
+            <h2>Compatibility</h2>
+            <ul>
+                <li>Odoo 18.0</li>
+                <li>Depends on: <code>base</code>, <code>purchase</code></li>
+            </ul>
+            <p>
+                <strong>Support:</strong> <a href="mailto:ninassofts@gmail.com">ninassofts@gmail.com</a>
+            </p>
+        </div>
+    </div>
+</section>

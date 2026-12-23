@@ -1,0 +1,53 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_stale_analytic_plan_cleanup_log_list" model="ir.ui.view">
+        <field name="name">ninassofts.stale.analytic.plan.cleanup.log.list</field>
+        <field name="model">ninassofts.stale.analytic.plan.cleanup.log</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0" delete="0">
+                <field name="create_date"/>
+                <field name="plan_name"/>
+                <field name="plan_id_snapshot"/>
+                <field name="action"/>
+                <field name="reference_count"/>
+                <field name="user_id"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+                <field name="details" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_stale_analytic_plan_cleanup_log_form" model="ir.ui.view">
+        <field name="name">ninassofts.stale.analytic.plan.cleanup.log.form</field>
+        <field name="model">ninassofts.stale.analytic.plan.cleanup.log</field>
+        <field name="arch" type="xml">
+            <form create="0" edit="0" delete="0">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="plan_name"/>
+                            <field name="plan_id_snapshot"/>
+                            <field name="action"/>
+                            <field name="reference_count"/>
+                        </group>
+                        <group>
+                            <field name="user_id"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="create_date"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="reference_summary"/>
+                        <field name="details"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_stale_analytic_plan_cleanup_log" model="ir.actions.act_window">
+        <field name="name">Stale Analytic Plan Cleanup Logs</field>
+        <field name="res_model">ninassofts.stale.analytic.plan.cleanup.log</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

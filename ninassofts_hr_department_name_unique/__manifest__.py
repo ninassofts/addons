@@ -1,0 +1,18 @@
+{
+    "name": "Unique Department Name",
+    "version": "17.0.1.0.0",
+    "category": "Human Resources",
+    "summary": "Noms de départements RH uniques",
+    "description": "Empêche les noms de départements RH en double (trim, insensible à la casse, y compris les départements archivés). Contrainte Python uniquement, aucune contrainte SQL unique à l'installation.",
+    "author": "SinasSofts",
+    "support": "ninassofts@gmail.com",
+    "license": "OPL-1",
+    "price": 15.0,
+    "currency": "EUR",
+    "images": ["static/description/banner.png"],
+    "depends": ["base", "hr"],
+    "data": [],
+    "installable": True,
+    "application": False,
+    "auto_install": False,
+}

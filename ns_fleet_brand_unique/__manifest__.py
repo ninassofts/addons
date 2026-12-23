@@ -1,0 +1,17 @@
+{
+    "name": "Unique Fleet Brand Name",
+    "version": "17.0.1.0.0",
+    "category": "Fleet",
+    "summary": "Prevent duplicate vehicle brand names in Fleet",
+    "author": "SinasSofts",
+    "support": "ninassofts@gmail.com",
+    "license": "OPL-1",
+    "price": 15.0,
+    "currency": "EUR",
+    "depends": ["base", "fleet"],
+    "data": [],
+    "images": ["static/description/banner.png"],
+    "installable": True,
+    "application": False,
+    "auto_install": False,
+}

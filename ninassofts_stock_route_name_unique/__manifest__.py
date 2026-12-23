@@ -1,0 +1,16 @@
+{
+    "name": "Unique Stock Route Name",
+    "summary": "Prevent duplicate inventory route names with a case-insensitive uniqueness check.",
+    "version": "20.0.1.0.0",
+    "category": "Inventory",
+    "author": "SinasSofts",
+    "support": "ninassofts@gmail.com",
+    "license": "OPL-1",
+    "price": 15.0,
+    "currency": "EUR",
+    "depends": ["base", "stock"],
+    "data": [],
+    "images": ["static/description/banner.png"],
+    "installable": True,
+    "application": False,
+}

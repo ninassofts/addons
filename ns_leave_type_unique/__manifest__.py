@@ -1,0 +1,17 @@
+{
+    "name": "Unique Leave Type Name",
+    "version": "16.0.1.0.0",
+    "category": "Human Resources",
+    "summary": "Prevent duplicate time off type names (case-insensitive, per company)",
+    "author": "SinasSofts",
+    "support": "ninassofts@gmail.com",
+    "license": "OPL-1",
+    "price": 15.0,
+    "currency": "EUR",
+    "depends": ["base", "hr_holidays"],
+    "data": [],
+    "images": ["static/description/banner.png"],
+    "installable": True,
+    "application": False,
+    "auto_install": False,
+}

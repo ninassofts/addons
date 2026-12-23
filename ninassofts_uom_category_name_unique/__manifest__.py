@@ -1,0 +1,16 @@
+{
+    "name": "Unique UoM Category Name",
+    "summary": "Prevent duplicate Unit of Measure category names (case-insensitive)",
+    "version": "16.0.1.0.0",
+    "category": "Inventory",
+    "author": "SinasSofts",
+    "support": "ninassofts@gmail.com",
+    "license": "OPL-1",
+    "price": 15.0,
+    "currency": "EUR",
+    "depends": ["base", "uom"],
+    "data": [],
+    "images": ["static/description/banner.png"],
+    "installable": True,
+    "application": False,
+}

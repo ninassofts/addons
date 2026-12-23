@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form_purchase_no_negative_qty" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.purchase.no.negative.qty</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="purchase.res_config_settings_view_form_purchase"/>
+        <field name="arch" type="xml">
+            <xpath expr="//block[@name='purchase_setting_container']" position="inside">
+                <setting id="purchase_block_negative_qty_setting"
+                         company_dependent="1"
+                         string="Block Negative Quantities"
+                         help="Prevent confirmation of purchase orders that contain product lines with a quantity less than or equal to zero.">
+                    <field name="purchase_block_negative_qty"/>
+                </setting>
+            </xpath>
+        </field>
+    </record>
+</odoo>

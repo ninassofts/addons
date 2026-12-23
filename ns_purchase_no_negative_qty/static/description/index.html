@@ -1,0 +1,54 @@
+<section class="oe_container">
+    <div class="oe_row oe_spaced">
+        <div class="oe_span12">
+            <h2 class="oe_slogan">Block Negative Quantity on Purchases</h2>
+            <p class="oe_mt32">
+                Prevent accidental confirmation of purchase orders when a product line contains
+                a quantity less than or equal to zero.
+            </p>
+        </div>
+    </div>
+</section>
+
+<section class="oe_container oe_dark">
+    <div class="oe_row oe_spaced">
+        <div class="oe_span12">
+            <h3>Key Features</h3>
+            <ul>
+                <li>Company-dependent setting in <strong>Purchase &gt; Configuration &gt; Settings</strong>.</li>
+                <li>Blocks confirmation when any product line has a quantity &lt;= 0.</li>
+                <li>Clear error message listing the offending lines and their quantities.</li>
+                <li>Section and note lines are ignored.</li>
+                <li>When disabled, standard Odoo purchase confirmation behavior is preserved.</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<section class="oe_container">
+    <div class="oe_row oe_spaced">
+        <div class="oe_span12">
+            <h3>Configuration</h3>
+            <ol>
+                <li>Go to <strong>Purchase &gt; Configuration &gt; Settings</strong>.</li>
+                <li>Enable <strong>Block Negative Quantities</strong> in the Orders section.</li>
+                <li>Confirm a purchase order: product lines with quantity &lt;= 0 will be blocked with a clear message.</li>
+            </ol>
+        </div>
+    </div>
+</section>
+
+<section class="oe_container oe_dark">
+    <div class="oe_row oe_spaced">
+        <div class="oe_span12">
+            <h3>Compatibility</h3>
+            <ul>
+                <li>Odoo 18.0 (Community and Enterprise)</li>
+                <li>Depends on: <code>base</code>, <code>purchase</code></li>
+            </ul>
+            <p>
+                Support: <a href="mailto:ninassofts@gmail.com">ninassofts@gmail.com</a>
+            </p>
+        </div>
+    </div>
+</section>

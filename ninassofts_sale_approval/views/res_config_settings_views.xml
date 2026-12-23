@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form_sale_approval" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.sale.approval</field>
+        <field name="model">res.config.settings</field>
+        <field name="priority" eval="90"/>
+        <field name="inherit_id" ref="sale.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//app_settings_block[@name='quotation_order_setting_container']" position="inside">
+                <setting id="ninassofts_sale_approval_setting"
+                         company_dependent="1"
+                         string="Sale Order Approval"
+                         help="Require manager approval before confirming sales orders above a configured amount.">
+                    <field name="sale_approval_enabled"/>
+                    <div class="content-group" invisible="not sale_approval_enabled">
+                        <div class="row mt16">
+                            <label for="sale_approval_amount_limit" string="Approval Limit" class="col-lg-4 o_light_label"/>
+                            <field name="sale_approval_amount_limit" class="col-lg-8"/>
+                        </div>
+                        <div class="text-muted mt8">
+                            Orders at or above this amount must be approved by a Sales Manager before confirmation.
+                        </div>
+                    </div>
+                </setting>
+            </xpath>
+        </field>
+    </record>
+</odoo>

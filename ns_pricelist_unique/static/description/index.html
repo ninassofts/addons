@@ -1,0 +1,83 @@
+<section class="oe_container">
+  <div class="oe_row oe_spaced">
+    <div class="oe_span12">
+      <h2 class="oe_slogan">Unique Pricelist Name</h2>
+      <h3 class="oe_slogan">Prevent duplicate pricelist names before they cause pricing mistakes</h3>
+      <p>
+        <strong>Unique Pricelist Name</strong> adds a clear validation on Odoo pricelists so each company
+        can keep a clean, unambiguous pricelist list.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="oe_container">
+  <div class="oe_row oe_spaced">
+    <div class="oe_span12">
+      <h3>The problem</h3>
+      <p>
+        When several pricelists share the same name, users can pick the wrong one during sales, quotations,
+        or price management. The result is avoidable pricing errors and confusion across teams.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="oe_container">
+  <div class="oe_row oe_spaced">
+    <div class="oe_span12">
+      <h3>What this module does</h3>
+      <ul>
+        <li>Blocks duplicate pricelist names within the same company.</li>
+        <li>Compares names in a trimmed, case-insensitive way (for example, <em>Public</em> and <em>  public  </em> are treated as the same name).</li>
+        <li>Allows the same name in different companies, while blocking duplicates among pricelists shared across companies (no company set).</li>
+        <li>Shows a clear, user-friendly error message when a duplicate is detected.</li>
+        <li>Checks archived pricelists defensively to avoid hidden name conflicts.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="oe_container">
+  <div class="oe_row oe_spaced">
+    <div class="oe_span12">
+      <h3>Use cases</h3>
+      <ul>
+        <li>SMEs managing multiple B2B/B2C pricelists.</li>
+        <li>Multi-company environments that need clean pricelist naming per company.</li>
+        <li>Teams that want to reduce manual pricing selection errors.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="oe_container">
+  <div class="oe_row oe_spaced">
+    <div class="oe_span12">
+      <h3>Requirements</h3>
+      <ul>
+        <li>Odoo 18.0</li>
+        <li>Depends on: <code>base</code>, <code>product</code></li>
+        <li>No external Python dependency</li>
+      </ul>
+      <p>
+        <strong>Note:</strong> This module uses a Python validation (no SQL unique constraint at install),
+        so existing duplicate pricelist names in your database are not modified during installation.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="oe_container">
+  <div class="oe_row oe_spaced">
+    <div class="oe_span12">
+      <h3>Support and pricing</h3>
+      <ul>
+        <li><strong>License:</strong> OPL-1</li>
+        <li><strong>Price:</strong> 15.00 EUR</li>
+        <li><strong>Support:</strong> <a href="mailto:ninassofts@gmail.com">ninassofts@gmail.com</a></li>
+        <li><strong>Author:</strong> SinasSofts</li>
+      </ul>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,1 @@
+from . import test_maintenance_equipment_category_name_unique

@@ -1,0 +1,18 @@
+{
+    "name": "Unique Fleet Vehicle Tag Name",
+    "version": "16.0.1.0.0",
+    "category": "Fleet",
+    "summary": "Prevent duplicate fleet vehicle tag names",
+    "description": "Prevents creating duplicate fleet vehicle tags by enforcing a trimmed, case-insensitive uniqueness check on tag names.",
+    "author": "SinasSofts",
+    "support": "ninassofts@gmail.com",
+    "license": "OPL-1",
+    "price": 15.0,
+    "currency": "EUR",
+    "depends": ["base", "fleet"],
+    "data": [],
+    "images": ["static/description/banner.png"],
+    "installable": True,
+    "application": False,
+    "auto_install": False,
+}

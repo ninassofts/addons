@@ -1,0 +1,18 @@
+{
+    "name": "Unique Equipment Name",
+    "version": "16.0.1.0.0",
+    "category": "Maintenance",
+    "summary": "Prevent duplicate maintenance equipment names",
+    "description": "Blocks duplicate maintenance equipment names with a clear error message. The check is case-insensitive, trims spaces, ignores empty names, and also checks archived equipment. No SQL unique constraint at install (safe on existing databases).",
+    "author": "SinasSofts",
+    "support": "ninassofts@gmail.com",
+    "license": "OPL-1",
+    "price": 15.0,
+    "currency": "EUR",
+    "depends": ["base", "maintenance"],
+    "data": [],
+    "images": ["static/description/banner.png"],
+    "installable": True,
+    "application": False,
+    "auto_install": False,
+}

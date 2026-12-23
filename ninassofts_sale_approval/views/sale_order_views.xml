@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_order_form_sale_approval" model="ir.ui.view">
+        <field name="name">sale.order.form.sale.approval</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button name="action_request_sale_approval"
+                        type="object"
+                        string="Request Approval"
+                        class="btn-secondary"
+                        invisible="not sale_approval_required or state in ('sale', 'done', 'cancel') or approval_state in ('to_approve', 'approved')"/>
+                <button name="action_approve_sale_approval"
+                        type="object"
+                        string="Approve"
+                        class="btn-primary"
+                        groups="sales_team.group_sale_manager"
+                        invisible="not sale_approval_required or state in ('sale', 'done', 'cancel') or approval_state != 'to_approve'"/>
+                <button name="action_refuse_sale_approval"
+                        type="object"
+                        string="Refuse"
+                        class="btn-secondary"
+                        groups="sales_team.group_sale_manager"
+                        invisible="not sale_approval_required or state in ('sale', 'done', 'cancel') or approval_state not in ('to_approve', 'approved')"/>
+            </xpath>
+
+            <xpath expr="//field[@name='payment_term_id']" position="after">
+                <field name="sale_approval_required" invisible="1"/>
+                <field name="approval_state"
+                       readonly="1"
+                       widget="badge"
+                       decoration-danger="approval_state == 'refused'"
+                       decoration-warning="approval_state == 'to_approve'"
+                       decoration-success="approval_state == 'approved'"
+                       decoration-muted="approval_state == 'not_required'"
+                       invisible="not sale_approval_required and approval_state == 'not_required'"/>
+                <field name="approval_requested_by" readonly="1" invisible="not approval_requested_by"/>
+                <field name="approval_user_id" readonly="1" invisible="not approval_user_id"/>
+                <field name="approval_date" readonly="1" invisible="not approval_date"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

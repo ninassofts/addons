@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_stale_country_group_cleanup_log_list" model="ir.ui.view">
+        <field name="name">ninassofts.stale.country.group.cleanup.log.list</field>
+        <field name="model">ninassofts.stale.country.group.cleanup.log</field>
+        <field name="arch" type="xml">
+            <tree string="Stale Country Group Cleanup Logs" create="false" edit="false" delete="false">
+                <field name="create_date"/>
+                <field name="user_id"/>
+                <field name="country_group_name"/>
+                <field name="country_group_id_res"/>
+                <field name="action_taken"/>
+                <field name="linked_record_count"/>
+                <field name="status"/>
+                <field name="message"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_stale_country_group_cleanup_log_form" model="ir.ui.view">
+        <field name="name">ninassofts.stale.country.group.cleanup.log.form</field>
+        <field name="model">ninassofts.stale.country.group.cleanup.log</field>
+        <field name="arch" type="xml">
+            <form string="Stale Country Group Cleanup Log" create="false" edit="false" delete="false">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="create_date"/>
+                            <field name="user_id"/>
+                            <field name="country_group_name"/>
+                            <field name="country_group_id_res"/>
+                        </group>
+                        <group>
+                            <field name="action_taken"/>
+                            <field name="status"/>
+                            <field name="linked_record_count"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="linked_models"/>
+                        <field name="message"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_stale_country_group_cleanup_log" model="ir.actions.act_window">
+        <field name="name">Cleanup Logs</field>
+        <field name="res_model">ninassofts.stale.country.group.cleanup.log</field>
+        <field name="view_mode">tree,form</field>
+        <field name="view_id" ref="view_stale_country_group_cleanup_log_list"/>
+        <field name="context">{}</field>
+    </record>
+</odoo>

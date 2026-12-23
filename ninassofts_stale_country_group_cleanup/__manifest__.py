@@ -1,0 +1,23 @@
+{
+    "name": "Stale Country Group Cleanup",
+    "version": "17.0.1.0.0",
+    "category": "Administration",
+    "summary": "Preview and safely clean unused country groups",
+    "description": "Dry-run preview of stale res.country.group records with no linked records, then safely archive or delete them with server-side rechecks, CSV export, and audit logs.",
+    "author": "SinasSofts",
+    "support": "ninassofts@gmail.com",
+    "license": "OPL-1",
+    "price": 15.0,
+    "currency": "EUR",
+    "depends": ["base"],
+    "data": [
+        "security/ir.model.access.csv",
+        "views/cleanup_wizard_views.xml",
+        "views/cleanup_log_views.xml",
+        "views/menus.xml",
+        "data/ir_cron.xml",
+    ],
+    "images": ["static/description/banner.png"],
+    "installable": True,
+    "application": False,
+}

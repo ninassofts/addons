@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem
+        id="menu_stale_country_group_cleanup_root"
+        name="Stale Country Group Cleanup"
+        parent="base.menu_custom"
+        groups="base.group_system"
+        sequence="90"/>
+
+    <menuitem
+        id="menu_stale_country_group_cleanup_wizard"
+        name="Cleanup Wizard"
+        parent="menu_stale_country_group_cleanup_root"
+        action="action_stale_country_group_cleanup_wizard"
+        groups="base.group_system"
+        sequence="10"/>
+
+    <menuitem
+        id="menu_stale_country_group_cleanup_log"
+        name="Cleanup Logs"
+        parent="menu_stale_country_group_cleanup_root"
+        action="action_stale_country_group_cleanup_log"
+        groups="base.group_system"
+        sequence="20"/>
+</odoo>

@@ -1,0 +1,17 @@
+{
+    "name": "Unique Vendor Reference on Purchase Orders",
+    "version": "20.0.1.0.0",
+    "category": "Purchasing",
+    "summary": "Block duplicate vendor references on purchase orders",
+    "author": "SinasSofts",
+    "support": "ninassofts@gmail.com",
+    "license": "OPL-1",
+    "price": 15.0,
+    "currency": "EUR",
+    "depends": ["base", "purchase"],
+    "data": [],
+    "images": ["static/description/banner.png"],
+    "installable": True,
+    "application": False,
+    "auto_install": False,
+}

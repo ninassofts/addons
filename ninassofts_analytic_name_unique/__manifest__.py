@@ -1,0 +1,18 @@
+{
+    "name": "Unique Analytic Account Name",
+    "version": "18.0.1.0.0",
+    "category": "Accounting",
+    "summary": "Prevent duplicate analytic account names",
+    "description": "Blocks duplicate analytic account names with a clear error message. The check is case-insensitive, trims spaces, ignores empty names, and also checks archived analytic accounts. No SQL unique constraint at install (safe on existing databases).",
+    "author": "SinasSofts",
+    "support": "ninassofts@gmail.com",
+    "license": "OPL-1",
+    "price": 15.0,
+    "currency": "EUR",
+    "depends": ["base", "analytic"],
+    "data": [],
+    "images": ["static/description/banner.png"],
+    "installable": True,
+    "application": False,
+    "auto_install": False,
+}

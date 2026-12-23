@@ -1,0 +1,18 @@
+{
+    "name": "Unique Partner Reference",
+    "version": "20.0.1.0.0",
+    "category": "Sales/CRM",
+    "summary": "Prevent duplicate internal references on contacts",
+    "description": "Blocks duplicate partner internal references (case-insensitive, trimmed), scoped by company.",
+    "author": "SinasSofts",
+    "support": "ninassofts@gmail.com",
+    "license": "OPL-1",
+    "price": 29.0,
+    "currency": "EUR",
+    "depends": ["base"],
+    "data": [],
+    "images": ["static/description/banner.png"],
+    "installable": True,
+    "application": False,
+    "auto_install": False,
+}

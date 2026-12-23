@@ -1,0 +1,81 @@
+<section class="oe_container">
+  <div class="oe_row oe_spaced">
+    <div class="oe_span12">
+      <h2>Unique Leave Type Name</h2>
+      <p class="oe_mt16">
+        Prevent accidental duplicate <strong>Time Off Types</strong> in Odoo.
+        This module adds a friendly uniqueness check when creating or renaming a leave type.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="oe_container oe_dark">
+  <div class="oe_row oe_spaced">
+    <div class="oe_span12">
+      <h3>Key Features</h3>
+      <ul>
+        <li>Blocks duplicate leave type names with a clear error message.</li>
+        <li>Case-insensitive comparison (e.g. <em>Sick Leave</em> vs <em>sick leave</em>).</li>
+        <li>Ignores leading/trailing spaces.</li>
+        <li>Checks archived leave types too, to avoid conflicts on reactivation.</li>
+        <li>Company-aware: duplicates are blocked within the same company, or when both types have no company.</li>
+        <li>Allows the same name in different companies.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="oe_container">
+  <div class="oe_row oe_spaced">
+    <div class="oe_span12">
+      <h3>Why This Module</h3>
+      <p>
+        Duplicate time off types create confusion for HR teams and employees, lead to inconsistent
+        reporting, and make approvals harder to manage. This small guardrail keeps your leave
+        configuration clean.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="oe_container oe_dark">
+  <div class="oe_row oe_spaced">
+    <div class="oe_span12">
+      <h3>Configuration</h3>
+      <p>
+        No configuration is required. Install the module and the uniqueness rule is applied
+        automatically to Time Off Types.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="oe_container">
+  <div class="oe_row oe_spaced">
+    <div class="oe_span12">
+      <h3>Compatibility</h3>
+      <ul>
+        <li>Odoo 18.0</li>
+        <li>Depends on: <code>base</code>, <code>hr_holidays</code></li>
+      </ul>
+      <p>
+        <strong>Note:</strong> Existing duplicate leave types are not modified at install time.
+        The constraint is enforced on create/write, so legacy data is not blocked by a SQL constraint.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="oe_container oe_dark">
+  <div class="oe_row oe_spaced">
+    <div class="oe_span12">
+      <h3>Support</h3>
+      <p>
+        Author: <strong>SinasSofts</strong><br/>
+        Support: <a href="mailto:ninassofts@gmail.com">ninassofts@gmail.com</a><br/>
+        License: OPL-1
+      </p>
+    </div>
+  </div>
+</section>

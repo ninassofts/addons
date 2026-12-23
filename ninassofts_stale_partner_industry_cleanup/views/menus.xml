@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_stale_partner_industry_cleanup_root"
+              name="Industry Cleanup"
+              parent="base.menu_administration"
+              groups="base.group_system"
+              sequence="90"/>
+
+    <menuitem id="menu_stale_partner_industry_cleanup_wizard"
+              name="Clean Unused Industries"
+              parent="menu_stale_partner_industry_cleanup_root"
+              action="action_stale_partner_industry_cleanup_wizard"
+              groups="base.group_system"
+              sequence="10"/>
+
+    <menuitem id="menu_stale_partner_industry_cleanup_log"
+              name="Cleanup Log"
+              parent="menu_stale_partner_industry_cleanup_root"
+              action="action_stale_partner_industry_cleanup_log"
+              groups="base.group_system"
+              sequence="20"/>
+</odoo>

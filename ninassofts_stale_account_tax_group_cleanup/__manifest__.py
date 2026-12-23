@@ -1,0 +1,23 @@
+{
+    "name": "Stale Account Tax Group Cleanup",
+    "summary": "Preview and safely clean unused account tax groups",
+    "version": "19.0.1.0.0",
+    "category": "Accounting",
+    "author": "SinasSofts",
+    "support": "ninassofts@gmail.com",
+    "license": "OPL-1",
+    "price": 15.0,
+    "currency": "EUR",
+    "depends": ["base", "account"],
+    "data": [
+        "security/security.xml",
+        "security/ir.model.access.csv",
+        "views/cleanup_log_views.xml",
+        "wizards/cleanup_wizard_views.xml",
+        "views/menus.xml",
+        "data/ir_cron.xml",
+    ],
+    "images": ["static/description/banner.png"],
+    "installable": True,
+    "application": False,
+}

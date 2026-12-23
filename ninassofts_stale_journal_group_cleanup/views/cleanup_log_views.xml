@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_stale_journal_group_cleanup_log_list" model="ir.ui.view">
+        <field name="name">ninassofts.stale.journal.group.cleanup.log.list</field>
+        <field name="model">ninassofts.stale.journal.group.cleanup.log</field>
+        <field name="arch" type="xml">
+            <tree create="false" edit="false" delete="false">
+                <field name="create_date"/>
+                <field name="user_id"/>
+                <field name="group_id_snapshot"/>
+                <field name="group_name"/>
+                <field name="company_id"/>
+                <field name="action_taken"/>
+                <field name="references_count"/>
+                <field name="references_detail" optional="show"/>
+                <field name="message" optional="show"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_stale_journal_group_cleanup_log_form" model="ir.ui.view">
+        <field name="name">ninassofts.stale.journal.group.cleanup.log.form</field>
+        <field name="model">ninassofts.stale.journal.group.cleanup.log</field>
+        <field name="arch" type="xml">
+            <form create="false" edit="false" delete="false">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="create_date"/>
+                            <field name="user_id"/>
+                            <field name="action_taken"/>
+                        </group>
+                        <group>
+                            <field name="group_id_snapshot"/>
+                            <field name="group_name"/>
+                            <field name="company_id"/>
+                            <field name="references_count"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="references_detail"/>
+                        <field name="message"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_stale_journal_group_cleanup_log_search" model="ir.ui.view">
+        <field name="name">ninassofts.stale.journal.group.cleanup.log.search</field>
+        <field name="model">ninassofts.stale.journal.group.cleanup.log</field>
+        <field name="arch" type="xml">
+            <search string="Cleanup Logs">
+                <field name="group_name"/>
+                <field name="group_id_snapshot"/>
+                <field name="company_id"/>
+                <field name="user_id"/>
+                <filter name="stale_archived" string="Archived" domain="[('action_taken', '=', 'archived')]"/>
+                <filter name="stale_unlinked" string="Deleted" domain="[('action_taken', '=', 'unlinked')]"/>
+                <filter name="stale_skipped" string="Skipped" domain="[('action_taken', '=', 'skipped')]"/>
+                <filter name="stale_errors" string="Errors" domain="[('action_taken', '=', 'error')]"/>
+                <filter name="stale_dry_run" string="Dry Run" domain="[('action_taken', '=', 'dry_run')]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_stale_journal_group_cleanup_log" model="ir.actions.act_window">
+        <field name="name">Cleanup Logs</field>
+        <field name="res_model">ninassofts.stale.journal.group.cleanup.log</field>
+        <field name="view_mode">tree,form</field>
+        <field name="search_view_id" ref="view_stale_journal_group_cleanup_log_search"/>
+    </record>
+</odoo>

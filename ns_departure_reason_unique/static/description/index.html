@@ -1,0 +1,65 @@
+<section class="oe_container">
+  <div class="oe_row oe_spaced">
+    <div class="oe_span12">
+      <h2>Unique Departure Reason Name</h2>
+      <p class="oe_mt16">
+        Prevent accidental duplicate HR departure reasons in Odoo.
+        This module adds a safety check on <strong>Departure Reasons</strong>
+        (<code>hr.departure.reason</code>) so HR teams keep a clean, unambiguous list.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="oe_container">
+  <div class="oe_row oe_spaced">
+    <div class="oe_span12">
+      <h3>Key Features</h3>
+      <ul>
+        <li>Blocks duplicate departure reason names on create and edit.</li>
+        <li>Comparison is <strong>case-insensitive</strong> and ignores leading/trailing spaces.</li>
+        <li>Clear, user-friendly error message when a duplicate is detected.</li>
+        <li>Safe for existing databases: no SQL unique constraint at installation.</li>
+        <li>Defensive check across archived records (<code>active_test=False</code> context).</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="oe_container">
+  <div class="oe_row oe_spaced">
+    <div class="oe_span12">
+      <h3>How It Works</h3>
+      <p>
+        When a user creates or renames a departure reason, the module compares the normalized name
+        (trimmed, case-insensitive) against existing reasons. If a match is found, Odoo displays a
+        validation error and prevents the duplicate.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="oe_container">
+  <div class="oe_row oe_spaced">
+    <div class="oe_span12">
+      <h3>Compatibility</h3>
+      <ul>
+        <li>Odoo 18.0 (Community &amp; Enterprise)</li>
+        <li>Depends on: <code>base</code>, <code>hr</code></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="oe_container">
+  <div class="oe_row oe_spaced">
+    <div class="oe_span12">
+      <h3>Support</h3>
+      <p>
+        Author: <strong>SinasSofts</strong><br/>
+        Support: <a href="mailto:ninassofts@gmail.com">ninassofts@gmail.com</a><br/>
+        License: OPL-1
+      </p>
+    </div>
+  </div>
+</section>

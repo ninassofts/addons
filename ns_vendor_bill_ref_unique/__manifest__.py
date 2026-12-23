@@ -1,0 +1,18 @@
+{
+    "name": "Unique Vendor Bill Reference",
+    "version": "19.0.1.0.0",
+    "category": "Accounting",
+    "summary": "Prevent duplicate vendor bill references per vendor and company",
+    "description": "Blocks duplicate vendor bill references for the same vendor within the same company. Controls vendor bills and vendor refunds, ignores empty references and cancelled moves, compares references with trim and case-insensitive matching, and shows a clear blocking message.",
+    "author": "SinasSofts",
+    "support": "ninassofts@gmail.com",
+    "license": "OPL-1",
+    "price": 29.0,
+    "currency": "EUR",
+    "depends": ["base", "account"],
+    "data": [],
+    "images": ["static/description/banner.png"],
+    "installable": True,
+    "application": False,
+    "auto_install": False,
+}

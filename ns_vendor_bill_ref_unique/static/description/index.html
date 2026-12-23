@@ -1,0 +1,57 @@
+<section class="oe_container">
+  <div class="oe_row oe_spaced">
+    <h2>Unique Vendor Bill Reference</h2>
+    <p>
+      Prevent accidental duplicate vendor bills by enforcing a unique vendor
+      reference per vendor and company.
+    </p>
+  </div>
+</section>
+
+<section class="oe_container">
+  <div class="oe_row oe_spaced">
+    <h3>Key Features</h3>
+    <ul>
+      <li>Blocks duplicate vendor bill references for the same vendor within the same company.</li>
+      <li>Applies to vendor bills and vendor refunds (<code>in_invoice</code>, <code>in_refund</code>).</li>
+      <li>Ignores empty references and cancelled vendor bills.</li>
+      <li>Compares references after trimming spaces and ignoring case.</li>
+      <li>Displays a clear error message with the vendor name and reference.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="oe_container">
+  <div class="oe_row oe_spaced">
+    <h3>How It Works</h3>
+    <ol>
+      <li>Create or edit a vendor bill.</li>
+      <li>Set the vendor and the vendor bill reference.</li>
+      <li>If another non-cancelled vendor bill for the same vendor and company already uses the same reference, Odoo blocks the save with an explicit message.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="oe_container">
+  <div class="oe_row oe_spaced">
+    <h3>Configuration</h3>
+    <p>No configuration is required. Install the module and the control is active immediately.</p>
+  </div>
+</section>
+
+<section class="oe_container">
+  <div class="oe_row oe_spaced">
+    <h3>Compatibility</h3>
+    <ul>
+      <li>Odoo 18.0</li>
+      <li>Depends on <code>base</code> and <code>account</code></li>
+    </ul>
+  </div>
+</section>
+
+<section class="oe_container">
+  <div class="oe_row oe_spaced">
+    <h3>Support</h3>
+    <p>For support, contact <a href="mailto:ninassofts@gmail.com">ninassofts@gmail.com</a>.</p>
+  </div>
+</section>

@@ -1,0 +1,56 @@
+<section class="oe_container">
+  <div class="oe_row oe_spaced">
+    <h1>Unique Partner Reference</h1>
+    <p>
+      Prevent duplicate internal references on contacts. This module blocks creating or updating a partner
+      when its <strong>Internal Reference</strong> (<code>ref</code>) conflicts with another contact.
+    </p>
+  </div>
+
+  <div class="oe_row oe_spaced">
+    <h2>Problem</h2>
+    <p>
+      Duplicate partner references cause import errors, accounting mismatches, and integration issues
+      (EDI, connectors, spreadsheets). Odoo does not enforce uniqueness on partner references by default.
+    </p>
+  </div>
+
+  <div class="oe_row oe_spaced">
+    <h2>What it does (V1)</h2>
+    <ul>
+      <li>Blocks duplicate <code>res.partner.ref</code> values with a clear error message.</li>
+      <li>Comparison is <strong>trimmed</strong> and <strong>case-insensitive</strong> (e.g. " ABC " conflicts with "abc").</li>
+      <li>Empty references are ignored.</li>
+      <li>Company-aware: the same reference is allowed in different companies, but blocked within the same company.</li>
+      <li>Shared contacts (no company) are protected against ambiguous duplicates.</li>
+      <li>Archived contacts are checked defensively to prevent reactivating hidden duplicates.</li>
+    </ul>
+  </div>
+
+  <div class="oe_row oe_spaced">
+    <h2>How to use</h2>
+    <ol>
+      <li>Install the module.</li>
+      <li>Create or edit a contact and set the <em>Reference</em> field.</li>
+      <li>If the reference is already used in the same company scope, Odoo shows a friendly blocking message.</li>
+    </ol>
+  </div>
+
+  <div class="oe_row oe_spaced">
+    <h2>Compatibility</h2>
+    <ul>
+      <li>Odoo 18.0 (Community / Enterprise).</li>
+      <li>Depends only on <code>base</code>.</li>
+      <li>No SQL unique constraint at install: safe for databases that already contain duplicates.</li>
+    </ul>
+  </div>
+
+  <div class="oe_row oe_spaced">
+    <h2>Support</h2>
+    <p>
+      Author: SinasSofts<br/>
+      Email: <a href="mailto:ninassofts@gmail.com">ninassofts@gmail.com</a><br/>
+      License: OPL-1
+    </p>
+  </div>
+</section>

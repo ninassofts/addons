@@ -1,0 +1,56 @@
+<section class="oe_container">
+  <div class="oe_row oe_spaced">
+    <div class="oe_span12">
+      <h2 class="oe_slogan">Unique Partner Title Name</h2>
+      <h3 class="oe_slogan">Keep your contact titles clean and duplicate-free</h3>
+      <p>
+        This module prevents duplicate contact titles (<em>res.partner.title</em>) in Odoo.
+        It blocks titles that differ only by letter case or surrounding spaces, helping
+        sales and CRM teams keep consistent data.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="oe_container oe_dark">
+  <div class="oe_row oe_spaced">
+    <div class="oe_span12">
+      <h2>Key Features</h2>
+      <ul>
+        <li><strong>Case-insensitive check:</strong> "Mr" and "mr" are treated as the same title.</li>
+        <li><strong>Trimmed comparison:</strong> accidental leading or trailing spaces are ignored.</li>
+        <li><strong>Friendly error message:</strong> users get a clear message when a duplicate is detected.</li>
+        <li><strong>Safe installation:</strong> no SQL unique constraint at install, so existing databases with historical duplicates are not blocked.</li>
+        <li><strong>Archive-aware:</strong> duplicate detection checks across archived records defensively (<code>active_test=False</code>).</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="oe_container">
+  <div class="oe_row oe_spaced">
+    <div class="oe_span12">
+      <h2>How It Works</h2>
+      <p>
+        When a user creates or renames a partner title, the module normalizes the name
+        (trim + case-insensitive comparison) and verifies that no other title matches.
+        If a duplicate is found, Odoo displays a clear validation error.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="oe_container oe_dark">
+  <div class="oe_row oe_spaced">
+    <div class="oe_span12">
+      <h2>Compatibility</h2>
+      <ul>
+        <li>Odoo 18.0</li>
+        <li>Depends only on <code>base</code></li>
+      </ul>
+      <p>
+        <strong>Support:</strong> <a href="mailto:ninassofts@gmail.com">ninassofts@gmail.com</a>
+      </p>
+    </div>
+  </div>
+</section>

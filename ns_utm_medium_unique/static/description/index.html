@@ -1,0 +1,40 @@
+<section class="oe_container">
+  <div class="oe_row oe_spaced">
+    <div class="oe_span12">
+      <h2 class="oe_slogan">Unique UTM Medium Name</h2>
+      <h3 class="oe_slogan">Keep your marketing UTM mediums clean and consistent</h3>
+      <p>
+        This module prevents duplicate UTM medium names in Odoo. It checks names
+        using a trimmed, case-insensitive comparison so variants like
+        <em>Email</em>, <em>email</em>, or <em>" Email "</em> are treated as the same name.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="oe_container oe_dark">
+  <div class="oe_row oe_spaced">
+    <div class="oe_span12">
+      <h2>Key Features</h2>
+      <ul>
+        <li>Blocks duplicate UTM medium names on create and update.</li>
+        <li>Trimmed and case-insensitive comparison.</li>
+        <li>Checks archived mediums defensively (<code>active_test=False</code>).</li>
+        <li>Clear, user-friendly error message when a duplicate is detected.</li>
+        <li>No SQL unique constraint added at install time, safe for databases with existing duplicates.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="oe_container">
+  <div class="oe_row oe_spaced">
+    <div class="oe_span12">
+      <h2>Compatibility</h2>
+      <p>Designed for Odoo 18.0. Depends on <code>base</code> and <code>utm</code>.</p>
+      <h2>Support</h2>
+      <p>For support, contact <a href="mailto:ninassofts@gmail.com">ninassofts@gmail.com</a>.</p>
+      <p>License: OPL-1.</p>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,17 @@
+{
+    "name": "Unique Analytic Plan Name",
+    "version": "17.0.1.0.0",
+    "category": "Accounting",
+    "summary": "Prevent duplicate analytic plan names",
+    "author": "SinasSofts",
+    "support": "ninassofts@gmail.com",
+    "license": "OPL-1",
+    "price": 15.0,
+    "currency": "EUR",
+    "depends": ["base", "analytic"],
+    "data": [],
+    "images": ["static/description/banner.png"],
+    "installable": True,
+    "application": False,
+    "auto_install": False,
+}

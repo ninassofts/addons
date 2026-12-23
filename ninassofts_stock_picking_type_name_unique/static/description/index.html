@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Unique Picking Type Name - Ninassofts</title>
+</head>
+<body>
+    <h1>Unique Picking Type Name</h1>
+    <p>Version: 18.0.1.0.0</p>
+    <p>Auteur: SinasSofts</p>
+    <p>Licence: OPL-1 - Prix: 15.00 EUR</p>
+    <p>Support: ninassofts@gmail.com</p>
+    <h2>Description</h2>
+    <p>Ce module empeche la creation de types d'operations de stock (stock.picking.type) avec des noms en double.</p>
+    <ul>
+        <li>Contrainte Python sur le champ name de stock.picking.type</li>
+        <li>Comparaison insensible a la casse (case-insensitive)</li>
+        <li>Trim automatique des espaces autour du nom</li>
+        <li>Noms vides ou blancs ignores</li>
+        <li>Recherche inclut les enregistrements archives (active_test=False)</li>
+        <li>Message d'erreur clair et traduit</li>
+        <li>Pas de contrainte SQL unique a l'installation</li>
+    </ul>
+    <h2>Dependances</h2>
+    <p>base, stock</p>
+    <h2>Installation</h2>
+    <p>Installez le module depuis l'interface Odoo Apps ou la ligne de commande.</p>
+    <h2>Limites</h2>
+    <p>Les doublons existants avant l'installation ne sont pas fusionnes (contrainte Python uniquement).</p>
+</body>
+</html>

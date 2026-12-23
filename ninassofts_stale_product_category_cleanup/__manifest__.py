@@ -1,0 +1,23 @@
+{
+    "name": "Stale Product Category Cleanup",
+    "version": "18.0.1.0.0",
+    "category": "Inventory",
+    "summary": "Find and safely clean unused product categories",
+    "description": "Preview and safely archive or remove stale product categories with no linked products and no child categories.",
+    "author": "SinasSofts",
+    "support": "ninassofts@gmail.com",
+    "license": "OPL-1",
+    "price": 15.0,
+    "currency": "EUR",
+    "depends": ["base", "product"],
+    "data": [
+        "security/ir.model.access.csv",
+        "views/stale_category_cleanup_views.xml",
+        "views/menus.xml",
+        "data/ir_cron.xml",
+    ],
+    "images": ["static/description/banner.png"],
+    "installable": True,
+    "application": False,
+    "auto_install": False,
+}

@@ -1,0 +1,58 @@
+<section class="oe_container">
+    <div class="oe_row oe_spaced">
+        <div class="oe_span12">
+            <h2>Unique UTM Campaign Name</h2>
+            <p class="oe_mt16">
+                Keep your marketing reports clean by preventing duplicate UTM campaign names.
+                This module adds a friendly validation on campaign identifiers so teams cannot
+                accidentally create the same campaign twice with different casing or extra spaces.
+            </p>
+        </div>
+    </div>
+</section>
+
+<section class="oe_container oe_dark">
+    <div class="oe_row oe_spaced">
+        <div class="oe_span12">
+            <h3>Key Features</h3>
+            <ul>
+                <li>Blocks duplicate UTM campaign names with a clear validation message.</li>
+                <li>Case-insensitive comparison (e.g. <em>Spring Sale</em> and <em>spring sale</em> are treated as duplicates).</li>
+                <li>Ignores leading/trailing spaces during comparison.</li>
+                <li>Checks across archived campaigns to avoid hidden duplicates.</li>
+                <li>Ignores empty names defensively.</li>
+                <li>Python-only constraint: no SQL unique constraint added at install, safe for databases that already contain duplicates.</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<section class="oe_container">
+    <div class="oe_row oe_spaced">
+        <div class="oe_span12">
+            <h3>How It Works</h3>
+            <ol>
+                <li>Install the module (depends on <strong>UTM</strong>).</li>
+                <li>Create or rename a campaign in Marketing/UTM campaigns.</li>
+                <li>If the name already exists (same name ignoring case and extra spaces), the user gets a friendly error asking for a unique name.</li>
+            </ol>
+        </div>
+    </div>
+</section>
+
+<section class="oe_container oe_dark">
+    <div class="oe_row oe_spaced">
+        <div class="oe_span12">
+            <h3>Compatibility &amp; Notes</h3>
+            <ul>
+                <li>Designed for Odoo 18.0.</li>
+                <li>Depends only on <code>base</code> and <code>utm</code>.</li>
+                <li>No changes to standard views, no OWL assets.</li>
+                <li>Does not merge existing duplicates automatically (by design, to avoid data risk).</li>
+            </ul>
+            <p>
+                <strong>Support:</strong> <a href="mailto:ninassofts@gmail.com">ninassofts@gmail.com</a>
+            </p>
+        </div>
+    </div>
+</section>

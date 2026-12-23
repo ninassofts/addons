@@ -1,0 +1,75 @@
+<section class="oe_container">
+  <div class="oe_row oe_spaced">
+    <div class="oe_span12">
+      <h2 class="oe_slogan">Block Zero Price on Sales</h2>
+      <h3 class="oe_slogan">Prevent accidental confirmation of quotations with zero-priced lines</h3>
+      <p>
+        <strong>Block Zero Price on Sales</strong> helps sales teams avoid revenue loss caused
+        by quotations confirmed with a product line priced at zero (or negative) by mistake.
+        Enable a simple company-level control and get a clear blocking message listing the
+        lines to fix before confirmation.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="oe_container oe_dark">
+  <div class="oe_row oe_spaced">
+    <div class="oe_span12">
+      <h2>Key Features</h2>
+      <ul>
+        <li>Company-dependent setting to enable or disable the control (multi-company friendly).</li>
+        <li>Blocks quotation confirmation when a product line has a unit price less than or equal to 0.</li>
+        <li>Clear error message listing all offending lines and their prices.</li>
+        <li>Section and note lines are ignored automatically.</li>
+        <li>Server-side control at confirmation time for robust enforcement.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="oe_container">
+  <div class="oe_row oe_spaced">
+    <div class="oe_span12">
+      <h2>Configuration</h2>
+      <ol>
+        <li>Go to <em>Sales &gt; Configuration &gt; Settings</em>.</li>
+        <li>Enable <strong>Block zero price on confirmation</strong>.</li>
+        <li>Confirm a quotation: if any product line has a zero or negative unit price, confirmation is blocked with an explicit message.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="oe_container oe_dark">
+  <div class="oe_row oe_spaced">
+    <div class="oe_span12">
+      <h2>How It Works</h2>
+      <p>
+        When a user confirms a quotation, the module checks each product order line.
+        Section and note lines are skipped. If one or more lines have a unit price
+        less than or equal to zero, confirmation is stopped and the error message lists
+        every offending line so the salesperson can correct them quickly.
+      </p>
+      <p>
+        When the setting is disabled, the standard Odoo confirmation flow remains unchanged.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="oe_container">
+  <div class="oe_row oe_spaced">
+    <div class="oe_span12">
+      <h2>Compatibility</h2>
+      <ul>
+        <li>Odoo 18.0</li>
+        <li>Depends on: <code>base</code>, <code>sale_management</code></li>
+      </ul>
+      <p>
+        <strong>Support:</strong> <a href="mailto:ninassofts@gmail.com">ninassofts@gmail.com</a>
+      </p>
+      <p><strong>License:</strong> OPL-1</p>
+    </div>
+  </div>
+</section>

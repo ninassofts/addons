@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_stale_partner_title_cleanup_root"
+              name="Partner Title Cleanup"
+              parent="base.menu_administration"
+              sequence="90"
+              groups="base.group_system"/>
+
+    <menuitem id="menu_stale_partner_title_cleanup_wizard"
+              name="Clean Stale Titles"
+              parent="menu_stale_partner_title_cleanup_root"
+              action="action_stale_partner_title_cleanup_wizard"
+              sequence="10"
+              groups="base.group_system"/>
+
+    <menuitem id="menu_stale_partner_title_cleanup_log"
+              name="Cleanup Logs"
+              parent="menu_stale_partner_title_cleanup_root"
+              action="action_stale_partner_title_cleanup_log"
+              sequence="20"
+              groups="base.group_system"/>
+</odoo>

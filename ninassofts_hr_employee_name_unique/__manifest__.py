@@ -1,0 +1,17 @@
+{
+    "name": "Nom unique employé",
+    "version": "19.0.1.0.0",
+    "category": "Human Resources",
+    "summary": "Empêche les noms d'employés en doublon (casse et espaces ignorés).",
+    "description": "static/description/index.html",
+    "author": "SinasSofts",
+    "license": "OPL-1",
+    "price": 15.0,
+    "currency": "EUR",
+    "depends": ["base", "hr"],
+    "data": [],
+    "images": ["static/description/banner.png"],
+    "installable": True,
+    "application": False,
+    "auto_install": False,
+}

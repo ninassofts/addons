@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Nom unique employé — SinasSofts</title>
+<style>
+  body { font-family: Arial, Helvetica, sans-serif; color: #333; line-height: 1.6; margin: 0; padding: 0; }
+  .container { max-width: 800px; margin: 0 auto; padding: 32px 20px; }
+  h1 { font-size: 28px; margin-bottom: 8px; }
+  h2 { font-size: 20px; border-bottom: 2px solid #714B67; padding-bottom: 6px; margin-top: 30px; }
+  .badge { display: inline-block; background: #714B67; color: #fff; padding: 4px 12px; border-radius: 12px; font-size: 13px; margin-bottom: 16px; }
+  .price { font-size: 22px; font-weight: bold; color: #714B67; margin: 16px 0; }
+  ul { padding-left: 20px; }
+  ul li { margin-bottom: 8px; }
+  .meta { font-size: 13px; color: #666; margin-top: 30px; border-top: 1px solid #ddd; padding-top: 16px; }
+  a { color: #714B67; text-decoration: none; }
+  a:hover { text-decoration: underline; }
+</style>
+</head>
+<body>
+<div class="container">
+  <span class="badge">Odoo 18.0 · Catégorie : Ressources humaines · OPL-1</span>
+  <h1>Nom unique employé</h1>
+  <p class="price">15,00 EUR</p>
+  <p>Évitez les doublons dans votre effectif salarié. Ce module empêche la création ou la modification d'un employé portant un nom déjà existant, qu'il soit archivé ou non.</p>
+  <p>La comparaison ignore la casse et les espaces superflus : <em>ALICE Dupont</em>, <em>alice  dupont</em> et <em> Alice Dupont </em> sont considérés comme identiques.</p>
+
+  <h2>Fonctionnalités</h2>
+  <ul>
+    <li>Contrainte Python sur le modèle <code>hr.employee</code> (champ <code>name</code>).</li>
+    <li>Comparaison du nom trimmé, insensible à la casse.</li>
+    <li>Noms vides ignorés (employés sans nom autorisés).</li>
+    <li>Recherche parmi les employés archivés, pour éviter de recréer un doublon sur un employé désactivé.</li>
+    <li>Message d'erreur clair et traduisible en cas de doublon.</li>
+    <li>Aucune contrainte SQL d'unicité à l'installation : les doublons déjà présents restent tolérés.</li>
+  </ul>
+
+  <h2>Installation</h2>
+  <ul>
+    <li>Dépendances : <code>base</code>, <code>hr</code>.</li>
+    <li>Édition : Odoo Community (pas de module Enterprise requis).</li>
+    <li>Version : Odoo 18.0.</li>
+  </ul>
+
+  <h2>Limites (version 1)</h2>
+  <ul>
+    <li>Pas de fusion automatique des employés en doublon.</li>
+    <li>Pas de contrainte SQL unique à l'installation (les doublons préexistants doivent être nettoyés manuellement).</li>
+  </ul>
+
+  <h2>Support</h2>
+  <p>E-mail : <a href="mailto:ninassofts@gmail.com">ninassofts@gmail.com</a></p>
+
+  <div class="meta">
+    <p>Éditeur : <strong>SinasSofts</strong> · Licence : <strong>OPL-1</strong> · Prix : <strong>15,00 EUR</strong></p>
+    <p>Ce module ne modifie pas le cœur d'Odoo et n'utilise que l'héritage de modèle (<code>_inherit</code>).</p>
+  </div>
+</div>
+</body>
+</html>

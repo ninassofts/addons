@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_stale_resource_calendar_cleanup_log_list" model="ir.ui.view">
+        <field name="name">ninassofts.stale.resource.calendar.cleanup.log.list</field>
+        <field name="model">ninassofts.stale.resource.calendar.cleanup.log</field>
+        <field name="arch" type="xml">
+            <tree create="false" edit="false" delete="false">
+                <field name="run_date"/>
+                <field name="user_id"/>
+                <field name="calendar_name"/>
+                <field name="company_id" groups="base.group_multi_company" optional="show"/>
+                <field name="action_taken"/>
+                <field name="details" optional="show"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_stale_resource_calendar_cleanup_log_form" model="ir.ui.view">
+        <field name="name">ninassofts.stale.resource.calendar.cleanup.log.form</field>
+        <field name="model">ninassofts.stale.resource.calendar.cleanup.log</field>
+        <field name="arch" type="xml">
+            <form create="false" edit="false" delete="false">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="run_date"/>
+                            <field name="user_id"/>
+                            <field name="action_taken"/>
+                        </group>
+                        <group>
+                            <field name="calendar_id"/>
+                            <field name="calendar_name"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="details"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_stale_resource_calendar_cleanup_log" model="ir.actions.act_window">
+        <field name="name">Cleanup Logs</field>
+        <field name="res_model">ninassofts.stale.resource.calendar.cleanup.log</field>
+        <field name="view_mode">tree,form</field>
+        <field name="groups_id" eval="[(4, ref('base.group_system'))]"/>
+    </record>
+</odoo>

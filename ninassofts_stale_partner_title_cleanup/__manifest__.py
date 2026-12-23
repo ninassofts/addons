@@ -1,0 +1,23 @@
+{
+    "name": "Stale Partner Title Cleanup",
+    "version": "17.0.1.0.0",
+    "category": "Administration",
+    "summary": "Preview and safely clean unused partner titles",
+    "description": "Dry-run preview, CSV export, and safe cleanup of stale res.partner.title records.",
+    "author": "SinasSofts",
+    "support": "ninassofts@gmail.com",
+    "license": "OPL-1",
+    "price": 15.0,
+    "currency": "EUR",
+    "depends": ["base"],
+    "data": [
+        "security/security.xml",
+        "security/ir.model.access.csv",
+        "data/cron.xml",
+        "views/stale_partner_title_cleanup_views.xml",
+        "views/menus.xml",
+    ],
+    "images": ["static/description/banner.png"],
+    "installable": True,
+    "application": False,
+}

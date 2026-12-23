@@ -1,0 +1,18 @@
+{
+    "name": "Unique UTM Source Name",
+    "version": "19.0.1.0.0",
+    "category": "Marketing",
+    "summary": "Prevent duplicate UTM source names (case-insensitive)",
+    "description": "Blocks creation or renaming of UTM sources when a trimmed case-insensitive duplicate already exists.",
+    "author": "SinasSofts",
+    "support": "ninassofts@gmail.com",
+    "license": "OPL-1",
+    "price": 15.0,
+    "currency": "EUR",
+    "depends": ["base", "utm"],
+    "data": [],
+    "images": ["static/description/banner.png"],
+    "installable": True,
+    "application": False,
+    "auto_install": False,
+}

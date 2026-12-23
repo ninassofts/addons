@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_stale_resource_calendar_cleanup_wizard_form" model="ir.ui.view">
+        <field name="name">ninassofts.stale.resource.calendar.cleanup.wizard.form</field>
+        <field name="model">ninassofts.stale.resource.calendar.cleanup.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Stale Resource Calendar Cleanup">
+                <group>
+                    <div class="alert alert-info" role="alert" colspan="2">
+                        <p>
+                            Dry-run scan finds <strong>resource.calendar</strong> records with no external references.
+                            The scan is defensive and checks stored Many2one/M2many fields across the registry
+                            (including <code>resource.resource.calendar_id</code>).
+                        </p>
+                        <p>
+                            Cleanup is safe: it archives calendars when an <code>active</code> field exists, otherwise it
+                            deletes them only after a server-side recheck confirms they are still unused.
+                        </p>
+                    </div>
+                </group>
+                <group>
+                    <field name="scanned" invisible="1"/>
+                    <field name="scan_summary" readonly="1" nolabel="1" colspan="2"/>
+                </group>
+                <separator string="Candidate Calendars (No External References)"/>
+                <field name="line_ids" nolabel="1" readonly="0">
+                    <tree create="false" delete="false" editable="bottom">
+                        <field name="selected" widget="boolean_toggle"/>
+                        <field name="calendar_id" options="{'no_create': True, 'no_open': True}"/>
+                        <field name="calendar_name" optional="hide"/>
+                        <field name="company_id" groups="base.group_multi_company" optional="show"/>
+                        <field name="active_value" optional="show"/>
+                        <field name="reference_count" optional="show"/>
+                        <field name="reference_details" optional="show"/>
+                    </tree>
+                </field>
+                <footer>
+                    <button name="action_scan" type="object" string="Dry-Run Scan" class="btn-primary"/>
+                    <button name="action_cleanup" type="object" string="Clean Selected" class="btn-secondary"
+                            invisible="not scanned"/>
+                    <button name="action_export_csv" type="object" string="Export CSV" class="btn-secondary"
+                            invisible="not scanned"/>
+                    <button string="Close" special="cancel" class="btn-link"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_stale_resource_calendar_cleanup_wizard" model="ir.actions.act_window">
+        <field name="name">Stale Resource Calendar Cleanup</field>
+        <field name="res_model">ninassofts.stale.resource.calendar.cleanup.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_stale_resource_calendar_cleanup_wizard_form"/>
+        <field name="target">new</field>
+        <field name="groups_id" eval="[(4, ref('base.group_system'))]"/>
+    </record>
+</odoo>

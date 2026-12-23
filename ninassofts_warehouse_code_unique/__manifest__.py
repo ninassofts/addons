@@ -1,0 +1,16 @@
+{
+    "name": "Unique Warehouse Short Name",
+    "version": "18.0.1.0.0",
+    "category": "Inventory",
+    "summary": "Prevent duplicate warehouse short names across warehouses.",
+    "description": "Blocks saving a warehouse when its short name is already used by another warehouse, using a case-insensitive trimmed comparison.",
+    "author": "SinasSofts",
+    "support": "ninassofts@gmail.com",
+    "license": "OPL-1",
+    "price": 15.0,
+    "currency": "EUR",
+    "depends": ["base", "stock"],
+    "images": ["static/description/banner.png"],
+    "installable": True,
+    "application": False,
+}

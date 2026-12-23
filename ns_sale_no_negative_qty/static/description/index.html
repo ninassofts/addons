@@ -1,0 +1,73 @@
+<section class="oe_container">
+    <div class="oe_row oe_spaced">
+        <div class="oe_span12">
+            <h2 class="oe_slogan">Block Negative Quantity on Sales</h2>
+            <h3 class="oe_slogan">Prevent sales order confirmation when a product line has zero or negative quantity</h3>
+            <p>
+                This module adds a simple company-dependent control to Sales settings.
+                When enabled, Odoo blocks the confirmation of a sales order if any product line
+                has a quantity less than or equal to zero.
+            </p>
+        </div>
+    </div>
+</section>
+
+<section class="oe_container oe_dark">
+    <div class="oe_row oe_spaced">
+        <div class="oe_span12">
+            <h2>Key Features</h2>
+            <ul>
+                <li>Company-dependent setting in <strong>Sales &gt; Configuration &gt; Settings</strong>.</li>
+                <li>Blocks confirmation when a product line quantity is <strong>zero or negative</strong>.</li>
+                <li>Displays a clear error message listing the offending lines.</li>
+                <li>Ignores section and note lines.</li>
+                <li>Keeps standard Odoo behavior when the setting is disabled.</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<section class="oe_container">
+    <div class="oe_row oe_spaced">
+        <div class="oe_span12">
+            <h2>Configuration</h2>
+            <ol>
+                <li>Go to <strong>Sales &gt; Configuration &gt; Settings</strong>.</li>
+                <li>In the <strong>Quotations &amp; Orders</strong> section, enable <strong>Block Negative Quantities</strong>.</li>
+                <li>Save settings.</li>
+            </ol>
+        </div>
+    </div>
+</section>
+
+<section class="oe_container oe_dark">
+    <div class="oe_row oe_spaced">
+        <div class="oe_span12">
+            <h2>Usage</h2>
+            <p>
+                When the control is enabled, confirming a quotation with a product line quantity
+                of 0 or less raises a blocking error. The error message includes the sales order name
+                and the list of affected product lines so the user can correct them quickly.
+            </p>
+            <p>
+                Section and note lines are excluded from the control.
+            </p>
+        </div>
+    </div>
+</section>
+
+<section class="oe_container">
+    <div class="oe_row oe_spaced">
+        <div class="oe_span12">
+            <h2>Compatibility</h2>
+            <ul>
+                <li>Odoo 18.0</li>
+                <li>Depends on: <code>base</code>, <code>sale_management</code></li>
+            </ul>
+            <h2>Support</h2>
+            <p>For support, contact: <a href="mailto:ninassofts@gmail.com">ninassofts@gmail.com</a></p>
+            <p>Author: SinasSofts</p>
+            <p>License: OPL-1</p>
+        </div>
+    </div>
+</section>

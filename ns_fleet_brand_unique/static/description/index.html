@@ -1,0 +1,84 @@
+<section class="oe_container">
+  <div class="oe_row oe_spaced">
+    <div class="oe_span12">
+      <h2 class="oe_slogan">Unique Fleet Brand Name</h2>
+      <h3 class="oe_slogan">Keep your vehicle brand list clean and unambiguous</h3>
+      <p>
+        <strong>Unique Fleet Brand Name</strong> adds a clear validation on Odoo Fleet vehicle brands
+        so your team can maintain a single, consistent name for each manufacturer.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="oe_container">
+  <div class="oe_row oe_spaced">
+    <div class="oe_span12">
+      <h3>The problem</h3>
+      <p>
+        When the same vehicle brand is created multiple times with small naming differences, users end up
+        with confusing lists, inconsistent reports, and extra cleanup work when managing vehicles and
+        contracts in Fleet.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="oe_container">
+  <div class="oe_row oe_spaced">
+    <div class="oe_span12">
+      <h3>What this module does</h3>
+      <ul>
+        <li>Blocks duplicate vehicle brand names in Fleet.</li>
+        <li>Compares names in a trimmed, case-insensitive way (for example, <em>Toyota</em> and <em>  toyota  </em> are treated as the same name).</li>
+        <li>Ignores empty names defensively.</li>
+        <li>Shows a clear, user-friendly error message when a duplicate is detected.</li>
+        <li>Checks archived brands defensively to avoid hidden name conflicts.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="oe_container">
+  <div class="oe_row oe_spaced">
+    <div class="oe_span12">
+      <h3>Use cases</h3>
+      <ul>
+        <li>SMEs managing a company vehicle fleet.</li>
+        <li>Teams that want clean master data for vehicle brands and models.</li>
+        <li>Administrators who want to prevent duplicate entries before they spread.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="oe_container">
+  <div class="oe_row oe_spaced">
+    <div class="oe_span12">
+      <h3>Requirements</h3>
+      <ul>
+        <li>Odoo 18.0</li>
+        <li>Depends on: <code>base</code>, <code>fleet</code></li>
+        <li>No external Python dependency</li>
+      </ul>
+      <p>
+        <strong>Note:</strong> This module uses a Python validation (no SQL unique constraint at install),
+        so existing duplicate brand names in your database are not modified during installation.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="oe_container">
+  <div class="oe_row oe_spaced">
+    <div class="oe_span12">
+      <h3>Support and pricing</h3>
+      <ul>
+        <li><strong>License:</strong> OPL-1</li>
+        <li><strong>Price:</strong> 15.00 EUR</li>
+        <li><strong>Support:</strong> <a href="mailto:ninassofts@gmail.com">ninassofts@gmail.com</a></li>
+        <li><strong>Author:</strong> SinasSofts</li>
+      </ul>
+    </div>
+  </div>
+</section>

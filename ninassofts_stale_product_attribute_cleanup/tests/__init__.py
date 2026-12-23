@@ -1,0 +1,1 @@
+from . import test_stale_product_attribute_cleanup

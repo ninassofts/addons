@@ -1,0 +1,21 @@
+{
+    "name": "Sale Order Approval by Amount",
+    "version": "16.0.1.0.0",
+    "category": "Sales",
+    "summary": "Require manager approval before confirming sales orders above a threshold",
+    "description": "Block sale order confirmation when the total exceeds a configurable amount until a Sales Manager approves it.",
+    "author": "SinasSofts",
+    "support": "ninassofts@gmail.com",
+    "license": "OPL-1",
+    "price": 39.0,
+    "currency": "EUR",
+    "depends": ["base", "sale_management", "mail"],
+    "data": [
+        "views/res_config_settings_views.xml",
+        "views/sale_order_views.xml",
+    ],
+    "images": ["static/description/banner.png"],
+    "installable": True,
+    "application": False,
+    "auto_install": False,
+}

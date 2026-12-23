@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_stale_uom_category_cleanup_log_list" model="ir.ui.view">
+        <field name="name">ninassofts.stale.uom.category.cleanup.log.list</field>
+        <field name="model">ninassofts.stale.uom.category.cleanup.log</field>
+        <field name="arch" type="xml">
+            <tree create="false" edit="false" delete="false">
+                <field name="create_date"/>
+                <field name="user_id"/>
+                <field name="category_name"/>
+                <field name="category_id_snapshot"/>
+                <field name="action_taken"/>
+                <field name="reference_summary"/>
+                <field name="detail"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_stale_uom_category_cleanup_log_form" model="ir.ui.view">
+        <field name="name">ninassofts.stale.uom.category.cleanup.log.form</field>
+        <field name="model">ninassofts.stale.uom.category.cleanup.log</field>
+        <field name="arch" type="xml">
+            <form create="false" edit="false" delete="false">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="create_date"/>
+                            <field name="user_id"/>
+                            <field name="company_id"/>
+                        </group>
+                        <group>
+                            <field name="category_name"/>
+                            <field name="category_id_snapshot"/>
+                            <field name="action_taken"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="reference_summary"/>
+                        <field name="detail"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_stale_uom_category_cleanup_log" model="ir.actions.act_window">
+        <field name="name">Stale UoM Category Cleanup Logs</field>
+        <field name="res_model">ninassofts.stale.uom.category.cleanup.log</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <record id="view_stale_uom_category_cleanup_wizard_form" model="ir.ui.view">
+        <field name="name">ninassofts.stale.uom.category.cleanup.wizard.form</field>
+        <field name="model">ninassofts.stale.uom.category.cleanup.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Stale UoM Category Cleanup">
+                <group>
+                    <group>
+                        <field name="scanned" readonly="1"/>
+                        <field name="stale_count" readonly="1"/>
+                        <field name="selected_count" readonly="1"/>
+                    </group>
+                    <group>
+                        <field name="export_filename" readonly="1"/>
+                        <field name="export_file" filename="export_filename" readonly="1"/>
+                    </group>
+                </group>
+                <separator string="Dry-Run Preview"/>
+                <field name="line_ids" nolabel="1">
+                    <tree editable="bottom" create="false" delete="false">
+                        <field name="selected" readonly="not is_stale"/>
+                        <field name="is_stale" readonly="1"/>
+                        <field name="category_name" readonly="1"/>
+                        <field name="category_id" readonly="1" optional="hide"/>
+                        <field name="reference_count" readonly="1"/>
+                        <field name="reference_summary" readonly="1"/>
+                        <field name="active_snapshot" readonly="1" optional="hide"/>
+                    </tree>
+                </field>
+                <footer>
+                    <button name="action_scan" type="object" string="Scan / Refresh" class="btn-primary"/>
+                    <button name="action_cleanup_selected" type="object" string="Clean Selected" class="btn-secondary"
+                            confirm="This will archive or delete selected stale UoM categories after a server-side recheck. Continue?"/>
+                    <button name="action_export_csv" type="object" string="Export CSV" class="btn-secondary"/>
+                    <button string="Close" special="cancel" class="btn-link"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_stale_uom_category_cleanup_wizard" model="ir.actions.act_window">
+        <field name="name">Stale UoM Category Cleanup</field>
+        <field name="res_model">ninassofts.stale.uom.category.cleanup.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="view_id" ref="view_stale_uom_category_cleanup_wizard_form"/>
+    </record>
+
+    <menuitem id="menu_stale_uom_category_cleanup_root"
+              name="Stale UoM Cleanup"
+              parent="base.menu_administration"
+              action="action_stale_uom_category_cleanup_wizard"
+              groups="base.group_system"
+              sequence="90"/>
+
+    <menuitem id="menu_stale_uom_category_cleanup_logs"
+              name="Stale UoM Cleanup Logs"
+              parent="base.menu_administration"
+              action="action_stale_uom_category_cleanup_log"
+              groups="base.group_system"
+              sequence="91"/>
+</odoo>

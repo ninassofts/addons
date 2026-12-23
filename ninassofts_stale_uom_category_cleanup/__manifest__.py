@@ -1,0 +1,22 @@
+{
+    "name": "Stale UoM Category Cleanup",
+    "version": "17.0.1.0.0",
+    "category": "Inventory",
+    "summary": "Preview and safely clean unused Units of Measure categories",
+    "author": "SinasSofts",
+    "support": "ninassofts@gmail.com",
+    "license": "OPL-1",
+    "price": 15.0,
+    "currency": "EUR",
+    "depends": ["base", "uom"],
+    "data": [
+        "security/security.xml",
+        "security/ir.model.access.csv",
+        "data/ir_cron.xml",
+        "views/stale_uom_category_cleanup_views.xml",
+    ],
+    "images": ["static/description/banner.png"],
+    "installable": True,
+    "application": False,
+    "auto_install": False,
+}

@@ -1,0 +1,4 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Admin-only module. Access is restricted to base.group_system via ir.model.access.csv. -->
+</odoo>

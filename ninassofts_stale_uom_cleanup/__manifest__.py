@@ -1,0 +1,23 @@
+{
+    "name": "Stale UoM Cleanup",
+    "summary": "Preview and safely clean unused units of measure",
+    "version": "17.0.1.0.0",
+    "category": "Inventory",
+    "author": "SinasSofts",
+    "support": "ninassofts@gmail.com",
+    "license": "OPL-1",
+    "price": 15.0,
+    "currency": "EUR",
+    "depends": ["base", "uom"],
+    "data": [
+        "security/security.xml",
+        "security/ir.model.access.csv",
+        "views/cleanup_log_views.xml",
+        "views/cleanup_wizard_views.xml",
+        "views/menus.xml",
+        "data/ir_cron.xml",
+    ],
+    "images": ["static/description/banner.png"],
+    "installable": True,
+    "application": False,
+}

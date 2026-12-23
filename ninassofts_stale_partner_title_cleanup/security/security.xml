@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Access is restricted to Administration / Settings (base.group_system) via ACLs and menus. -->
+</odoo>

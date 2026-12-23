@@ -1,0 +1,25 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem
+        id="menu_stale_mail_activity_type_cleanup_root"
+        name="Activity Type Cleanup"
+        parent="mail.mail_menu_configuration"
+        sequence="90"
+        groups="base.group_system"/>
+
+    <menuitem
+        id="menu_stale_mail_activity_type_cleanup_wizard"
+        name="Cleanup Wizard"
+        parent="menu_stale_mail_activity_type_cleanup_root"
+        action="action_stale_mail_activity_type_cleanup_wizard"
+        sequence="10"
+        groups="base.group_system"/>
+
+    <menuitem
+        id="menu_stale_mail_activity_type_cleanup_log"
+        name="Cleanup Logs"
+        parent="menu_stale_mail_activity_type_cleanup_root"
+        action="action_stale_mail_activity_type_cleanup_log"
+        sequence="20"
+        groups="base.group_system"/>
+</odoo>

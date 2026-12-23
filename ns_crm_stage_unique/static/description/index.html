@@ -1,0 +1,69 @@
+<section class="oe_container">
+  <div class="oe_row oe_spaced">
+    <h2>Unique CRM Stage Name</h2>
+    <p>
+      Keep your CRM pipeline clean by preventing duplicate stage names within the same sales team.
+      This module blocks accidental duplicates when users create or rename stages.
+    </p>
+  </div>
+</section>
+
+<section class="oe_container">
+  <div class="oe_row oe_spaced">
+    <h3>Problem</h3>
+    <p>
+      In Odoo CRM, it is easy to create stages with the same name (for example, "Qualified" and "qualified").
+      Duplicate stage names make pipelines confusing and increase the risk of reporting and process mistakes.
+    </p>
+  </div>
+</section>
+
+<section class="oe_container">
+  <div class="oe_row oe_spaced">
+    <h3>What this module does</h3>
+    <ul>
+      <li>Blocks duplicate CRM stage names within the same sales team.</li>
+      <li>Compares names using a trimmed, case-insensitive match (e.g. " Won " vs "won").</li>
+      <li>Allows the same stage name in different sales teams.</li>
+      <li>Treats stages with no sales team as the same scope (no duplicate names among no-team stages).</li>
+      <li>Shows a clear, user-friendly error message when a duplicate is detected.</li>
+      <li>Defensively checks archived stages to avoid hidden duplicates.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="oe_container">
+  <div class="oe_row oe_spaced">
+    <h3>How it works</h3>
+    <ol>
+      <li>Install the module on an Odoo 18 database with CRM.</li>
+      <li>Create or rename a CRM stage as usual.</li>
+      <li>If the name already exists in the same sales team, Odoo displays a validation message and blocks the save.</li>
+    </ol>
+    <p>
+      The check is implemented in Python (no SQL unique constraint at installation), so existing databases
+      with historical duplicates can still install the module.
+    </p>
+  </div>
+</section>
+
+<section class="oe_container">
+  <div class="oe_row oe_spaced">
+    <h3>Compatibility</h3>
+    <ul>
+      <li>Odoo 18.0 (Community and Enterprise)</li>
+      <li>Depends on: <code>base</code>, <code>crm</code></li>
+    </ul>
+  </div>
+</section>
+
+<section class="oe_container">
+  <div class="oe_row oe_spaced">
+    <h3>Support</h3>
+    <p>
+      Author: SinasSofts<br/>
+      Email: <a href="mailto:ninassofts@gmail.com">ninassofts@gmail.com</a><br/>
+      License: OPL-1
+    </p>
+  </div>
+</section>

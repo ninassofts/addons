@@ -1,0 +1,16 @@
+{
+    "name": "Unique Contact Tag Name",
+    "version": "17.0.1.0.0",
+    "summary": "Prevent duplicate contact tag names (case-insensitive, trimmed)",
+    "category": "Sales/CRM",
+    "author": "SinasSofts",
+    "support": "ninassofts@gmail.com",
+    "license": "OPL-1",
+    "price": 15.0,
+    "currency": "EUR",
+    "depends": ["base"],
+    "data": [],
+    "images": ["static/description/banner.png"],
+    "installable": True,
+    "application": False,
+}

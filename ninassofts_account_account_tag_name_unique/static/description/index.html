@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Account Tag Name Unique - Ninassofts</title>
+</head>
+<body>
+    <h1>Account Tag Name Unique</h1>
+    <p><strong>Éditeur :</strong> SinasSofts</p>
+    <p><strong>Version :</strong> 18.0.1.0.0</p>
+    <p><strong>Licence :</strong> OPL-1</p>
+    <p><strong>Prix :</strong> 15,00 EUR</p>
+    <p><strong>Support :</strong> <a href="mailto:ninassofts@gmail.com">ninassofts@gmail.com</a></p>
+    <p><strong>Dépendances :</strong> base, account</p>
+
+    <h2>Description</h2>
+    <p>Ce module empêche la création de tags de compte comptable en double.</p>
+    <ul>
+        <li>Le nom du tag est comparé après suppression des espaces en début/fin et de façon insensible à la casse.</li>
+        <li>Les noms vides sont ignorés.</li>
+        <li>Les tags archivés sont pris en compte, afin d'éviter de recréer un doublon depuis un tag archivé.</li>
+        <li>Contrainte Python uniquement : aucune contrainte SQL unique n'est ajoutée à l'installation.</li>
+        <li>Message d'erreur clair et traduit.</li>
+    </ul>
+
+    <h2>Installation</h2>
+    <p>Installez le module depuis la liste des applications (mode développeur requis pour les modules externes) ou placez le répertoire dans votre dossier d'addons puis mettez à jour la liste des modules.</p>
+
+    <h2>Limites (V1)</h2>
+    <p>Aucune fonction de fusion de tags en doublon n'est fournie dans cette version. Les doublons existants avant l'installation doivent être nettoyés manuellement.</p>
+
+    <h2>Compatibilité</h2>
+    <p>Odoo 18.0 Community. Dépend de <code>account</code> et <code>base</code>.</p>
+</body>
+</html>

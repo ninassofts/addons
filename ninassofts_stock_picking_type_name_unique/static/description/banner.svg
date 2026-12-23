@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="200" viewBox="0 0 800 200">
+    <rect width="800" height="200" fill="#f8f9fa"/>
+    <text x="400" y="100" font-family="Arial, sans-serif" font-size="24" fill="#7c4dff" text-anchor="middle" font-weight="bold">Ninassofts - Unique Picking Type Name</text>
+    <text x="400" y="140" font-family="Arial, sans-serif" font-size="16" fill="#666666" text-anchor="middle">Odoo 18.0 - Module Inventory</text>
+</svg>
+<!-- TODO: Remplacer par un fichier PNG reel (800x200 recommande) nommant banner.png -->

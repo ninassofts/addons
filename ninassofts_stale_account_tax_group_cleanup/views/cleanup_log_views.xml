@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_stale_account_tax_group_cleanup_log_list" model="ir.ui.view">
+        <field name="name">ninassofts.stale.account.tax.group.cleanup.log.list</field>
+        <field name="model">ninassofts.stale.account.tax.group.cleanup.log</field>
+        <field name="arch" type="xml">
+            <tree string="Stale Tax Group Cleanup Logs" create="0" edit="0" delete="0">
+                <field name="run_at"/>
+                <field name="user_id"/>
+                <field name="company_id"/>
+                <field name="tax_group_name"/>
+                <field name="tax_group_id" optional="hide"/>
+                <field name="action"/>
+                <field name="dry_run"/>
+                <field name="reason"/>
+                <field name="details" optional="hide"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_stale_account_tax_group_cleanup_log_form" model="ir.ui.view">
+        <field name="name">ninassofts.stale.account.tax.group.cleanup.log.form</field>
+        <field name="model">ninassofts.stale.account.tax.group.cleanup.log</field>
+        <field name="arch" type="xml">
+            <form string="Stale Tax Group Cleanup Log" create="0" edit="0" delete="0">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="run_at"/>
+                            <field name="user_id"/>
+                            <field name="company_id"/>
+                            <field name="dry_run"/>
+                        </group>
+                        <group>
+                            <field name="tax_group_name"/>
+                            <field name="tax_group_id"/>
+                            <field name="action"/>
+                            <field name="reason"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="details" nolabel="1" colspan="2"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_stale_account_tax_group_cleanup_log" model="ir.actions.act_window">
+        <field name="name">Tax Group Cleanup Logs</field>
+        <field name="res_model">ninassofts.stale.account.tax.group.cleanup.log</field>
+        <field name="view_mode">tree,form</field>
+        <field name="view_id" ref="view_stale_account_tax_group_cleanup_log_list"/>
+        <field name="context">{}</field>
+    </record>
+</odoo>

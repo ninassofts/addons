@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_stale_account_tax_group_cleanup_wizard_form" model="ir.ui.view">
+        <field name="name">ninassofts.stale.account.tax.group.cleanup.wizard.form</field>
+        <field name="model">ninassofts.stale.account.tax.group.cleanup.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Stale Account Tax Group Cleanup">
+                <sheet>
+                    <div class="alert alert-warning" role="alert">
+                        This tool previews account tax groups with no linked records. Cleanup is server-side rechecked:
+                        it archives groups when an <code>active</code> field exists, otherwise it deletes only groups that are still unused.
+                        Run a scan first, review candidates, then clean selected lines.
+                    </div>
+                    <group>
+                        <group>
+                            <field name="company_id" options="{'no_create': True}"/>
+                            <field name="include_inactive"/>
+                        </group>
+                        <group>
+                            <field name="candidate_count" readonly="1"/>
+                            <field name="reference_count_total" readonly="1"/>
+                            <field name="export_filename" invisible="1"/>
+                            <field name="export_file" filename="export_filename" readonly="1"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="summary" readonly="1" nolabel="1" colspan="2" placeholder="Run a scan to see the summary."/>
+                    </group>
+                    <notebook>
+                        <page string="Scan Results">
+                            <field name="line_ids" nolabel="1">
+                                <tree editable="bottom" create="0" delete="0">
+                                    <field name="selected"/>
+                                    <field name="tax_group_name"/>
+                                    <field name="tax_group_id" optional="hide"/>
+                                    <field name="company_id" optional="show"/>
+                                    <field name="reference_count"/>
+                                    <field name="status"/>
+                                    <field name="action_note"/>
+                                    <field name="reference_details" optional="hide"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <footer>
+                    <button name="action_scan" type="object" string="Scan (Dry Run)" class="btn-primary"/>
+                    <button name="action_clean_selected" type="object" string="Clean Selected" class="btn-secondary"/>
+                    <button name="action_export_csv" type="object" string="Export CSV" class="btn-secondary"/>
+                    <button string="Close" special="cancel" class="btn-link"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_stale_account_tax_group_cleanup_wizard" model="ir.actions.act_window">
+        <field name="name">Stale Tax Group Cleanup</field>
+        <field name="res_model">ninassofts.stale.account.tax.group.cleanup.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_stale_account_tax_group_cleanup_wizard_form"/>
+        <field name="target">new</field>
+        <field name="context">{}</field>
+    </record>
+</odoo>

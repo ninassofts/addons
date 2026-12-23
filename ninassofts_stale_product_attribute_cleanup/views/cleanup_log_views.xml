@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_stale_product_attribute_cleanup_log_list" model="ir.ui.view">
+        <field name="name">ninassofts.stale.product.attribute.cleanup.log.list</field>
+        <field name="model">ninassofts.stale.product.attribute.cleanup.log</field>
+        <field name="arch" type="xml">
+            <tree string="Stale Product Attribute Cleanup Logs" create="false" edit="false" delete="false">
+                <field name="cleanup_date"/>
+                <field name="attribute_name"/>
+                <field name="attribute_id_original"/>
+                <field name="action_taken"/>
+                <field name="user_id"/>
+                <field name="details" optional="show"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_stale_product_attribute_cleanup_log_form" model="ir.ui.view">
+        <field name="name">ninassofts.stale.product.attribute.cleanup.log.form</field>
+        <field name="model">ninassofts.stale.product.attribute.cleanup.log</field>
+        <field name="arch" type="xml">
+            <form string="Stale Product Attribute Cleanup Log" create="false" edit="false" delete="false">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="cleanup_date"/>
+                            <field name="user_id"/>
+                            <field name="action_taken"/>
+                        </group>
+                        <group>
+                            <field name="attribute_name"/>
+                            <field name="attribute_id_original"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="details"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_stale_product_attribute_cleanup_log" model="ir.actions.act_window">
+        <field name="name">Cleanup Logs</field>
+        <field name="res_model">ninassofts.stale.product.attribute.cleanup.log</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+</odoo>

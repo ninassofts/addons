@@ -1,0 +1,1 @@
+from . import stale_product_attribute_cleanup_wizard

@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_stale_product_attribute_cleanup_wizard_form" model="ir.ui.view">
+        <field name="name">ninassofts.stale.product.attribute.cleanup.wizard.form</field>
+        <field name="model">ninassofts.stale.product.attribute.cleanup.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Stale Product Attribute Cleanup">
+                <group>
+                    <group>
+                        <field name="scanned" readonly="1"/>
+                        <field name="total_candidates" readonly="1"/>
+                        <field name="selected_count" readonly="1"/>
+                    </group>
+                    <group>
+                        <field name="csv_filename" readonly="1"/>
+                        <field name="csv_file" filename="csv_filename" readonly="1"/>
+                    </group>
+                </group>
+                <group>
+                    <field name="summary_message" readonly="1" nolabel="1" colspan="2"/>
+                </group>
+                <separator string="Preview (Unused Product Attributes)"/>
+                <field name="line_ids" nolabel="1">
+                    <tree editable="bottom" create="false" delete="false">
+                        <field name="selected"/>
+                        <field name="attribute_id" readonly="1"/>
+                        <field name="attribute_name" readonly="1"/>
+                        <field name="template_line_count" readonly="1"/>
+                        <field name="other_reference_count" readonly="1"/>
+                        <field name="recommended_action" readonly="1"/>
+                        <field name="reference_details" readonly="1" optional="show"/>
+                    </tree>
+                </field>
+                <footer>
+                    <button name="action_scan" type="object" string="Scan / Refresh Preview" class="btn-primary"/>
+                    <button name="action_select_all" type="object" string="Select All" class="btn-secondary"/>
+                    <button name="action_deselect_all" type="object" string="Deselect All" class="btn-secondary"/>
+                    <button name="action_export_csv" type="object" string="Export CSV" class="btn-secondary"/>
+                    <button name="action_cleanup_selected" type="object" string="Clean Selected" class="btn-danger"
+                            confirm="Archive or delete the selected stale product attributes? Server-side rechecks will be applied before each action."/>
+                    <button string="Close" special="cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_stale_product_attribute_cleanup_wizard" model="ir.actions.act_window">
+        <field name="name">Stale Product Attribute Cleanup</field>
+        <field name="res_model">ninassofts.stale.product.attribute.cleanup.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_stale_product_attribute_cleanup_wizard_form"/>
+        <field name="target">new</field>
+    </record>
+</odoo>

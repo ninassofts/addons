@@ -1,0 +1,70 @@
+<section class="oe_container">
+  <div class="oe_row oe_spaced">
+    <div class="oe_span12">
+      <h2 class="oe_slogan">Unique Activity Type Name</h2>
+      <h3 class="oe_slogan">Prevent duplicate activity types and keep your activity list clean</h3>
+      <p>
+        When several activity types share the same name, users pick the wrong one and activity
+        reporting becomes confusing. This module blocks duplicate activity type names before they
+        are saved.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="oe_container oe_dark">
+  <div class="oe_row oe_spaced">
+    <div class="oe_span12">
+      <h3>Key Features</h3>
+      <ul>
+        <li>Blocks duplicate names on <strong>Activity Types</strong> (<code>mail.activity.type</code>).</li>
+        <li>Comparison is <strong>case-insensitive</strong> and ignores leading/trailing spaces.</li>
+        <li>Checks archived activity types too, so hidden duplicates cannot be recreated.</li>
+        <li>Shows a clear, user-friendly error message when a duplicate is detected.</li>
+        <li>No SQL unique constraint at install: safe on databases that already contain duplicates.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="oe_container">
+  <div class="oe_row oe_spaced">
+    <div class="oe_span12">
+      <h3>How It Works</h3>
+      <ol>
+        <li>Install the module.</li>
+        <li>Go to <em>Settings &gt; Technical &gt; Activity Types</em> (or any screen where activity types are managed).</li>
+        <li>Create or rename an activity type. If another type already uses the same name (ignoring case and spaces), Odoo displays a friendly error.</li>
+      </ol>
+      <p>
+        Existing duplicates are not modified automatically. The constraint prevents new duplicates
+        from being created or introduced by renaming.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="oe_container oe_dark">
+  <div class="oe_row oe_spaced">
+    <div class="oe_span12">
+      <h3>Compatibility</h3>
+      <ul>
+        <li>Odoo 18.0 (Community &amp; Enterprise)</li>
+        <li>Depends on: <code>base</code>, <code>mail</code></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="oe_container">
+  <div class="oe_row oe_spaced">
+    <div class="oe_span12">
+      <h3>Support</h3>
+      <p>
+        Author: <strong>SinasSofts</strong><br/>
+        Email: <a href="mailto:ninassofts@gmail.com">ninassofts@gmail.com</a><br/>
+        License: OPL-1
+      </p>
+    </div>
+  </div>
+</section>

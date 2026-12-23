@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_ninassofts_stale_bank_cleanup_log_list" model="ir.ui.view">
+        <field name="name">ninassofts.stale.bank.cleanup.log.list</field>
+        <field name="model">ninassofts.stale.bank.cleanup.log</field>
+        <field name="arch" type="xml">
+            <tree string="Stale Bank Cleanup Logs" create="0" edit="0" delete="0">
+                <field name="run_at"/>
+                <field name="user_id"/>
+                <field name="bank_name"/>
+                <field name="bank_bic"/>
+                <field name="action_taken"/>
+                <field name="linked_count"/>
+                <field name="reason"/>
+                <field name="details" optional="hide"/>
+                <field name="bank_id" optional="hide"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_ninassofts_stale_bank_cleanup_log_form" model="ir.ui.view">
+        <field name="name">ninassofts.stale.bank.cleanup.log.form</field>
+        <field name="model">ninassofts.stale.bank.cleanup.log</field>
+        <field name="arch" type="xml">
+            <form string="Stale Bank Cleanup Log" create="0" edit="0" delete="0">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="run_at"/>
+                            <field name="user_id"/>
+                            <field name="action_taken"/>
+                        </group>
+                        <group>
+                            <field name="bank_id"/>
+                            <field name="bank_name"/>
+                            <field name="bank_bic"/>
+                            <field name="linked_count"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="reason"/>
+                        <field name="details"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_ninassofts_stale_bank_cleanup_log_search" model="ir.ui.view">
+        <field name="name">ninassofts.stale.bank.cleanup.log.search</field>
+        <field name="model">ninassofts.stale.bank.cleanup.log</field>
+        <field name="arch" type="xml">
+            <search string="Stale Bank Cleanup Logs">
+                <field name="bank_name"/>
+                <field name="bank_bic"/>
+                <field name="action_taken"/>
+                <field name="user_id"/>
+                <filter name="archived" string="Archived" domain="[('action_taken', '=', 'archived')]"/>
+                <filter name="deleted" string="Deleted" domain="[('action_taken', '=', 'deleted')]"/>
+                <filter name="skipped" string="Skipped" domain="[('action_taken', '=', 'skipped')]"/>
+                <filter name="errors" string="Errors" domain="[('action_taken', '=', 'error')]"/>
+                <group expand="0" string="Group By">
+                    <filter name="group_action" string="Action" context="{'group_by': 'action_taken'}"/>
+                    <filter name="group_user" string="Run By" context="{'group_by': 'user_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_ninassofts_stale_bank_cleanup_log" model="ir.actions.act_window">
+        <field name="name">Cleanup Logs</field>
+        <field name="res_model">ninassofts.stale.bank.cleanup.log</field>
+        <field name="view_mode">tree,form</field>
+        <field name="search_view_id" ref="view_ninassofts_stale_bank_cleanup_log_search"/>
+    </record>
+</odoo>

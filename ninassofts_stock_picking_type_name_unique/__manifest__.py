@@ -1,0 +1,16 @@
+{
+    "name": "Unique Picking Type Name",
+    "version": "18.0.1.0.0",
+    "category": "Inventory",
+    "summary": "Noms de types d'opérations de stock uniques",
+    "description": "Contrainte Python garantissant l'unicite (insensible a la casse, apres trim) des noms de stock.picking.type, y compris les enregistrements archives.",
+    "author": "SinasSofts",
+    "license": "OPL-1",
+    "price": 15.0,
+    "currency": "EUR",
+    "depends": ["base", "stock"],
+    "images": ["static/description/banner.png"],
+    "installable": True,
+    "application": False,
+    "auto_install": False,
+}

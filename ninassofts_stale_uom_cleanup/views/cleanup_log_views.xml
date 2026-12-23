@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_stale_uom_cleanup_log_list" model="ir.ui.view">
+        <field name="name">ninassofts.stale.uom.cleanup.log.list</field>
+        <field name="model">ninassofts.stale.uom.cleanup.log</field>
+        <field name="arch" type="xml">
+            <tree create="false" edit="false" delete="false">
+                <field name="create_date"/>
+                <field name="executed_by_id"/>
+                <field name="mode"/>
+                <field name="name_filter"/>
+                <field name="total_found"/>
+                <field name="total_cleaned"/>
+                <field name="total_skipped"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_stale_uom_cleanup_log_form" model="ir.ui.view">
+        <field name="name">ninassofts.stale.uom.cleanup.log.form</field>
+        <field name="model">ninassofts.stale.uom.cleanup.log</field>
+        <field name="arch" type="xml">
+            <form create="false" edit="false" delete="false">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="executed_by_id"/>
+                            <field name="executed_at"/>
+                            <field name="mode"/>
+                        </group>
+                        <group>
+                            <field name="name_filter"/>
+                            <field name="total_found"/>
+                            <field name="total_cleaned"/>
+                            <field name="total_skipped"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="detail" nolabel="1" readonly="1"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_stale_uom_cleanup_log" model="ir.actions.act_window">
+        <field name="name">UoM Cleanup Logs</field>
+        <field name="res_model">ninassofts.stale.uom.cleanup.log</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+</odoo>

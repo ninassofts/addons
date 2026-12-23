@@ -1,0 +1,15 @@
+{
+    "name": "Nom partenaire unique",
+    "version": "16.0.1.0.0",
+    "category": "Contacts",
+    "summary": "Empêche les doublons de noms de partenaires",
+    "description": "Contrainte Python sur res.partner.name : comparaison trim et insensible à la casse, y compris les partenaires archivés. Les noms vides sont ignorés. Aucune contrainte SQL unique à l'installation.",
+    "author": "SinasSofts",
+    "license": "OPL-1",
+    "price": 15.0,
+    "currency": "EUR",
+    "depends": ["base"],
+    "images": ["static/description/banner.png"],
+    "installable": True,
+    "auto_install": False,
+}

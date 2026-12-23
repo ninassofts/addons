@@ -5,7 +5,6 @@
     "summary": "Nom de tag comptable unique",
     "description": "Rend le nom des tags de compte comptable unique : comparaison insensible à la casse, espaces en début/fin ignorés, noms vides ignorés. Les tags archivés sont pris en compte pour éviter de recréer un doublon depuis un tag archivé.\n\nContrainte Python uniquement (aucune contrainte SQL ajoutée à l'installation).\n\nModule backend uniquement : aucune vue XML n'est ajoutée ici (les vues existantes du module `account` restent utilisables).",
     "author": "SinasSofts",
-    "website": "https://www.ninassofts.com",
     "support": "ninassofts@gmail.com",
     "license": "OPL-1",
     "price": 15.0,

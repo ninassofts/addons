@@ -1,0 +1,57 @@
+<section class="oe_container">
+  <div class="oe_row oe_spaced">
+    <div class="oe_span12">
+      <h2>Unique Employee Tag Name</h2>
+      <p class="oe_mt16">
+        Prevent duplicate HR employee tags in Odoo. This module adds a friendly
+        uniqueness check on employee tag names so your HR team can keep categories clean.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="oe_container">
+  <div class="oe_row oe_spaced">
+    <div class="oe_span12">
+      <h3>Key Features</h3>
+      <ul>
+        <li>Blocks duplicate employee tag names.</li>
+        <li>Trimmed and case-insensitive comparison (e.g. "Manager" = " manager ").</li>
+        <li>Ignores empty names defensively.</li>
+        <li>Checks across archived tags (defensive <code>active_test=False</code> search).</li>
+        <li>Clear, user-friendly error message.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="oe_container">
+  <div class="oe_row oe_spaced">
+    <div class="oe_span12">
+      <h3>How It Works</h3>
+      <p>
+        The module extends <code>hr.employee.category</code> and adds a Python constraint
+        on the <code>name</code> field. When a user creates or renames a tag, the module
+        compares the trimmed, case-insensitive name against existing tags.
+      </p>
+      <p>
+        <strong>Design note:</strong> The constraint is implemented in Python only (no SQL
+        unique constraint added at install) to avoid installation issues on databases that
+        already contain duplicates.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="oe_container">
+  <div class="oe_row oe_spaced">
+    <div class="oe_span12">
+      <h3>Compatibility</h3>
+      <ul>
+        <li>Odoo 18.0 (this build)</li>
+        <li>Depends on: <code>base</code>, <code>hr</code></li>
+      </ul>
+      <p>Support: <a href="mailto:ninassofts@gmail.com">ninassofts@gmail.com</a></p>
+    </div>
+  </div>
+</section>

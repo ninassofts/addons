@@ -1,0 +1,18 @@
+{
+    "name": "Unique CRM Lost Reason",
+    "version": "18.0.1.0.0",
+    "category": "Sales/CRM",
+    "summary": "Prevent duplicate CRM lost reasons (case-insensitive)",
+    "description": "Blocks duplicate lost reason names in CRM, ignoring case and surrounding spaces.",
+    "author": "SinasSofts",
+    "support": "ninassofts@gmail.com",
+    "license": "OPL-1",
+    "price": 15.0,
+    "currency": "EUR",
+    "depends": ["base", "crm"],
+    "data": [],
+    "images": ["static/description/banner.png"],
+    "installable": True,
+    "application": False,
+    "auto_install": False,
+}

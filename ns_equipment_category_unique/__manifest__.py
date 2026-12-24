@@ -1,0 +1,18 @@
+{
+    "name": "Unique Equipment Category Name",
+    "version": "19.0.1.0.0",
+    "category": "Maintenance",
+    "summary": "Prevent duplicate equipment category names within the same company",
+    "description": "Blocks creation or renaming of maintenance equipment categories when another category already exists in the same company with the same name (case-insensitive, trimmed).",
+    "author": "SinasSofts",
+    "support": "ninassofts@gmail.com",
+    "license": "OPL-1",
+    "price": 15.0,
+    "currency": "EUR",
+    "depends": ["base", "maintenance"],
+    "data": [],
+    "images": ["static/description/banner.png"],
+    "installable": True,
+    "application": False,
+    "auto_install": False,
+}

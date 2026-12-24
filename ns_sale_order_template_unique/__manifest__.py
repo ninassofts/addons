@@ -1,0 +1,17 @@
+{
+    "name": "Unique Quotation Template Name",
+    "version": "17.0.1.0.0",
+    "category": "Sales",
+    "summary": "Prevent duplicate quotation template names per company",
+    "description": "Blocks creation or update of quotation templates when another template with the same name already exists in the same company (case-insensitive, trimmed).",
+    "author": "SinasSofts",
+    "support": "ninassofts@gmail.com",
+    "license": "OPL-1",
+    "price": 29.0,
+    "currency": "EUR",
+    "depends": ["base", "sale_management"],
+    "data": [],
+    "images": ["static/description/banner.png"],
+    "installable": True,
+    "application": False,
+}

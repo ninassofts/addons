@@ -1,0 +1,41 @@
+<section class="oe_container">
+  <div class="oe_row oe_spaced">
+    <h2>Unique Tax Name</h2>
+    <p>
+      Prevent duplicate tax names in Odoo Accounting. This module blocks creating or renaming
+      a tax when another tax already uses the same name in the same company.
+    </p>
+  </div>
+</section>
+
+<section class="oe_container">
+  <div class="oe_row oe_spaced">
+    <h3>Key Features</h3>
+    <ul>
+      <li>Blocks duplicate tax names within the same company.</li>
+      <li>Comparison is case-insensitive and ignores leading/trailing spaces.</li>
+      <li>Checks archived taxes defensively to avoid hidden duplicates.</li>
+      <li>Allows the same tax name in different companies.</li>
+      <li>No SQL unique constraint at install, safe for databases with existing duplicates.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="oe_container">
+  <div class="oe_row oe_spaced">
+    <h3>How It Works</h3>
+    <ol>
+      <li>Go to Accounting and create or edit a tax.</li>
+      <li>Enter a tax name.</li>
+      <li>If the name already exists in the same company, Odoo displays a clear validation error.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="oe_container">
+  <div class="oe_row oe_spaced">
+    <h3>Compatibility</h3>
+    <p>Designed for Odoo 18.0 (Community and Enterprise). Depends on <code>base</code> and <code>account</code>.</p>
+    <p>Support: <a href="mailto:ninassofts@gmail.com">ninassofts@gmail.com</a></p>
+  </div>
+</section>

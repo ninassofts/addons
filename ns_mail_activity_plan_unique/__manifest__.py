@@ -1,0 +1,17 @@
+{
+    "name": "Unique Activity Plan Name",
+    "summary": "Prevent duplicate activity plan names per company",
+    "version": "17.0.1.0.0",
+    "category": "Productivity",
+    "author": "SinasSofts",
+    "support": "ninassofts@gmail.com",
+    "license": "OPL-1",
+    "price": 29.0,
+    "currency": "EUR",
+    "depends": ["base", "mail"],
+    "data": [],
+    "images": ["static/description/banner.png"],
+    "installable": True,
+    "application": False,
+    "auto_install": False,
+}

@@ -1,0 +1,16 @@
+{
+    "name": "Unique Product Attribute Name",
+    "version": "20.0.1.0.0",
+    "category": "Sales",
+    "summary": "Prevent duplicate product attribute names",
+    "author": "SinasSofts",
+    "support": "ninassofts@gmail.com",
+    "license": "OPL-1",
+    "price": 15.0,
+    "currency": "EUR",
+    "depends": ["base", "product"],
+    "data": [],
+    "images": ["static/description/banner.png"],
+    "installable": True,
+    "application": False,
+}

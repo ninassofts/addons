@@ -1,0 +1,52 @@
+<section class="oe_container">
+  <div class="oe_row oe_spaced">
+    <div class="oe_span12">
+      <h2>Unique Fleet Service Type Name</h2>
+      <p class="oe_mt16">
+        Prevent accidental duplicate <strong>Fleet Service Types</strong> in Odoo.
+        This module blocks creating or renaming a service type when another type
+        with the same name already exists in the same category.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="oe_container oe_dark">
+  <div class="oe_row oe_spaced">
+    <div class="oe_span12">
+      <h3>Key Features</h3>
+      <ul>
+        <li>Blocks duplicate service type names on create and edit.</li>
+        <li>Comparison is case-insensitive and ignores leading/trailing spaces.</li>
+        <li>Scoped by category (Service / Contract), so the same name can exist in different categories when appropriate.</li>
+        <li>Clear error message telling the user which name already exists.</li>
+        <li>No SQL unique constraint at install: safe for databases that already contain duplicates.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="oe_container">
+  <div class="oe_row oe_spaced">
+    <div class="oe_span12">
+      <h3>How It Works</h3>
+      <ol>
+        <li>Install the module (depends on <code>base</code> and <code>fleet</code>).</li>
+        <li>Go to Fleet configuration and create or edit a Service Type.</li>
+        <li>If the name already exists in the same category (for example <em>Oil Change</em> and <em>oil change</em>), Odoo displays a friendly blocking message.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="oe_container oe_dark">
+  <div class="oe_row oe_spaced">
+    <div class="oe_span12">
+      <h3>Compatibility</h3>
+      <p>Designed for Odoo 18.0 (Fleet app).</p>
+      <h3>Support</h3>
+      <p>For support, contact <a href="mailto:ninassofts@gmail.com">ninassofts@gmail.com</a>.</p>
+      <p>Author: SinasSofts</p>
+    </div>
+  </div>
+</section>

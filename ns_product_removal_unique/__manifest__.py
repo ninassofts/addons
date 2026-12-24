@@ -1,0 +1,18 @@
+{
+    "name": "Unique Removal Strategy Name",
+    "version": "17.0.1.0.0",
+    "category": "Inventory",
+    "summary": "Prevent duplicate removal strategy names",
+    "description": "Prevents duplicate product removal strategy names using a case-insensitive trimmed comparison.",
+    "author": "SinasSofts",
+    "support": "ninassofts@gmail.com",
+    "license": "OPL-1",
+    "price": 15.0,
+    "currency": "EUR",
+    "depends": ["base", "stock"],
+    "data": [],
+    "images": ["static/description/banner.png"],
+    "installable": True,
+    "application": False,
+    "auto_install": False,
+}

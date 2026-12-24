@@ -1,0 +1,22 @@
+<section class="oe_container">
+  <div class="oe_row oe_spaced">
+    <h2>Unique Removal Strategy Name</h2>
+    <p>
+      Prevents duplicate <strong>Removal Strategy</strong> names in Odoo Inventory.
+      This module helps logistics teams keep removal strategies clean and unambiguous.
+    </p>
+    <ul>
+      <li>Blocks duplicate names on creation and update.</li>
+      <li>Comparison is trimmed and case-insensitive (for example, <em>FIFO</em> and <em> fifo </em> are treated as duplicates).</li>
+      <li>Empty names are ignored by the constraint.</li>
+      <li>Global scope (Product Removal has no company in Odoo core).</li>
+      <li>No SQL unique constraint at install, to avoid blocking databases that already contain duplicates.</li>
+    </ul>
+    <h3>Configuration</h3>
+    <p>No configuration required. Install the module and the uniqueness check is applied automatically.</p>
+    <h3>Compatibility</h3>
+    <p>Designed for Odoo 18.0 (Inventory / Stock).</p>
+    <h3>Support</h3>
+    <p>Author: SinasSofts — Support: <a href="mailto:ninassofts@gmail.com">ninassofts@gmail.com</a></p>
+  </div>
+</section>

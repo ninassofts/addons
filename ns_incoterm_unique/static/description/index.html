@@ -1,0 +1,66 @@
+<section class="oe_container">
+  <div class="oe_row oe_spaced">
+    <div class="oe_span12">
+      <h2 class="oe_slogan">Unique Incoterm Name</h2>
+      <h3 class="oe_slogan">Prevent duplicate incoterm names in Odoo</h3>
+      <p>
+        This module prevents the creation of duplicate Incoterms by enforcing a
+        unique name rule. It helps logistics and accounting teams keep a clean,
+        unambiguous incoterm list.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="oe_container">
+  <div class="oe_row oe_spaced">
+    <div class="oe_span12">
+      <h3>Key Features</h3>
+      <ul>
+        <li>Blocks duplicate incoterm names on create and update.</li>
+        <li>Case-insensitive comparison (e.g. "EXW" and "exw" are treated as duplicates).</li>
+        <li>Trimmed comparison (leading/trailing spaces are ignored).</li>
+        <li>Checks across archived incoterms to avoid hidden duplicates.</li>
+        <li>Clear, user-friendly error message when a duplicate is detected.</li>
+        <li>No SQL unique constraint at install: safe on databases with existing duplicates.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="oe_container">
+  <div class="oe_row oe_spaced">
+    <div class="oe_span12">
+      <h3>Configuration</h3>
+      <p>
+        No configuration is required. Install the module and the uniqueness rule
+        is automatically applied to Incoterms (<em>Accounting &gt; Configuration &gt; Incoterms</em>).
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="oe_container">
+  <div class="oe_row oe_spaced">
+    <div class="oe_span12">
+      <h3>Compatibility</h3>
+      <ul>
+        <li>Odoo 18.0 (Community &amp; Enterprise)</li>
+        <li>Depends on: <code>base</code>, <code>account</code></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="oe_container">
+  <div class="oe_row oe_spaced">
+    <div class="oe_span12">
+      <h3>Support</h3>
+      <p>
+        Author: SinasSofts<br/>
+        Email: <a href="mailto:ninassofts@gmail.com">ninassofts@gmail.com</a><br/>
+        License: OPL-1
+      </p>
+    </div>
+  </div>
+</section>

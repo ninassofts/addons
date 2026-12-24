@@ -1,0 +1,46 @@
+<section class="oe_container">
+  <div class="oe_row oe_spaced">
+    <h2>Unique Work Center Tag Name</h2>
+    <p>
+      Prevent duplicate <strong>Work Center Tags</strong> in Odoo Manufacturing.
+      This module adds a friendly validation that blocks duplicate tag names
+      using a <strong>trimmed, case-insensitive</strong> comparison.
+    </p>
+  </div>
+
+  <div class="oe_row oe_spaced">
+    <h3>Key Features</h3>
+    <ul>
+      <li>Blocks duplicate work center tag names (case-insensitive).</li>
+      <li>Ignores leading and trailing spaces when comparing names.</li>
+      <li>Clear, user-friendly error message when a duplicate is detected.</li>
+      <li>Python-only validation: no SQL unique constraint added at install.</li>
+      <li>Safe for databases that may already contain legacy duplicates.</li>
+      <li>Defensive check across archived records (<code>active_test=False</code>).</li>
+    </ul>
+  </div>
+
+  <div class="oe_row oe_spaced">
+    <h3>How It Works</h3>
+    <p>
+      When a user creates or renames a work center tag, the module compares the
+      normalized name (trimmed + case-insensitive) against existing tags.
+      If a match is found, a validation error is displayed with the conflicting name.
+    </p>
+  </div>
+
+  <div class="oe_row oe_spaced">
+    <h3>Compatibility</h3>
+    <ul>
+      <li>Odoo 18.0</li>
+      <li>Depends on: <code>base</code>, <code>mrp</code></li>
+    </ul>
+  </div>
+
+  <div class="oe_row oe_spaced">
+    <h3>Support</h3>
+    <p>Email: <a href="mailto:ninassofts@gmail.com">ninassofts@gmail.com</a></p>
+    <p>Author: SinasSofts</p>
+    <p>License: OPL-1</p>
+  </div>
+</section>

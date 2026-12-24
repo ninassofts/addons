@@ -1,0 +1,18 @@
+{
+    "name": "Unique UTM Stage Name",
+    "version": "18.0.1.0.0",
+    "category": "Marketing",
+    "summary": "Prevent duplicate UTM stage names",
+    "description": "Prevents creating or renaming UTM stages with duplicate names (case-insensitive, trimmed).",
+    "author": "SinasSofts",
+    "support": "ninassofts@gmail.com",
+    "license": "OPL-1",
+    "price": 15.0,
+    "currency": "EUR",
+    "depends": ["base", "utm"],
+    "data": [],
+    "images": ["static/description/banner.png"],
+    "installable": True,
+    "application": False,
+    "auto_install": False,
+}

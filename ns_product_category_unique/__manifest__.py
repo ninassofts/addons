@@ -1,0 +1,17 @@
+{
+    "name": "Unique Product Category Name",
+    "version": "16.0.1.0.0",
+    "category": "Inventory",
+    "summary": "Prevent duplicate product category names under the same parent",
+    "description": "Blocks creation or rename of product categories when another category with the same name already exists under the same parent (case-insensitive, trimmed).",
+    "author": "SinasSofts",
+    "support": "ninassofts@gmail.com",
+    "license": "OPL-1",
+    "price": 15.0,
+    "currency": "EUR",
+    "depends": ["base", "product"],
+    "data": [],
+    "images": ["static/description/banner.png"],
+    "installable": True,
+    "application": False,
+}

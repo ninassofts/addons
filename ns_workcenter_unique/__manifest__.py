@@ -1,0 +1,16 @@
+{
+    "name": "Unique Work Center Name",
+    "version": "20.0.1.0.0",
+    "category": "Manufacturing",
+    "summary": "Prevent duplicate work center names",
+    "author": "SinasSofts",
+    "support": "ninassofts@gmail.com",
+    "license": "OPL-1",
+    "price": 15.0,
+    "currency": "EUR",
+    "depends": ["base", "mrp"],
+    "data": [],
+    "images": ["static/description/banner.png"],
+    "installable": True,
+    "application": False,
+}

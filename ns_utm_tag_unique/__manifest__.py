@@ -1,0 +1,18 @@
+{
+    "name": "Unique UTM Tag Name",
+    "version": "16.0.1.0.0",
+    "category": "Marketing",
+    "summary": "Prevent duplicate UTM tag names (case-insensitive, trimmed)",
+    "description": "Blocks creation of duplicate UTM tags by enforcing a trimmed, case-insensitive uniqueness check on tag names.",
+    "author": "SinasSofts",
+    "support": "ninassofts@gmail.com",
+    "license": "OPL-1",
+    "price": 15.0,
+    "currency": "EUR",
+    "depends": ["base", "utm"],
+    "data": [],
+    "images": ["static/description/banner.png"],
+    "installable": True,
+    "application": False,
+    "auto_install": False,
+}

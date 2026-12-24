@@ -1,0 +1,47 @@
+<section class="oe_container">
+  <div class="oe_row oe_spaced">
+    <div class="oe_span12">
+      <h2 class="oe_slogan">Unique Activity Plan Name</h2>
+      <h3 class="oe_slogan">Prevent duplicate activity plan names per company</h3>
+      <p>
+        This module prevents creating or renaming an Activity Plan with a name that already
+        exists in the same company. The check is case-insensitive and ignores leading/trailing
+        spaces, so names like "Onboarding", "onboarding" and "  Onboarding  " are treated as
+        the same.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="oe_container oe_dark">
+  <div class="oe_row oe_spaced">
+    <div class="oe_span12">
+      <h2>Key Features</h2>
+      <ul>
+        <li>Blocks duplicate Activity Plan names within the same company.</li>
+        <li>Case-insensitive comparison with trimmed spaces.</li>
+        <li>Scoped by company: the same name can exist in different companies.</li>
+        <li>Defensively checks archived plans to avoid hidden duplicates.</li>
+        <li>Clear validation message when a duplicate is detected.</li>
+        <li>No SQL unique constraint at install, so existing databases are not blocked by legacy duplicates.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="oe_container">
+  <div class="oe_row oe_spaced">
+    <div class="oe_span12">
+      <h2>Configuration</h2>
+      <p>
+        No configuration is required. Install the module and the uniqueness rule is applied
+        automatically when Activity Plans are created or renamed.
+      </p>
+      <h2>Compatibility</h2>
+      <p>Odoo 18.0 (Community and Enterprise). Depends on <code>base</code> and <code>mail</code>.</p>
+      <h2>Support</h2>
+      <p>For support, contact <a href="mailto:ninassofts@gmail.com">ninassofts@gmail.com</a>.</p>
+      <p>License: OPL-1.</p>
+    </div>
+  </div>
+</section>

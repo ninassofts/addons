@@ -1,0 +1,17 @@
+{
+    "name": "Unique Fleet Service Type Name",
+    "summary": "Prevent duplicate fleet service type names (case-insensitive, trimmed)",
+    "version": "18.0.1.0.0",
+    "category": "Fleet",
+    "author": "SinasSofts",
+    "support": "ninassofts@gmail.com",
+    "license": "OPL-1",
+    "price": 15.0,
+    "currency": "EUR",
+    "depends": ["base", "fleet"],
+    "data": [],
+    "images": ["static/description/banner.png"],
+    "installable": True,
+    "application": False,
+    "auto_install": False,
+}

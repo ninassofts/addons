@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Unique Product Attribute Name</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; padding: 24px; color: #1f2937; background: #f8fafc; }
+    .container { max-width: 960px; margin: 0 auto; background: #ffffff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 32px; }
+    h1 { margin-top: 0; color: #0f766e; }
+    h2 { color: #111827; margin-top: 28px; }
+    ul { line-height: 1.7; }
+    .note { background: #ecfeff; border-left: 4px solid #0f766e; padding: 12px 16px; border-radius: 4px; }
+    code { background: #f3f4f6; padding: 2px 6px; border-radius: 4px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Unique Product Attribute Name</h1>
+    <p>Keep your Odoo product attributes clean and consistent by preventing duplicate attribute names.</p>
+
+    <div class="note">
+      <strong>Problem:</strong> Duplicate product attributes (for example <code>Color</code>, <code>color</code>, <code> Color </code>) create confusion in product catalogs and variant configuration.
+    </div>
+
+    <h2>Features</h2>
+    <ul>
+      <li>Blocks duplicate product attribute names on create and update.</li>
+      <li>Comparison is case-insensitive and ignores leading/trailing spaces.</li>
+      <li>Defensively checks across archived attributes (<code>active_test=False</code>).</li>
+      <li>Shows a clear, user-friendly error message.</li>
+      <li>No SQL unique constraint added at install (safe on databases with existing duplicates).</li>
+    </ul>
+
+    <h2>How it works</h2>
+    <p>The module extends <code>product.attribute</code> with a Python constraint on the <code>name</code> field. When a user tries to create or rename an attribute to a name that already exists, Odoo displays a clear error.</p>
+
+    <h2>Compatibility</h2>
+    <ul>
+      <li>Odoo 18.0</li>
+      <li>Depends on: <code>base</code>, <code>product</code></li>
+    </ul>
+
+    <h2>Support</h2>
+    <p>SinasSofts &mdash; <a href="mailto:ninassofts@gmail.com">ninassofts@gmail.com</a></p>
+  </div>
+</body>
+</html>

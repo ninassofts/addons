@@ -1,0 +1,18 @@
+{
+    "name": "Unique Skill Type Name",
+    "version": "16.0.1.0.0",
+    "category": "Human Resources",
+    "summary": "Prevent duplicate skill type names",
+    "description": "Blocks creation or renaming of skill types when another skill type already exists with the same name (case-insensitive, trimmed).",
+    "author": "SinasSofts",
+    "support": "ninassofts@gmail.com",
+    "license": "OPL-1",
+    "price": 29.0,
+    "currency": "EUR",
+    "depends": ["base", "hr_skills"],
+    "data": [],
+    "images": ["static/description/banner.png"],
+    "installable": True,
+    "application": False,
+    "auto_install": False,
+}

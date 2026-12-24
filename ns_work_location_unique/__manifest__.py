@@ -1,0 +1,17 @@
+{
+    "name": "Unique Work Location Name",
+    "version": "16.0.1.0.0",
+    "category": "Human Resources",
+    "summary": "Prevent duplicate work location names per company",
+    "description": "Blocks creation or update of work locations when another location with the same name already exists in the same company (case-insensitive, trimmed).",
+    "author": "SinasSofts",
+    "support": "ninassofts@gmail.com",
+    "license": "OPL-1",
+    "price": 15.0,
+    "currency": "EUR",
+    "depends": ["base", "hr"],
+    "data": [],
+    "images": ["static/description/banner.png"],
+    "installable": True,
+    "application": False,
+}

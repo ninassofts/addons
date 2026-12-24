@@ -1,0 +1,52 @@
+<section class="oe_container">
+  <div class="oe_row oe_spaced">
+    <h2>Unique Fleet Vehicle Model Name</h2>
+    <p>
+      Prevent duplicate fleet vehicle model names within the same manufacturer/brand in Odoo Fleet.
+      This module helps fleet managers keep a clean and reliable vehicle model catalog.
+    </p>
+  </div>
+</section>
+
+<section class="oe_container">
+  <div class="oe_row oe_spaced">
+    <h3>Key Features</h3>
+    <ul>
+      <li>Blocks duplicate vehicle model names under the same brand.</li>
+      <li>Comparison is case-insensitive and ignores leading/trailing spaces.</li>
+      <li>Allows the same model name under different brands.</li>
+      <li>Checks archived records defensively to avoid hidden duplicates.</li>
+      <li>Uses a Python constraint only (no SQL unique constraint at install), so existing databases remain installable.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="oe_container">
+  <div class="oe_row oe_spaced">
+    <h3>How It Works</h3>
+    <p>
+      When a user creates or renames a fleet vehicle model, the module compares the trimmed,
+      case-insensitive name against other models of the same brand. If a match is found,
+      Odoo displays a friendly validation message and blocks the duplicate.
+    </p>
+  </div>
+</section>
+
+<section class="oe_container">
+  <div class="oe_row oe_spaced">
+    <h3>Compatibility</h3>
+    <ul>
+      <li>Odoo 18.0</li>
+      <li>Depends on: <code>base</code>, <code>fleet</code></li>
+    </ul>
+  </div>
+</section>
+
+<section class="oe_container">
+  <div class="oe_row oe_spaced">
+    <h3>Support</h3>
+    <p>Author: SinasSofts</p>
+    <p>Support: <a href="mailto:ninassofts@gmail.com">ninassofts@gmail.com</a></p>
+    <p>License: OPL-1</p>
+  </div>
+</section>

@@ -1,0 +1,17 @@
+{
+    "name": "Unique Delivery Method Name",
+    "version": "20.0.1.0.0",
+    "category": "Inventory/Delivery",
+    "summary": "Prevent duplicate delivery method names per company",
+    "author": "SinasSofts",
+    "support": "ninassofts@gmail.com",
+    "license": "OPL-1",
+    "price": 15.0,
+    "currency": "EUR",
+    "depends": ["base", "delivery"],
+    "data": [],
+    "images": ["static/description/banner.png"],
+    "installable": True,
+    "application": False,
+    "auto_install": False,
+}

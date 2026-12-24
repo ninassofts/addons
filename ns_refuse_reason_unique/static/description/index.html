@@ -1,0 +1,59 @@
+<section class="oe_container">
+    <div class="oe_row oe_spaced">
+        <div class="oe_span12">
+            <h2 class="oe_slogan">Unique Applicant Refuse Reason Name</h2>
+            <h3 class="oe_slogan">Keep your recruitment refuse reasons clean and consistent</h3>
+            <p>
+                This module prevents duplicate refuse reasons in Odoo Recruitment.
+                It helps HR teams keep a clean list of reasons and avoid confusion when
+                refusing applicants.
+            </p>
+        </div>
+    </div>
+</section>
+
+<section class="oe_container oe_dark">
+    <div class="oe_row oe_spaced">
+        <div class="oe_span12">
+            <h2>Key Features</h2>
+            <ul>
+                <li>Blocks duplicate refuse reason names.</li>
+                <li>Comparison is case-insensitive and ignores leading/trailing spaces.</li>
+                <li>Checks archived refuse reasons defensively to prevent hidden duplicates.</li>
+                <li>Displays a clear validation message to the user.</li>
+                <li>No SQL unique constraint at install, so existing databases are not blocked by old duplicates.</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<section class="oe_container">
+    <div class="oe_row oe_spaced">
+        <div class="oe_span12">
+            <h2>How It Works</h2>
+            <p>
+                The module extends <code>hr.applicant.refuse.reason</code> and adds a Python
+                constraint on the reason name. When a user creates or renames a refuse reason,
+                the module checks for an existing reason with the same normalized name.
+            </p>
+            <p>
+                Empty names are ignored by this control (the standard required field rule still applies).
+            </p>
+        </div>
+    </div>
+</section>
+
+<section class="oe_container oe_dark">
+    <div class="oe_row oe_spaced">
+        <div class="oe_span12">
+            <h2>Compatibility</h2>
+            <ul>
+                <li>Odoo 18.0</li>
+                <li>Depends on: <code>base</code>, <code>hr_recruitment</code></li>
+            </ul>
+            <p>
+                Support: <a href="mailto:ninassofts@gmail.com">ninassofts@gmail.com</a>
+            </p>
+        </div>
+    </div>
+</section>

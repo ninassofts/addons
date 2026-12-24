@@ -1,0 +1,16 @@
+{
+    "name": "Unique Payment Terms Name",
+    "version": "19.0.1.0.0",
+    "category": "Accounting",
+    "summary": "Prevent duplicate payment term names per company",
+    "author": "SinasSofts",
+    "support": "ninassofts@gmail.com",
+    "license": "OPL-1",
+    "price": 29.0,
+    "currency": "EUR",
+    "depends": ["base", "account"],
+    "data": [],
+    "images": ["static/description/banner.png"],
+    "installable": True,
+    "application": False,
+}

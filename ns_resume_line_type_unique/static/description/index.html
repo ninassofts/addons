@@ -1,0 +1,50 @@
+<section class="oe_container">
+  <div class="oe_row oe_spaced">
+    <div class="oe_span12">
+      <h2>Unique Resume Line Type Name</h2>
+      <p class="oe_mt32">
+        Prevent duplicate resume line type names in <strong>HR Skills / Resume</strong>.
+        This module adds a clear validation when users create or rename a resume line type
+        with a name that already exists.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="oe_container">
+  <div class="oe_row oe_spaced">
+    <div class="oe_span12">
+      <h3>Key Features</h3>
+      <ul>
+        <li>Blocks duplicate resume line type names.</li>
+        <li>Case-insensitive comparison (for example, <em>Education</em> and <em>education</em>).</li>
+        <li>Trimmed comparison (ignores leading/trailing spaces).</li>
+        <li>Ignores empty names.</li>
+        <li>Defensive duplicate check across archived records (<code>active_test=False</code>).</li>
+        <li>Friendly validation message.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="oe_container">
+  <div class="oe_row oe_spaced">
+    <div class="oe_span12">
+      <h3>Configuration</h3>
+      <p>No configuration required. Install the module and the uniqueness rule is applied automatically.</p>
+    </div>
+  </div>
+</section>
+
+<section class="oe_container">
+  <div class="oe_row oe_spaced">
+    <div class="oe_span12">
+      <h3>Compatibility</h3>
+      <ul>
+        <li>Odoo 18.0</li>
+        <li>Depends on: <code>base</code>, <code>hr_skills</code></li>
+      </ul>
+      <p>Support: <a href="mailto:ninassofts@gmail.com">ninassofts@gmail.com</a></p>
+    </div>
+  </div>
+</section>

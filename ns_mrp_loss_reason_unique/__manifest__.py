@@ -1,0 +1,18 @@
+{
+    "name": "Unique Workcenter Blocking Reason Name",
+    "version": "20.0.1.0.0",
+    "category": "Manufacturing",
+    "summary": "Prevent duplicate workcenter blocking reason names",
+    "description": "Blocks creation or renaming of workcenter blocking reasons when another reason already exists with the same name (case-insensitive, trimmed).",
+    "author": "SinasSofts",
+    "support": "ninassofts@gmail.com",
+    "license": "OPL-1",
+    "price": 15.0,
+    "currency": "EUR",
+    "depends": ["base", "mrp"],
+    "data": [],
+    "images": ["static/description/banner.png"],
+    "installable": True,
+    "application": False,
+    "auto_install": False,
+}

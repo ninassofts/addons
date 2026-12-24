@@ -1,0 +1,20 @@
+<section class="oe_container">
+  <div class="oe_row oe_spaced">
+    <h2>Unique Tax Group Name</h2>
+    <p>
+      Prevent accidental duplicate tax groups in Odoo Accounting by enforcing a
+      unique tax group name per company.
+    </p>
+    <ul>
+      <li>Blocks duplicates on creation and update.</li>
+      <li>Comparison is case-insensitive and ignores leading/trailing spaces.</li>
+      <li>Scoped by company for multi-company environments.</li>
+      <li>Python constraint only (no SQL unique constraint at install), so existing databases are not blocked by historical duplicates.</li>
+      <li>Clear, user-friendly error message when a duplicate is detected.</li>
+    </ul>
+    <h3>Configuration</h3>
+    <p>No configuration required. Install the module and the rule applies to tax groups.</p>
+    <h3>Compatibility</h3>
+    <p>Designed for Odoo 18.0 (Community/Enterprise) with the standard <code>account</code> module.</p>
+  </div>
+</section>

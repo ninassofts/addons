@@ -1,0 +1,61 @@
+<section class="oe_container">
+  <div class="oe_row oe_spaced">
+    <h1>Unique CRM Lost Reason</h1>
+    <p class="oe_mt16">
+      Keep your CRM lost-reason list clean and reliable by preventing duplicate reason names.
+    </p>
+  </div>
+</section>
+
+<section class="oe_container">
+  <div class="oe_row oe_spaced">
+    <h2>Problem</h2>
+    <p>
+      When sales teams create lost reasons freely, duplicates appear quickly
+      (for example, "Too expensive" and "too expensive "). This pollutes reports and makes
+      lost-reason analysis harder to trust.
+    </p>
+  </div>
+</section>
+
+<section class="oe_container">
+  <div class="oe_row oe_spaced">
+    <h2>What this module does</h2>
+    <ul>
+      <li>Blocks duplicate lost reason names on creation and update.</li>
+      <li>Comparison is case-insensitive and ignores leading/trailing spaces.</li>
+      <li>Checks against archived lost reasons too, to avoid hidden duplicates.</li>
+      <li>Shows a clear, user-friendly error message.</li>
+      <li>Does not add an SQL unique constraint at install, so existing databases are not blocked by legacy duplicates.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="oe_container">
+  <div class="oe_row oe_spaced">
+    <h2>Configuration</h2>
+    <p>
+      No configuration is required. Install the module and the uniqueness check is applied automatically
+      to CRM lost reasons.
+    </p>
+  </div>
+</section>
+
+<section class="oe_container">
+  <div class="oe_row oe_spaced">
+    <h2>Compatibility</h2>
+    <ul>
+      <li>Odoo 18.0 (Community and Enterprise)</li>
+      <li>Depends on: <code>base</code>, <code>crm</code></li>
+    </ul>
+  </div>
+</section>
+
+<section class="oe_container">
+  <div class="oe_row oe_spaced">
+    <h2>Support</h2>
+    <p>
+      For support, contact <a href="mailto:ninassofts@gmail.com">ninassofts@gmail.com</a>.
+    </p>
+  </div>
+</section>

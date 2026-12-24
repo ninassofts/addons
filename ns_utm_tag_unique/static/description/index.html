@@ -1,0 +1,57 @@
+<section class="oe_container">
+  <div class="oe_row oe_spaced">
+    <div class="oe_span12">
+      <h2>Unique UTM Tag Name</h2>
+      <p class="oe_mt16">
+        Keep your marketing UTM tags clean by preventing accidental duplicates.
+        This module blocks duplicate <strong>UTM tag names</strong> with a friendly error message.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="oe_container oe_dark">
+  <div class="oe_row oe_spaced">
+    <div class="oe_span12">
+      <h3>Key features</h3>
+      <ul>
+        <li>Blocks duplicate UTM tag names on create and edit.</li>
+        <li>Comparison is <strong>case-insensitive</strong> and ignores surrounding spaces (trim).</li>
+        <li>Clear, user-friendly error message when a duplicate is detected.</li>
+        <li>Empty names are ignored by the constraint.</li>
+        <li>Defensive check across archived records (<code>active_test=False</code>).</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="oe_container">
+  <div class="oe_row oe_spaced">
+    <div class="oe_span12">
+      <h3>Why this module</h3>
+      <p>
+        Duplicate UTM tags (for example <em>Newsletter</em>, <em>newsletter</em>, or <em>" Newsletter "</em>)
+        pollute marketing reports and make campaign analysis unreliable. This module enforces a simple,
+        predictable uniqueness rule so your team can trust tag-based reporting.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="oe_container oe_dark">
+  <div class="oe_row oe_spaced">
+    <div class="oe_span12">
+      <h3>Technical notes</h3>
+      <ul>
+        <li>Depends on: <code>base</code>, <code>utm</code>.</li>
+        <li>Implements a Python constraint on <code>utm.tag.name</code> (no SQL unique constraint added at install).</li>
+        <li>Designed for Odoo 18.0.</li>
+      </ul>
+      <p>
+        <strong>Support:</strong> <a href="mailto:ninassofts@gmail.com">ninassofts@gmail.com</a><br/>
+        <strong>Author:</strong> SinasSofts<br/>
+        <strong>License:</strong> OPL-1
+      </p>
+    </div>
+  </div>
+</section>

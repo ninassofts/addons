@@ -1,0 +1,15 @@
+{
+    "name": "POS Category Unique Name",
+    "version": "18.0.1.0.0",
+    "category": "Point of Sale",
+    "summary": "Prevent duplicate POS category names under the same parent",
+    "author": "SinasSofts",
+    "support": "ninassofts@gmail.com",
+    "license": "OPL-1",
+    "price": 15.0,
+    "currency": "EUR",
+    "depends": ["base", "point_of_sale"],
+    "images": ["static/description/banner.png"],
+    "installable": True,
+    "application": False,
+}

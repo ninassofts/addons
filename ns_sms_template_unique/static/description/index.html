@@ -1,0 +1,56 @@
+<section class="oe_container">
+  <div class="oe_row oe_spaced">
+    <div class="oe_span12">
+      <h2>Unique SMS Template Name</h2>
+      <p class="oe_mt16">
+        Prevent accidental duplicate SMS templates by enforcing a unique template name rule.
+        This helps marketing and service teams keep their SMS template list clean and unambiguous.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="oe_container oe_dark">
+  <div class="oe_row oe_spaced">
+    <div class="oe_span12">
+      <h3>Key Features</h3>
+      <ul>
+        <li>Blocks duplicate SMS template names with a clear validation message.</li>
+        <li>Comparison is case-insensitive and ignores leading/trailing spaces.</li>
+        <li>Empty template names are ignored (no false blocking).</li>
+        <li>Defensive check across archived records (<code>active_test=False</code> context).</li>
+        <li>No SQL unique constraint at install, so existing databases with historical duplicates are not blocked during installation.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="oe_container">
+  <div class="oe_row oe_spaced">
+    <div class="oe_span12">
+      <h3>How It Works</h3>
+      <ol>
+        <li>Install the module alongside the standard <code>sms</code> app.</li>
+        <li>Create or rename an SMS template.</li>
+        <li>If another template already uses the same name (same name after trim/case normalization), Odoo displays a friendly error.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="oe_container">
+  <div class="oe_row oe_spaced">
+    <div class="oe_span12">
+      <h3>Compatibility &amp; Notes</h3>
+      <ul>
+        <li>Designed for Odoo 18.0.</li>
+        <li>Depends on <code>base</code> and <code>sms</code>.</li>
+        <li>Global rule (SMS templates have no company field in standard Odoo).</li>
+        <li>Does not merge existing duplicates; it prevents new duplicates from being created.</li>
+      </ul>
+      <p>
+        <strong>Support:</strong> <a href="mailto:ninassofts@gmail.com">ninassofts@gmail.com</a>
+      </p>
+    </div>
+  </div>
+</section>

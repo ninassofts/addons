@@ -1,0 +1,15 @@
+{
+    "name": "Unique Package Type Name",
+    "version": "20.0.1.0.0",
+    "category": "Inventory/Delivery",
+    "summary": "Prevent duplicate package type names per company",
+    "author": "SinasSofts",
+    "support": "ninassofts@gmail.com",
+    "license": "OPL-1",
+    "price": 29.0,
+    "currency": "EUR",
+    "depends": ["base", "stock"],
+    "images": ["static/description/banner.png"],
+    "installable": True,
+    "application": False,
+}

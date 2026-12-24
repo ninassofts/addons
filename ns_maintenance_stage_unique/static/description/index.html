@@ -1,0 +1,35 @@
+<section>
+  <h1>Unique Maintenance Stage Name</h1>
+  <p>
+    Prevent duplicate maintenance stage names in Odoo Maintenance.
+    This module blocks accidental duplicates when teams create or rename stages.
+  </p>
+</section>
+
+<section>
+  <h2>Key Features</h2>
+  <ul>
+    <li>Blocks duplicate stage names on create and rename</li>
+    <li>Case-insensitive comparison (e.g. <em>New</em> and <em>new</em>)</li>
+    <li>Trims surrounding spaces before comparison</li>
+    <li>Ignores empty names</li>
+    <li>Clear, user-friendly error message</li>
+    <li>Defensive check across archived records (<code>active_test=False</code>)</li>
+    <li>No SQL unique constraint at install (safe for databases with existing duplicates)</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Configuration</h2>
+  <p>No configuration required. Install the module and the constraint is active immediately.</p>
+</section>
+
+<section>
+  <h2>Compatibility</h2>
+  <p>Designed for Odoo 18.0 (Maintenance app).</p>
+</section>
+
+<section>
+  <h2>Support</h2>
+  <p>Author: SinasSofts<br/>Email: <a href="mailto:ninassofts@gmail.com">ninassofts@gmail.com</a></p>
+</section>

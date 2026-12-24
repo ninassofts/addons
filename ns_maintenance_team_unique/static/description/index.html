@@ -1,0 +1,37 @@
+<section class="oe_container">
+  <div class="oe_row oe_spaced">
+    <h2>Unique Maintenance Team Name</h2>
+    <p>
+      Prevent duplicate maintenance team names in Odoo Maintenance.
+      This module blocks accidental duplicates when teams are created or renamed.
+    </p>
+  </div>
+</section>
+
+<section class="oe_container">
+  <div class="oe_row oe_spaced">
+    <h3>Key Features</h3>
+    <ul>
+      <li>Blocks duplicate maintenance team names with a clear validation message.</li>
+      <li>Comparison is case-insensitive and ignores leading/trailing spaces.</li>
+      <li>Empty names are ignored by the uniqueness check.</li>
+      <li>Company-aware: the same name is allowed in different companies, but blocked within the same company or when both teams have no company.</li>
+      <li>Checks archived teams defensively to avoid reintroducing duplicates.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="oe_container">
+  <div class="oe_row oe_spaced">
+    <h3>Configuration</h3>
+    <p>No configuration required. Install the module and the constraint applies automatically to Maintenance Teams.</p>
+  </div>
+</section>
+
+<section class="oe_container">
+  <div class="oe_row oe_spaced">
+    <h3>Compatibility</h3>
+    <p>Designed for Odoo 18.0 (Maintenance app).</p>
+    <p>License: OPL-1. Support: ninassofts@gmail.com</p>
+  </div>
+</section>

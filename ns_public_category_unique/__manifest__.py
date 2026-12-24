@@ -1,0 +1,17 @@
+{
+    "name": "Unique eCommerce Category Name",
+    "version": "20.0.1.0.0",
+    "category": "Website",
+    "summary": "Prevent duplicate eCommerce public category names under the same parent",
+    "author": "SinasSofts",
+    "support": "ninassofts@gmail.com",
+    "license": "OPL-1",
+    "price": 15.0,
+    "currency": "EUR",
+    "depends": ["base", "website_sale"],
+    "data": [],
+    "images": ["static/description/banner.png"],
+    "installable": True,
+    "application": False,
+    "auto_install": False,
+}

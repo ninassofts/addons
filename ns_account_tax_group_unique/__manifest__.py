@@ -1,0 +1,17 @@
+{
+    "name": "Unique Tax Group Name",
+    "version": "17.0.1.0.0",
+    "category": "Accounting",
+    "summary": "Prevent duplicate tax group names per company",
+    "description": "Blocks creation or update of tax groups with duplicate names in the same company (case-insensitive, trimmed).",
+    "author": "SinasSofts",
+    "support": "ninassofts@gmail.com",
+    "license": "OPL-1",
+    "price": 15.0,
+    "currency": "EUR",
+    "depends": ["base", "account"],
+    "data": [],
+    "images": ["static/description/banner.png"],
+    "installable": True,
+    "application": False,
+}

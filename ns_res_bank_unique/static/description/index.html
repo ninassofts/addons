@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Unique Bank Name</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 32px; line-height: 1.6; color: #1f2937; }
+    h1, h2 { color: #0f766e; }
+    .box { background: #f0fdfa; border: 1px solid #99f6e4; padding: 16px; border-radius: 8px; }
+    ul { margin-top: 8px; }
+    code { background: #f3f4f6; padding: 2px 4px; border-radius: 4px; }
+  </style>
+</head>
+<body>
+  <h1>Unique Bank Name</h1>
+  <p class="box">
+    Prevent duplicate bank records in Odoo by enforcing a unique bank name rule.
+    The check is applied on create and write, with a clear blocking message.
+  </p>
+
+  <h2>Key Features</h2>
+  <ul>
+    <li>Blocks duplicate <code>res.bank</code> names.</li>
+    <li>Case-insensitive comparison (e.g. "BNP" vs "bnp").</li>
+    <li>Ignores surrounding spaces.</li>
+    <li>Checks archived banks too, so old names are not reused by accident.</li>
+    <li>No SQL unique constraint at install: safe on databases with existing duplicates.</li>
+  </ul>
+
+  <h2>Behavior</h2>
+  <ul>
+    <li>Scope: global (banks are shared master data in standard Odoo).</li>
+    <li>Empty names are ignored by this constraint (base field rules still apply).</li>
+    <li>Designed for Odoo 18.0.</li>
+  </ul>
+
+  <h2>Support</h2>
+  <p>Author: SinasSofts<br>Email: <a href="mailto:ninassofts@gmail.com">ninassofts@gmail.com</a><br>License: OPL-1</p>
+</body>
+</html>

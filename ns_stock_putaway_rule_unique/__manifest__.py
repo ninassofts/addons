@@ -1,0 +1,18 @@
+{
+    "name": "Unique Putaway Rule Name",
+    "version": "16.0.1.0.0",
+    "category": "Inventory",
+    "summary": "Prevent duplicate putaway rule names within the same location",
+    "description": "Blocks creation or renaming of putaway rules when another rule already exists for the same input location with the same name (case-insensitive, trimmed).",
+    "author": "SinasSofts",
+    "support": "ninassofts@gmail.com",
+    "license": "OPL-1",
+    "price": 15.0,
+    "currency": "EUR",
+    "depends": ["base", "stock"],
+    "data": [],
+    "images": ["static/description/banner.png"],
+    "installable": True,
+    "application": False,
+    "auto_install": False,
+}

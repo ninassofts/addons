@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="stock_putaway_list_add_name" model="ir.ui.view">
+        <field name="name">stock.putaway.rule.list.name</field>
+        <field name="model">stock.putaway.rule</field>
+        <field name="inherit_id" ref="stock.stock_putaway_list"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='sequence']" position="after">
+                <field name="name" string="Rule Name" optional="show"
+                       placeholder="e.g. Fast movers"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_putaway_search_add_name" model="ir.ui.view">
+        <field name="name">stock.putaway.rule.search.name</field>
+        <field name="model">stock.putaway.rule</field>
+        <field name="inherit_id" ref="stock.view_putaway_search"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='product_id']" position="before">
+                <field name="name"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

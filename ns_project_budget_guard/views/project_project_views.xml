@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_project_project_form_ns_budget" model="ir.ui.view">
+        <field name="name">project.project.form.ns.budget</field>
+        <field name="model">project.project</field>
+        <field name="inherit_id" ref="project.edit_project"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <field name="ns_active_budget_id" invisible="1"/>
+                <button class="oe_stat_button" type="object" name="action_view_ns_budgets" icon="fa-line-chart"
+                        groups="ns_project_budget_guard.group_ns_budget_user">
+                    <div class="o_field_widget o_stat_info">
+                        <span class="o_stat_text">Budget</span>
+                        <span class="o_stat_value">
+                            <field name="ns_budget_status" widget="badge"
+                                   decoration-success="ns_budget_status == 'under_control'"
+                                   decoration-warning="ns_budget_status == 'watch'"
+                                   decoration-danger="ns_budget_status in ('risk', 'over')"
+                                   invisible="not ns_active_budget_id"/>
+                            <span invisible="ns_active_budget_id">No budget</span>
+                        </span>
+                    </div>
+                </button>
+            </xpath>
+            <xpath expr="//notebook" position="inside">
+                <page string="Budget" name="ns_budget" groups="ns_project_budget_guard.group_ns_budget_user">
+                    <group invisible="ns_active_budget_id">
+                        <div class="text-muted" colspan="2">
+                            No active budget is configured for this project.
+                        </div>
+                        <div colspan="2">
+                            <button name="action_view_ns_budgets" type="object" string="Create Budget" class="btn-primary"
+                                    groups="ns_project_budget_guard.group_ns_budget_manager"/>
+                        </div>
+                    </group>
+                    <group invisible="not ns_active_budget_id">
+                        <group string="Budget Summary">
+                            <field name="ns_active_budget_id" readonly="1"/>
+                            <field name="ns_budget_planned" readonly="1"/>
+                            <field name="ns_budget_committed" readonly="1"/>
+                            <field name="ns_budget_actual" readonly="1"/>
+                        </group>
+                        <group string="Status">
+                            <field name="ns_budget_remaining" readonly="1"/>
+                            <field name="ns_budget_consumption_rate" widget="progressbar" readonly="1"/>
+                            <field name="ns_budget_status" widget="badge"
+                                   decoration-success="ns_budget_status == 'under_control'"
+                                   decoration-warning="ns_budget_status == 'watch'"
+                                   decoration-danger="ns_budget_status in ('risk', 'over')"
+                                   readonly="1"/>
+                            <field name="ns_budget_currency_id" invisible="1"/>
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

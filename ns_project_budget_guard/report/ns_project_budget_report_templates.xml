@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="report_ns_project_budget_document">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <h2>Project Budget Review</h2>
+                        <p class="text-muted">SinasSofts - Project budget control snapshot</p>
+
+                        <div class="row mb-3">
+                            <div class="col-6">
+                                <strong>Budget:</strong> <span t-field="o.name"/><br/>
+                                <strong>Project:</strong> <span t-field="o.project_id.display_name"/><br/>
+                                <strong>Analytic Account:</strong> <span t-field="o.analytic_account_id.display_name"/><br/>
+                                <strong>Company:</strong> <span t-field="o.company_id.display_name"/>
+                            </div>
+                            <div class="col-6">
+                                <strong>Period:</strong>
+                                <span t-field="o.date_start"/> - <span t-field="o.date_end"/><br/>
+                                <strong>Status:</strong> <span t-field="o.state"/><br/>
+                                <strong>Budget Status:</strong> <span t-field="o.status"/><br/>
+                                <strong>Printed On:</strong> <span t-esc="context_timestamp(datetime.datetime.now()).strftime('%Y-%m-%d %H:%M')"/>
+                            </div>
+                        </div>
+
+                        <h4>Summary</h4>
+                        <table class="table table-sm o_main_table table-bordered">
+                            <thead>
+                                <tr>
+                                    <th>Planned</th>
+                                    <th>Committed</th>
+                                    <th>Actual Purchases</th>
+                                    <th>Actual Timesheets</th>
+                                    <th>Actual Total</th>
+                                    <th>Consumed</th>
+                                    <th>Remaining</th>
+                                    <th>Consumption %</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><span t-field="o.amount_planned_total"/></td>
+                                    <td><span t-field="o.amount_committed"/></td>
+                                    <td><span t-field="o.amount_actual_purchase"/></td>
+                                    <td><span t-field="o.amount_actual_timesheet"/></td>
+                                    <td><span t-field="o.amount_actual"/></td>
+                                    <td><span t-field="o.amount_consumed"/></td>
+                                    <td><span t-field="o.amount_remaining"/></td>
+                                    <td><span t-esc="'%.2f' % (o.consumption_rate or 0.0)"/> %</td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <h4>Budget Lines</h4>
+                        <table class="table table-sm table-bordered">
+                            <thead>
+                                <tr>
+                                    <th>Category</th>
+                                    <th>Label</th>
+                                    <th class="text-end">Planned</th>
+                                    <th class="text-end">Committed</th>
+                                    <th class="text-end">Actual</th>
+                                    <th class="text-end">Remaining</th>
+                                    <th class="text-end">Consumption %</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-if="o.line_ids">
+                                    <tr t-foreach="o.line_ids" t-as="line">
+                                        <td><span t-field="line.category"/></td>
+                                        <td><span t-field="line.name"/></td>
+                                        <td class="text-end"><span t-field="line.amount_planned"/></td>
+                                        <td class="text-end"><span t-field="line.amount_committed"/></td>
+                                        <td class="text-end"><span t-field="line.amount_actual"/></td>
+                                        <td class="text-end"><span t-field="line.amount_remaining"/></td>
+                                        <td class="text-end"><span t-esc="'%.2f' % (line.consumption_rate or 0.0)"/> %</td>
+                                        <td><span t-field="line.status"/></td>
+                                    </tr>
+                                </t>
+                                <t t-else="">
+                                    <tr>
+                                        <td colspan="8" class="text-muted">No budget lines defined.</td>
+                                    </tr>
+                                </t>
+                            </tbody>
+                            <tfoot>
+                                <tr>
+                                    <th colspan="2">Total</th>
+                                    <th class="text-end"><span t-field="o.amount_lines_total"/></th>
+                                    <th class="text-end"><span t-field="o.amount_committed"/></th>
+                                    <th class="text-end"><span t-field="o.amount_actual"/></th>
+                                    <th class="text-end"><span t-field="o.amount_remaining"/></th>
+                                    <th class="text-end"><span t-esc="'%.2f' % (o.consumption_rate or 0.0)"/> %</th>
+                                    <th><span t-field="o.status"/></th>
+                                </tr>
+                            </tfoot>
+                        </table>
+
+                        <div class="row mt-3">
+                            <div class="col-6">
+                                <h4>Thresholds &amp; Blocking</h4>
+                                <p>
+                                    <strong>Watch:</strong> <span t-esc="o.threshold_watch"/> %<br/>
+                                    <strong>Risk:</strong> <span t-esc="o.threshold_risk"/> %<br/>
+                                    <strong>Block:</strong> <span t-esc="o.threshold_block"/> %<br/>
+                                    <strong>Blocking Enabled:</strong>
+                                    <span t-esc="'Yes' if o.block_enabled else 'No'"/>
+                                </p>
+                            </div>
+                            <div class="col-6">
+                                <h4>Notes</h4>
+                                <p t-if="o.notes" t-field="o.notes"/>
+                                <p t-else="" class="text-muted">No notes.</p>
+                            </div>
+                        </div>
+
+                        <p class="mt-4 text-muted small">
+                            SinasSofts - Project Budget Review. Figures are computed from confirmed purchase orders,
+                            posted vendor bills/refunds, and project timesheet analytic costs.
+                        </p>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_ns_project_budget_root"
+              name="Project Budgets"
+              parent="project.menu_main_pm"
+              action="action_ns_project_budget"
+              groups="ns_project_budget_guard.group_ns_budget_manager"
+              sequence="60"/>
+</odoo>

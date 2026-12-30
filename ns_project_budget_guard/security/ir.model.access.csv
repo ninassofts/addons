@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_ns_project_budget_user,ns.project.budget.user,model_ns_project_budget,ns_project_budget_guard.group_ns_budget_user,1,0,0,0
+access_ns_project_budget_manager,ns.project.budget.manager,model_ns_project_budget,ns_project_budget_guard.group_ns_budget_manager,1,1,1,1
+access_ns_project_budget_line_user,ns.project.budget.line.user,model_ns_project_budget_line,ns_project_budget_guard.group_ns_budget_user,1,0,0,0
+access_ns_project_budget_line_manager,ns.project.budget.line.manager,model_ns_project_budget_line,ns_project_budget_guard.group_ns_budget_manager,1,1,1,1

@@ -20,7 +20,9 @@
                                 <span t-field="o.date_start"/> - <span t-field="o.date_end"/><br/>
                                 <strong>Status:</strong> <span t-field="o.state"/><br/>
                                 <strong>Budget Status:</strong> <span t-field="o.status"/><br/>
-                                <strong>Printed On:</strong> <span t-esc="context_timestamp(datetime.datetime.now()).strftime('%Y-%m-%d %H:%M')"/>
+                                <strong>Printed On:</strong>
+                                <t t-set="now_dt" t-value="__import__('datetime').datetime.now()"/>
+                                <span t-esc="context_timestamp(now_dt).strftime('%Y-%m-%d %H:%M')"/>
                             </div>
                         </div>
 

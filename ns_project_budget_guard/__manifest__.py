@@ -1,6 +1,6 @@
 {
     "name": "Project Budget Guard",
-    "version": "18.0.1.0.0",
+    "version": "18.0.1.0.1",
     "category": "Services/Project",
     "summary": "Track project budgets: committed, actual, remaining, and overrun alerts.",
     "description": "Project budget envelopes with committed/actual/remaining tracking, thresholds, optional blocking, and a budget review PDF report.",

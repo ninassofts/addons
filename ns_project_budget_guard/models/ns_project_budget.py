@@ -172,11 +172,26 @@ class NsProjectBudget(models.Model):
                     _("Thresholds must be strictly increasing: watch < risk < block.")
                 )
 
+    def _ns_get_project_analytic_account(self, project):
+        """Return the project's analytic account across Odoo versions.
+
+        Odoo 17 uses `analytic_account_id` on project.project; Odoo 18+ uses
+        `account_id`. Read whichever field exists to keep the module portable.
+        """
+        if not project:
+            return self.env["account.analytic.account"]
+        if "account_id" in project._fields:
+            return project.account_id
+        if "analytic_account_id" in project._fields:
+            return project.analytic_account_id
+        return self.env["account.analytic.account"]
+
     @api.constrains("project_id", "analytic_account_id")
     def _check_analytic_account(self):
         for budget in self:
             if not budget.project_id:
                 continue
+            project_analytic = budget._ns_get_project_analytic_account(budget.project_id)
             if not budget.analytic_account_id:
                 raise ValidationError(
                     _(
@@ -185,8 +200,7 @@ class NsProjectBudget(models.Model):
                         project=budget.project_id.display_name,
                     )
                 )
-            # In Odoo 18 the project analytic account field is account_id.
-            if budget.analytic_account_id != budget.project_id.account_id:
+            if project_analytic and budget.analytic_account_id != project_analytic:
                 raise ValidationError(
                     _(
                         "The budget analytic account must match the project's analytic account (%(project)s).",
@@ -199,7 +213,8 @@ class NsProjectBudget(models.Model):
 
     def action_set_active(self):
         for budget in self:
-            if not budget.project_id.account_id:
+            project_analytic = budget._ns_get_project_analytic_account(budget.project_id)
+            if not project_analytic:
                 raise ValidationError(
                     _(
                         "Project '%(project)s' must have an analytic account before activating a budget.",
@@ -213,7 +228,7 @@ class NsProjectBudget(models.Model):
 
     @api.depends(
         "project_id",
-        "project_id.account_id",
+        "analytic_account_id",
         "company_id",
         "currency_id",
         "amount_planned_total",
@@ -302,7 +317,10 @@ class NsProjectBudget(models.Model):
         account = self.analytic_account_id
         if not account or not self.project_id:
             return 0.0
-        purchase_lines = self.env["purchase.order.line"].search([
+        # sudo() justified: read-only aggregation of PO lines for budget control;
+        # no data is exposed to the user beyond the computed budget totals and no
+        # write is performed.
+        purchase_lines = self.env["purchase.order.line"].sudo().search([
             ("order_id.state", "in", ("purchase", "done")),
             ("company_id", "=", self.company_id.id),
             ("display_type", "=", False),
@@ -332,7 +350,9 @@ class NsProjectBudget(models.Model):
         account = self.analytic_account_id
         if not account or not self.project_id:
             return 0.0
-        move_lines = self.env["account.move.line"].search([
+        # sudo() justified: read-only aggregation of posted vendor bill/refund lines
+        # for budget control; no data is exposed/written, only totals are computed.
+        move_lines = self.env["account.move.line"].sudo().search([
             ("parent_state", "=", "posted"),
             ("move_id.move_type", "in", ("in_invoice", "in_refund")),
             ("company_id", "=", self.company_id.id),
@@ -358,7 +378,13 @@ class NsProjectBudget(models.Model):
             ("company_id", "=", self.company_id.id),
             ("move_line_id", "=", False),
         ]
-        analytic_lines = self.env["account.analytic.line"].search(domain)
+        # sudo() justified: read-only aggregation of analytic lines for budget
+        # control; no data is exposed/written, only totals are computed.
+        # TODO(M2): `move_line_id = False` is used as a proxy to exclude
+        # vendor-bill analytic lines and avoid double counting with actual
+        # purchases. This may also exclude/retain unexpected entries depending on
+        # accounting configuration; validate with real timesheet+vendor-bill data.
+        analytic_lines = self.env["account.analytic.line"].sudo().search(domain)
         if not analytic_lines:
             return 0.0, False
         # Analytic convention: cost is negative amount. Budget real cost is the opposite.
@@ -402,7 +428,11 @@ class NsProjectBudget(models.Model):
         return f"{amount:,.2f} {currency.name or ''}".strip()
 
     def _check_overrun_for_amount(self, operation_label, operation_amount, extra_committed=0.0, extra_actual_purchase=0.0):
-        """Raise UserError when blocking is enabled and projected amount exceeds threshold."""
+        """Raise UserError when blocking is enabled and projected amount reaches/exceeds threshold.
+
+        The boundary is aligned with budget status (`>= threshold_block` => over),
+        as required by the PRD overrun rule.
+        """
         self.ensure_one()
         if not self.block_enabled or self.state != "active" or not self.active:
             return
@@ -414,7 +444,7 @@ class NsProjectBudget(models.Model):
         if planned <= 0.0:
             return
         projected_rate = amounts["consumed"] / planned * 100.0
-        if projected_rate > self.threshold_block:
+        if projected_rate >= self.threshold_block:
             raise UserError(
                 self._get_overrun_message(
                     operation_label=operation_label,

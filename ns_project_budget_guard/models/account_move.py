@@ -37,7 +37,7 @@ class AccountMove(models.Model):
                         account_ids.add(int(part))
         if not account_ids:
             return self.env["ns.project.budget"]
-        return self.env["ns.project.budget"].search([
+        return self.env["ns.project.budget"].sudo().search([
             ("state", "=", "active"),
             ("active", "=", True),
             ("company_id", "=", self.company_id.id),

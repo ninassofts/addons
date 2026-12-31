@@ -26,7 +26,7 @@ class TestNsProjectBudgetGuard(TransactionCase):
         cls.project = cls.env["project.project"].create({
             "name": "Budgeted Project",
             "company_id": cls.company.id,
-            "account_id": cls.analytic_account.id,
+            "analytic_account_id": cls.analytic_account.id,
         })
         cls.budget_manager = new_test_user(
             cls.env,
@@ -143,6 +143,10 @@ class TestNsProjectBudgetGuard(TransactionCase):
         self.assertAlmostEqual(budget.amount_actual_purchase, 400.0, places=2)
         self.assertAlmostEqual(budget.amount_consumed, 1000.0, places=2)
 
+    # TODO(M2): add runtime test proving timesheet actuals do not double-count
+    # vendor-bill analytic lines under the `move_line_id = False` filter across
+    # real accounting configurations (costed employees, vendor bills, refunds).
+
     def test_f4_threshold_status(self):
         budget = self._create_budget(amount=1000.0)
         self._create_purchase_order(amount=700.0, confirm=True)
@@ -170,7 +174,7 @@ class TestNsProjectBudgetGuard(TransactionCase):
         budget2_project = self.env["project.project"].create({
             "name": "Budgeted Project 2",
             "company_id": self.company.id,
-            "account_id": self.env["account.analytic.account"].create({
+            "analytic_account_id": self.env["account.analytic.account"].create({
                 "name": "Project Analytic 2",
                 "plan_id": self.analytic_plan.id,
                 "company_id": self.company.id,
@@ -198,7 +202,7 @@ class TestNsProjectBudgetGuard(TransactionCase):
                         "product_qty": 1.0,
                         "price_unit": 600.0,
                         "date_planned": fields.Datetime.now(),
-                        "analytic_distribution": {str(budget2_project.account_id.id): 100.0},
+                        "analytic_distribution": {str(budget2_project.analytic_account_id.id): 100.0},
                     }),
                 ],
             }).button_confirm()

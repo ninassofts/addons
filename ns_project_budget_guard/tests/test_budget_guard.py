@@ -143,6 +143,10 @@ class TestNsProjectBudgetGuard(TransactionCase):
         self.assertAlmostEqual(budget.amount_actual_purchase, 400.0, places=2)
         self.assertAlmostEqual(budget.amount_consumed, 1000.0, places=2)
 
+    # TODO(M2): add runtime test proving timesheet actuals do not double-count
+    # vendor-bill analytic lines under the `move_line_id = False` filter across
+    # real accounting configurations (costed employees, vendor bills, refunds).
+
     def test_f4_threshold_status(self):
         budget = self._create_budget(amount=1000.0)
         self._create_purchase_order(amount=700.0, confirm=True)
